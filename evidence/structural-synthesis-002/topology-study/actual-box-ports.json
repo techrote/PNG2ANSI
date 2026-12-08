@@ -1,0 +1,753 @@
+{
+  "threshold": 0.35,
+  "canvas": {
+    "columns": 80,
+    "rows": 40,
+    "cell_width": 8,
+    "cell_height": 16,
+    "sample_width": 4,
+    "sample_height": 8,
+    "font_size": 14,
+    "resampler": "lanczos"
+  },
+  "glyphs": {
+    "179": {
+      "unicode": "U+2502",
+      "coverage": 0.12503065168857574,
+      "bboxXYXY": [
+        3,
+        0,
+        4,
+        15
+      ],
+      "faceMax": {
+        "left": 0.0,
+        "right": 0.0,
+        "top": 0.92549,
+        "bottom": 0.0
+      },
+      "faceInkLocations": {
+        "left": [],
+        "right": [],
+        "top": [
+          3
+        ],
+        "bottom": []
+      },
+      "selfHorizontalJoinedPixels": 0,
+      "selfVerticalJoinedPixels": 0
+    },
+    "196": {
+      "unicode": "U+2500",
+      "coverage": 0.07098652422428131,
+      "bboxXYXY": [
+        0,
+        6,
+        8,
+        7
+      ],
+      "faceMax": {
+        "left": 0.956863,
+        "right": 0.596078,
+        "top": 0.0,
+        "bottom": 0.0
+      },
+      "faceInkLocations": {
+        "left": [
+          6
+        ],
+        "right": [
+          6
+        ],
+        "top": [],
+        "bottom": []
+      },
+      "selfHorizontalJoinedPixels": 1,
+      "selfVerticalJoinedPixels": 0
+    },
+    "186": {
+      "unicode": "U+2551",
+      "coverage": 0.249632328748703,
+      "bboxXYXY": [
+        2,
+        0,
+        5,
+        15
+      ],
+      "faceMax": {
+        "left": 0.0,
+        "right": 0.0,
+        "top": 1.0,
+        "bottom": 0.0
+      },
+      "faceInkLocations": {
+        "left": [],
+        "right": [],
+        "top": [
+          2,
+          4
+        ],
+        "bottom": []
+      },
+      "selfHorizontalJoinedPixels": 0,
+      "selfVerticalJoinedPixels": 0
+    },
+    "205": {
+      "unicode": "U+2550",
+      "coverage": 0.1401348114013672,
+      "bboxXYXY": [
+        0,
+        4,
+        8,
+        8
+      ],
+      "faceMax": {
+        "left": 0.956863,
+        "right": 0.596078,
+        "top": 0.0,
+        "bottom": 0.0
+      },
+      "faceInkLocations": {
+        "left": [
+          4,
+          5,
+          7
+        ],
+        "right": [
+          5,
+          7
+        ],
+        "top": [],
+        "bottom": []
+      },
+      "selfHorizontalJoinedPixels": 2,
+      "selfVerticalJoinedPixels": 0
+    },
+    "218": {
+      "unicode": "U+250C",
+      "coverage": 0.11170344054698944,
+      "bboxXYXY": [
+        3,
+        6,
+        8,
+        15
+      ],
+      "faceMax": {
+        "left": 0.0,
+        "right": 0.686275,
+        "top": 0.0,
+        "bottom": 0.0
+      },
+      "faceInkLocations": {
+        "left": [],
+        "right": [
+          6
+        ],
+        "top": [],
+        "bottom": []
+      },
+      "selfHorizontalJoinedPixels": 0,
+      "selfVerticalJoinedPixels": 0
+    },
+    "191": {
+      "unicode": "U+2510",
+      "coverage": 0.10269607603549957,
+      "bboxXYXY": [
+        0,
+        6,
+        4,
+        15
+      ],
+      "faceMax": {
+        "left": 0.956863,
+        "right": 0.0,
+        "top": 0.0,
+        "bottom": 0.0
+      },
+      "faceInkLocations": {
+        "left": [
+          6
+        ],
+        "right": [],
+        "top": [],
+        "bottom": []
+      },
+      "selfHorizontalJoinedPixels": 0,
+      "selfVerticalJoinedPixels": 0
+    },
+    "192": {
+      "unicode": "U+2514",
+      "coverage": 0.09494485706090927,
+      "bboxXYXY": [
+        3,
+        0,
+        8,
+        7
+      ],
+      "faceMax": {
+        "left": 0.0,
+        "right": 0.686275,
+        "top": 0.92549,
+        "bottom": 0.0
+      },
+      "faceInkLocations": {
+        "left": [],
+        "right": [
+          6
+        ],
+        "top": [
+          3
+        ],
+        "bottom": []
+      },
+      "selfHorizontalJoinedPixels": 0,
+      "selfVerticalJoinedPixels": 0
+    },
+    "217": {
+      "unicode": "U+2518",
+      "coverage": 0.0859375,
+      "bboxXYXY": [
+        0,
+        0,
+        4,
+        7
+      ],
+      "faceMax": {
+        "left": 0.956863,
+        "right": 0.0,
+        "top": 0.92549,
+        "bottom": 0.0
+      },
+      "faceInkLocations": {
+        "left": [
+          6
+        ],
+        "right": [],
+        "top": [
+          3
+        ],
+        "bottom": []
+      },
+      "selfHorizontalJoinedPixels": 0,
+      "selfVerticalJoinedPixels": 0
+    },
+    "195": {
+      "unicode": "U+251C",
+      "coverage": 0.1598958522081375,
+      "bboxXYXY": [
+        3,
+        0,
+        8,
+        15
+      ],
+      "faceMax": {
+        "left": 0.0,
+        "right": 0.619608,
+        "top": 0.92549,
+        "bottom": 0.0
+      },
+      "faceInkLocations": {
+        "left": [],
+        "right": [
+          6
+        ],
+        "top": [
+          3
+        ],
+        "bottom": []
+      },
+      "selfHorizontalJoinedPixels": 0,
+      "selfVerticalJoinedPixels": 0
+    },
+    "180": {
+      "unicode": "U+2524",
+      "coverage": 0.15101104974746704,
+      "bboxXYXY": [
+        0,
+        0,
+        4,
+        15
+      ],
+      "faceMax": {
+        "left": 0.862745,
+        "right": 0.0,
+        "top": 0.92549,
+        "bottom": 0.0
+      },
+      "faceInkLocations": {
+        "left": [
+          6
+        ],
+        "right": [],
+        "top": [
+          3
+        ],
+        "bottom": []
+      },
+      "selfHorizontalJoinedPixels": 0,
+      "selfVerticalJoinedPixels": 0
+    },
+    "194": {
+      "unicode": "U+252C",
+      "coverage": 0.13713234663009644,
+      "bboxXYXY": [
+        0,
+        6,
+        8,
+        15
+      ],
+      "faceMax": {
+        "left": 0.956863,
+        "right": 0.596078,
+        "top": 0.0,
+        "bottom": 0.0
+      },
+      "faceInkLocations": {
+        "left": [
+          6
+        ],
+        "right": [
+          6
+        ],
+        "top": [],
+        "bottom": []
+      },
+      "selfHorizontalJoinedPixels": 1,
+      "selfVerticalJoinedPixels": 0
+    },
+    "193": {
+      "unicode": "U+2534",
+      "coverage": 0.12043505162000656,
+      "bboxXYXY": [
+        0,
+        0,
+        8,
+        7
+      ],
+      "faceMax": {
+        "left": 0.956863,
+        "right": 0.596078,
+        "top": 0.815686,
+        "bottom": 0.0
+      },
+      "faceInkLocations": {
+        "left": [
+          6
+        ],
+        "right": [
+          6
+        ],
+        "top": [
+          3
+        ],
+        "bottom": []
+      },
+      "selfHorizontalJoinedPixels": 1,
+      "selfVerticalJoinedPixels": 0
+    },
+    "197": {
+      "unicode": "U+253C",
+      "coverage": 0.185018390417099,
+      "bboxXYXY": [
+        0,
+        0,
+        8,
+        15
+      ],
+      "faceMax": {
+        "left": 0.862745,
+        "right": 0.537255,
+        "top": 0.815686,
+        "bottom": 0.0
+      },
+      "faceInkLocations": {
+        "left": [
+          6
+        ],
+        "right": [
+          6
+        ],
+        "top": [
+          3
+        ],
+        "bottom": []
+      },
+      "selfHorizontalJoinedPixels": 1,
+      "selfVerticalJoinedPixels": 0
+    },
+    "219": {
+      "unicode": "U+2588",
+      "coverage": 0.8688112497329712,
+      "bboxXYXY": [
+        0,
+        0,
+        8,
+        15
+      ],
+      "faceMax": {
+        "left": 1.0,
+        "right": 0.627451,
+        "top": 1.0,
+        "bottom": 0.0
+      },
+      "faceInkLocations": {
+        "left": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "right": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "top": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "bottom": []
+      },
+      "selfHorizontalJoinedPixels": 15,
+      "selfVerticalJoinedPixels": 0
+    },
+    "220": {
+      "unicode": "U+2584",
+      "coverage": 0.4955882430076599,
+      "bboxXYXY": [
+        0,
+        6,
+        8,
+        15
+      ],
+      "faceMax": {
+        "left": 1.0,
+        "right": 0.627451,
+        "top": 0.0,
+        "bottom": 0.0
+      },
+      "faceInkLocations": {
+        "left": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "right": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "top": [],
+        "bottom": []
+      },
+      "selfHorizontalJoinedPixels": 8,
+      "selfVerticalJoinedPixels": 0
+    },
+    "221": {
+      "unicode": "U+258C",
+      "coverage": 0.36672794818878174,
+      "bboxXYXY": [
+        0,
+        0,
+        3,
+        15
+      ],
+      "faceMax": {
+        "left": 1.0,
+        "right": 0.0,
+        "top": 1.0,
+        "bottom": 0.0
+      },
+      "faceInkLocations": {
+        "left": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "right": [],
+        "top": [
+          0,
+          1,
+          2
+        ],
+        "bottom": []
+      },
+      "selfHorizontalJoinedPixels": 0,
+      "selfVerticalJoinedPixels": 0
+    },
+    "222": {
+      "unicode": "U+2590",
+      "coverage": 0.4953431487083435,
+      "bboxXYXY": [
+        3,
+        0,
+        8,
+        15
+      ],
+      "faceMax": {
+        "left": 0.0,
+        "right": 0.423529,
+        "top": 1.0,
+        "bottom": 0.0
+      },
+      "faceInkLocations": {
+        "left": [],
+        "right": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "top": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "bottom": []
+      },
+      "selfHorizontalJoinedPixels": 0,
+      "selfVerticalJoinedPixels": 0
+    },
+    "223": {
+      "unicode": "U+2580",
+      "coverage": 0.3687500059604645,
+      "bboxXYXY": [
+        0,
+        0,
+        8,
+        6
+      ],
+      "faceMax": {
+        "left": 1.0,
+        "right": 0.627451,
+        "top": 1.0,
+        "bottom": 0.0
+      },
+      "faceInkLocations": {
+        "left": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "right": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "top": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "bottom": []
+      },
+      "selfHorizontalJoinedPixels": 6,
+      "selfVerticalJoinedPixels": 0
+    }
+  },
+  "pairs": [
+    {
+      "from": 196,
+      "to": 196,
+      "axis": "horizontal",
+      "joinedPixels": 1,
+      "strongestPortOverlap": 0.596078,
+      "overlapSum": 0.741176
+    },
+    {
+      "from": 179,
+      "to": 179,
+      "axis": "vertical",
+      "joinedPixels": 0,
+      "strongestPortOverlap": 0.0,
+      "overlapSum": 0.0
+    },
+    {
+      "from": 218,
+      "to": 196,
+      "axis": "horizontal",
+      "joinedPixels": 1,
+      "strongestPortOverlap": 0.686275,
+      "overlapSum": 0.854902
+    },
+    {
+      "from": 196,
+      "to": 191,
+      "axis": "horizontal",
+      "joinedPixels": 1,
+      "strongestPortOverlap": 0.596078,
+      "overlapSum": 0.741176
+    },
+    {
+      "from": 192,
+      "to": 196,
+      "axis": "horizontal",
+      "joinedPixels": 1,
+      "strongestPortOverlap": 0.686275,
+      "overlapSum": 0.854902
+    },
+    {
+      "from": 196,
+      "to": 217,
+      "axis": "horizontal",
+      "joinedPixels": 1,
+      "strongestPortOverlap": 0.596078,
+      "overlapSum": 0.741176
+    },
+    {
+      "from": 218,
+      "to": 179,
+      "axis": "vertical",
+      "joinedPixels": 0,
+      "strongestPortOverlap": 0.0,
+      "overlapSum": 0.0
+    },
+    {
+      "from": 179,
+      "to": 192,
+      "axis": "vertical",
+      "joinedPixels": 0,
+      "strongestPortOverlap": 0.0,
+      "overlapSum": 0.0
+    },
+    {
+      "from": 191,
+      "to": 179,
+      "axis": "vertical",
+      "joinedPixels": 0,
+      "strongestPortOverlap": 0.0,
+      "overlapSum": 0.0
+    },
+    {
+      "from": 179,
+      "to": 217,
+      "axis": "vertical",
+      "joinedPixels": 0,
+      "strongestPortOverlap": 0.0,
+      "overlapSum": 0.0
+    },
+    {
+      "from": 195,
+      "to": 196,
+      "axis": "horizontal",
+      "joinedPixels": 1,
+      "strongestPortOverlap": 0.619608,
+      "overlapSum": 0.843137
+    },
+    {
+      "from": 196,
+      "to": 180,
+      "axis": "horizontal",
+      "joinedPixels": 1,
+      "strongestPortOverlap": 0.596078,
+      "overlapSum": 0.741176
+    },
+    {
+      "from": 194,
+      "to": 179,
+      "axis": "vertical",
+      "joinedPixels": 0,
+      "strongestPortOverlap": 0.0,
+      "overlapSum": 0.0
+    },
+    {
+      "from": 179,
+      "to": 193,
+      "axis": "vertical",
+      "joinedPixels": 0,
+      "strongestPortOverlap": 0.0,
+      "overlapSum": 0.0
+    },
+    {
+      "from": 219,
+      "to": 219,
+      "axis": "horizontal",
+      "joinedPixels": 15,
+      "strongestPortOverlap": 0.627451,
+      "overlapSum": 9.145098
+    },
+    {
+      "from": 219,
+      "to": 219,
+      "axis": "vertical",
+      "joinedPixels": 0,
+      "strongestPortOverlap": 0.0,
+      "overlapSum": 0.0
+    }
+  ]
+}

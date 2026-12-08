@@ -103,3 +103,53 @@ footer{width:min(1720px,calc(100vw - 8px));margin:0 auto 5px;display:flex;justif
 @media(max-width:1050px){.header-tools{gap:5px}.privacy{display:none}.control-grid{grid-template-columns:1fr}.control-column{border-right:0;border-bottom:1px dashed var(--line2);padding:0 0 7px}.stage{height:clamp(210px,31vw,330px)}}
 @media(max-width:760px){.masthead{height:auto;min-height:41px;align-items:center}.header-tools{align-items:center}.brand p{white-space:nowrap}.workbench{grid-template-columns:1fr;gap:7px}.source-panel,.output-panel{padding:7px}.source-panel .stage:not(.empty),.output-panel .stage:not(.empty){justify-content:center}.output-panel .stage:not(.empty) img{position:static;transform:none;margin:auto;object-position:center}.stage{height:300px}.control-title{align-items:flex-start;flex-direction:column}.console-heading{width:100%}.profile-actions{flex-wrap:wrap;justify-content:flex-end}.guidance-grid{grid-template-columns:1fr}.theme-control select{min-width:145px}}
 @media(max-width:480px){main{width:calc(100vw - 6px);margin-top:3px}.masthead{padding:0 4px}.brand-mark{display:none}.brand p{display:none}.theme-control span{display:none}.viewport,.source-panel,.output-panel,.control-deck{padding:4px}.stage{height:240px}.source-actions{flex-wrap:wrap;justify-content:flex-end}.result-actions{flex-wrap:wrap}.result-actions button{flex:1 1 45%}.field-grid{gap:2px}.range-field{width:165px}.select-field select{max-width:142px}.workload-row{align-items:flex-start}.worker-health{margin-left:0}footer{width:calc(100vw - 6px)}}
+
+/* Structural synthesis workspace. Presentation never changes exported cells. */
+.workspace-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;padding:7px 8px;background:var(--panel);border:1px solid var(--line);margin-bottom:4px}
+.workspace-toolbar label{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--ink)}
+.workspace-toolbar select{height:28px;border:1px solid var(--line2);background:var(--panel2);color:var(--ink);font-size:10px;padding:2px 5px;max-width:100%}
+.workspace-toolbar input[type=checkbox]{accent-color:var(--accent);width:15px;height:15px;margin:0}
+.workspace-toolbar .job-actions{margin-left:auto;display:flex;gap:5px}.workspace-toolbar button{min-height:28px;font-size:10px}
+#cancel-conversion{color:var(--orange)}#cancel-conversion:hover:not(:disabled){color:var(--bg);background:var(--orange)}
+.profile-boundary{margin:4px 2px 6px;font-size:9px;color:var(--muted);line-height:1.4}
+.workbench.comparing{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.workbench .viewport{min-width:0}.legacy-panel{padding-left:4px}.baseline-label{font-size:8px;color:var(--muted);text-align:right;max-width:45%}
+.stage{overscroll-behavior:contain}.stage.empty .preview-frame{display:none}
+.stage:not(.empty),.source-panel .stage:not(.empty),.output-panel .stage:not(.empty){display:flex;align-items:safe center;justify-content:safe center}
+.preview-frame{position:relative;flex:none;overflow:hidden;background:#000;isolation:isolate}
+.stage:not(.empty) .preview-frame img,.output-panel .stage:not(.empty) .preview-frame img,.source-panel .stage:not(.empty) .preview-frame img{display:block;position:static;transform:none;margin:0;width:100%;height:100%;min-width:0;max-width:none;max-height:none;object-fit:fill;object-position:center}
+.ansi-stage .preview-frame img,.preview-frame canvas{image-rendering:pixelated}
+.preview-frame canvas{display:block;width:100%;height:100%}
+.glyph-grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(to right,#ffffff50 1px,transparent 1px),linear-gradient(to bottom,#ffffff50 1px,transparent 1px);mix-blend-mode:screen}
+.stage::before,.stage::after{z-index:1;pointer-events:none;opacity:.35}.result-meta{font-size:8px;color:var(--muted);line-height:1.4;min-height:15px;padding:3px 0 1px}
+.inspection-caption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 12px;font-size:9px;line-height:1.4;color:var(--muted);padding:5px 3px}
+#cell-readout{color:var(--accent);font-variant-numeric:tabular-nums}
+.diagnostics-panel{padding:0 6px;margin:3px 0 5px;border:1px solid var(--line2);background:var(--panel)}
+.diagnostics-panel>summary{display:flex;gap:8px;justify-content:space-between;padding:6px 0;color:var(--ink);font-size:10px;cursor:pointer}
+.diagnostics-panel summary small{font-size:9px;color:var(--muted)}
+#diagnostics-body{color:var(--muted);font-size:10px;line-height:1.5;padding:0 2px 6px}#diagnostics-body:empty{padding:0}
+#diagnostics-body p{margin:3px 0 7px}#diagnostics-body table{border-collapse:collapse;font-variant-numeric:tabular-nums;margin:4px 0 8px;min-width:330px}
+#diagnostics-body td,#diagnostics-body th{border:1px solid var(--line2);padding:3px 9px;text-align:right}#diagnostics-body td:first-child,#diagnostics-body th:first-child{text-align:left}
+#diagnostics-body th{color:var(--ink)}#diagnostics-body details>summary{cursor:pointer;margin:6px 0;color:var(--ink)}
+.palette-swatches{display:flex;flex-wrap:wrap;align-items:center;gap:4px}.palette-swatches strong{font-size:10px;margin-right:5px;color:var(--ink)}
+.palette-swatch{display:inline-block;width:18px;height:18px;border:1px solid #ffffff55}.region-palettes{display:flex;gap:5px 14px;flex-wrap:wrap;max-height:200px;overflow:auto}
+.region-palettes .palette-swatches{padding:3px;border:1px solid var(--line2)}.region-palettes .palette-swatches>span:first-child{min-width:3ch;text-align:right}.region-palettes .palette-swatch{width:14px;height:14px}
+.estimate-detail{display:flex;flex-wrap:wrap;gap:4px 14px;padding:4px 2px;font-size:9px;color:var(--muted)}.estimate-detail strong{font-weight:400}.estimate-detail .over-budget{color:var(--danger)}
+.synthesis-panel{border:1px solid var(--line);background:var(--panel2);padding:7px;margin:5px 0}
+.synthesis-heading{display:flex;gap:10px;align-items:center;justify-content:space-between}.synthesis-heading h3{margin:0;font-size:11px}.synthesis-heading span{font-size:9px;color:var(--muted)}
+#synthesis-guidance{margin:5px 0 7px;font-size:10px;line-height:1.5;color:var(--muted);max-width:1200px}
+.synthesis-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px 12px}
+.synthesis-grid .field{min-width:0;width:auto;max-width:none;font-size:10px}.synthesis-grid .field label{font-size:9px;white-space:normal;line-height:1.3}
+.synthesis-grid .select-field{display:flex;flex-direction:column;align-items:stretch;gap:3px}.synthesis-grid .select-field select{max-width:none;min-width:0;font-size:10px;height:26px}
+.synthesis-grid .range-field input[type=range]{height:7px;min-width:20px}.synthesis-grid .range-field .range-number{height:25px;width:6.5ch;font-size:10px}
+button:focus-visible,.button:focus-within,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:1300px){.synthesis-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.workspace-toolbar .job-actions{margin-left:0}.workbench.comparing .status-wrap{max-width:60%}}
+@media(max-width:1050px){.workbench.comparing{grid-template-columns:repeat(2,minmax(0,1fr))}.workbench.comparing .source-panel{grid-column:1 / -1}.workbench.comparing .source-panel .stage{height:210px}.synthesis-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.workbench.comparing{grid-template-columns:1fr}.workbench.comparing .source-panel{grid-column:auto}.workbench.comparing .source-panel .stage{height:260px}.workspace-toolbar{gap:8px}.workspace-toolbar label{flex:1 1 240px}.workspace-toolbar select{flex:1;min-width:0}.workspace-toolbar .compare-control{flex:1 1 200px}.workspace-toolbar .job-actions{flex:1 1 auto}.workspace-toolbar .job-actions button{flex:1}.synthesis-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.diagnostics-panel>summary{flex-wrap:wrap}.synthesis-heading{align-items:flex-start;flex-wrap:wrap}}
+@media(max-width:480px){.synthesis-grid{gap:8px}.synthesis-grid .field label{font-size:8px}.synthesis-grid .range-edit{gap:2px}.synthesis-grid .range-field .range-number{width:6ch}.workspace-toolbar label{font-size:9px}.workspace-toolbar select{font-size:9px}#diagnostics-body{overflow:auto}.status-wrap{max-width:65%;font-size:8px}}
+@media(prefers-reduced-motion:reduce){.override-go.required:not(:disabled){animation:none}.progress i{transition:none}}
+
+/* Keep complete numeric values visible beside native browser spinner gutters. */
+.field input[type=number]{min-width:10ch;font-size:10px}
+.synthesis-grid .range-field .range-number{width:10ch;min-width:10ch}
+.work-limit input{width:22ch;min-width:22ch;font-size:10px}

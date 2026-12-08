@@ -1,0 +1,50 @@
+{
+  "press-font14": {
+    "sha256": "7b80f227a072dc57ecdef6d06886ea8f17eda0a8c8d4a832ae40fe8286971b4d",
+    "captureHTMLSHA256": "1e098beeac489249e54ed9eb8e91adc5c749c9e8ff28cee24cfa28abde2aa3e9",
+    "browser": "firefox",
+    "browserVersion": "153.0",
+    "canvas": {
+      "columns": 80,
+      "rows": 40,
+      "cell_width": 8,
+      "cell_height": 16,
+      "sample_width": 4,
+      "sample_height": 8,
+      "font_size": 14,
+      "resampler": "lanczos"
+    }
+  },
+  "fern-font16": {
+    "sha256": "e60b9d3e49d7287d52032233f42b7742e34c6f717514948812fed579b35cd477",
+    "captureHTMLSHA256": "1e098beeac489249e54ed9eb8e91adc5c749c9e8ff28cee24cfa28abde2aa3e9",
+    "browser": "firefox",
+    "browserVersion": "153.0",
+    "canvas": {
+      "columns": 80,
+      "rows": 40,
+      "cell_width": 8,
+      "cell_height": 16,
+      "sample_width": 4,
+      "sample_height": 8,
+      "font_size": 16,
+      "resampler": "lanczos"
+    }
+  },
+  "valley-font16": {
+    "sha256": "fb522b2a5c438f286727b63f025a26d630a3032fe330a5b61a4019a1662bebc2",
+    "captureHTMLSHA256": "1e098beeac489249e54ed9eb8e91adc5c749c9e8ff28cee24cfa28abde2aa3e9",
+    "browser": "firefox",
+    "browserVersion": "153.0",
+    "canvas": {
+      "columns": 80,
+      "rows": 40,
+      "cell_width": 8,
+      "cell_height": 16,
+      "sample_width": 4,
+      "sample_height": 8,
+      "font_size": 16,
+      "resampler": "lanczos"
+    }
+  }
+}

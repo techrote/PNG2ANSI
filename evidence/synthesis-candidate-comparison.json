@@ -1,0 +1,116 @@
+{
+  "environment": "Node v24.22.3, pure JS; no browser rasterizer",
+  "sourceSha256": "c35ff7961c5b846540ad3ea9a33044b2c29c4c1bc65122468cb7b97c84236d67",
+  "structureSha256": "3f15ee7f371bcd74ec3a94129333a9b2fb119be42bafaad9dca1d32b06c793fb",
+  "reference": "Identical synthesis source with only per-cell coarse-candidate selection bypassed; full-resolution geometry enumeration on every cell. Research comparison; not shipped as an unestimated UI option.",
+  "masks": "96 self-authored deterministic raster masks, 4x8; 128 cells/case; ten seeds; alternate exact and small-noise legal-cell rasters",
+  "results": [
+    {
+      "seed": 99149,
+      "cells": 128,
+      "differentCells": 0,
+      "fastError": 0,
+      "fullError": 0,
+      "fastSampleDotProducts": 957024,
+      "fullSampleDotProducts": 1179648,
+      "fullSearchCells": 32
+    },
+    {
+      "seed": 99150,
+      "cells": 128,
+      "differentCells": 0,
+      "fastError": 0.0000822338463571704,
+      "fullError": 0.0000822338463571704,
+      "fastSampleDotProducts": 952224,
+      "fullSampleDotProducts": 1179648,
+      "fullSearchCells": 32
+    },
+    {
+      "seed": 99151,
+      "cells": 128,
+      "differentCells": 0,
+      "fastError": 0,
+      "fullError": 0,
+      "fastSampleDotProducts": 956544,
+      "fullSampleDotProducts": 1179648,
+      "fullSearchCells": 32
+    },
+    {
+      "seed": 99152,
+      "cells": 128,
+      "differentCells": 0,
+      "fastError": 0.00008313062433919647,
+      "fullError": 0.00008313062433919647,
+      "fastSampleDotProducts": 956352,
+      "fullSampleDotProducts": 1179648,
+      "fullSearchCells": 32
+    },
+    {
+      "seed": 99153,
+      "cells": 128,
+      "differentCells": 0,
+      "fastError": 0,
+      "fullError": 0,
+      "fastSampleDotProducts": 958272,
+      "fullSampleDotProducts": 1179648,
+      "fullSearchCells": 32
+    },
+    {
+      "seed": 99154,
+      "cells": 128,
+      "differentCells": 0,
+      "fastError": 0.00008311279015282564,
+      "fullError": 0.00008311279015282564,
+      "fastSampleDotProducts": 958272,
+      "fullSampleDotProducts": 1179648,
+      "fullSearchCells": 32
+    },
+    {
+      "seed": 99155,
+      "cells": 128,
+      "differentCells": 0,
+      "fastError": 0,
+      "fullError": 0,
+      "fastSampleDotProducts": 957312,
+      "fullSampleDotProducts": 1179648,
+      "fullSearchCells": 32
+    },
+    {
+      "seed": 99156,
+      "cells": 128,
+      "differentCells": 0,
+      "fastError": 0.00008233259143118045,
+      "fullError": 0.00008233259143118045,
+      "fastSampleDotProducts": 958080,
+      "fullSampleDotProducts": 1179648,
+      "fullSearchCells": 32
+    },
+    {
+      "seed": 99157,
+      "cells": 128,
+      "differentCells": 0,
+      "fastError": 0,
+      "fullError": 0,
+      "fastSampleDotProducts": 957216,
+      "fullSampleDotProducts": 1179648,
+      "fullSearchCells": 32
+    },
+    {
+      "seed": 99158,
+      "cells": 128,
+      "differentCells": 0,
+      "fastError": 0.00008442655018502495,
+      "fullError": 0.00008442655018502495,
+      "fastSampleDotProducts": 956160,
+      "fullSampleDotProducts": 1179648,
+      "fullSearchCells": 32
+    }
+  ],
+  "summary": {
+    "totalCells": 1280,
+    "differentCells": 0,
+    "meanWeightedRgbError": 0.00004152364024653979,
+    "fullMeanWeightedRgbError": 0.00004152364024653979,
+    "dotWorkRatio": 0.8110432942708333
+  }
+}

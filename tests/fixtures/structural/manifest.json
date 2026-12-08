@@ -1,0 +1,218 @@
+{
+  "version": 1,
+  "seed": 437002,
+  "fixtures": [
+    {
+      "id": "01-press",
+      "family": "industrial machinery",
+      "path": "tests/fixtures/structural/01-press.png",
+      "sha256": "2e1f97649e7c719f317e65a0ab1342b424cf75e6af1f88d86706d84761ea0ec4",
+      "width": 640,
+      "height": 640,
+      "description": "Hydraulic press: metal columns, cylinder, workpiece, fasteners and continuous coolant pipe.",
+      "recommended_modes": [
+        "mechanical-ink",
+        "structural"
+      ],
+      "license": "CC0-1.0",
+      "origin": "self-authored deterministic fixture"
+    },
+    {
+      "id": "02-panel",
+      "family": "dense mechanical panels",
+      "path": "tests/fixtures/structural/02-panel.png",
+      "sha256": "67518ab04c69f4f599a3476e6205d4c57c8dc5c97cec4a2e42f65c4f6814e598",
+      "width": 640,
+      "height": 640,
+      "description": "Instrument panel with gauges, oscilloscope trace, sliders, indicators and routed cables.",
+      "recommended_modes": [
+        "mechanical-ink",
+        "bbs-illustration"
+      ],
+      "license": "CC0-1.0",
+      "origin": "self-authored deterministic fixture"
+    },
+    {
+      "id": "03-arcade",
+      "family": "architecture",
+      "path": "tests/fixtures/structural/03-arcade.png",
+      "sha256": "8a3dd923c2c926a1977b68430fa1c854f2f7d2cd46a5d572a8d1bf10b49bd37f",
+      "width": 640,
+      "height": 640,
+      "description": "Nested masonry arches and convergent floor joints, designed to expose broken cell-boundary lines.",
+      "recommended_modes": [
+        "architecture",
+        "mechanical-ink"
+      ],
+      "license": "CC0-1.0",
+      "origin": "self-authored deterministic fixture"
+    },
+    {
+      "id": "04-city",
+      "family": "urban landscapes",
+      "path": "tests/fixtures/structural/04-city.png",
+      "sha256": "6b5042ea3ef4145e45c110a6935325a10f5e746fdcb1dc1466b4f15cbc7b2ae9",
+      "width": 640,
+      "height": 640,
+      "description": "Layered city skyline, repeated windows, lamp curves and perspective street.",
+      "recommended_modes": [
+        "bbs-illustration",
+        "architecture"
+      ],
+      "license": "CC0-1.0",
+      "origin": "self-authored deterministic fixture"
+    },
+    {
+      "id": "05-valley",
+      "family": "natural landscapes",
+      "path": "tests/fixtures/structural/05-valley.png",
+      "sha256": "d69f48ebf6056be055bbdb1fe973322c100f2fa944f5ff566381e07ab7bc0207",
+      "width": 640,
+      "height": 640,
+      "description": "Atmospheric mountain layers, snow, winding river and foreground conifers.",
+      "recommended_modes": [
+        "restrained-photo",
+        "bbs-illustration"
+      ],
+      "license": "CC0-1.0",
+      "origin": "self-authored deterministic fixture"
+    },
+    {
+      "id": "06-fern",
+      "family": "botanical forms",
+      "path": "tests/fixtures/structural/06-fern.png",
+      "sha256": "0f51350dc222d65ab08482aa285168ef7aa4bb8861c8e87a27a1b6d33b1f6b36",
+      "width": 640,
+      "height": 640,
+      "description": "Five curved fern fronds with paired leaflets and two seed flowers.",
+      "recommended_modes": [
+        "organic",
+        "mechanical-ink"
+      ],
+      "license": "CC0-1.0",
+      "origin": "self-authored deterministic fixture"
+    },
+    {
+      "id": "07-portrait",
+      "family": "portraits",
+      "path": "tests/fixtures/structural/07-portrait.png",
+      "sha256": "f79fb2773bd072e23261f82cc18299e4df5bfe81939af46967afbc3c76bba389",
+      "width": 640,
+      "height": 640,
+      "description": "Analytically shaded authored portrait with eyes, lips, hair and asymmetric face light; not a photograph.",
+      "recommended_modes": [
+        "restrained-photo",
+        "bbs-illustration"
+      ],
+      "license": "CC0-1.0",
+      "origin": "self-authored deterministic fixture"
+    },
+    {
+      "id": "08-silhouette",
+      "family": "high-contrast silhouettes",
+      "path": "tests/fixtures/structural/08-silhouette.png",
+      "sha256": "c4d7d5e3c9bed3abc78e35d102197f3c3ea430b37ec83a8a919c2e17f6cab028",
+      "width": 640,
+      "height": 640,
+      "description": "Backlit walker, sparse bare trees, negative-space sky and small bird accents.",
+      "recommended_modes": [
+        "silhouette",
+        "structural"
+      ],
+      "license": "CC0-1.0",
+      "origin": "self-authored deterministic fixture"
+    },
+    {
+      "id": "09-geometry",
+      "family": "fine geometric structures",
+      "path": "tests/fixtures/structural/09-geometry.png",
+      "sha256": "8f463dda8f6bd5c28e8d38cf50f25f5f0e9899c50caaeb774f59d200087a0921",
+      "width": 640,
+      "height": 640,
+      "description": "Concentric rectangles, thin diagonals and twelve radial spokes with exact intersections.",
+      "recommended_modes": [
+        "architecture",
+        "geometric"
+      ],
+      "license": "CC0-1.0",
+      "origin": "self-authored deterministic fixture"
+    },
+    {
+      "id": "10-abstract",
+      "family": "abstract and procedural imagery",
+      "path": "tests/fixtures/structural/10-abstract.png",
+      "sha256": "1f6fa75059fc49040dbaf18cee3361246106d7d49d80596bfa461c076cf6ba99",
+      "width": 640,
+      "height": 640,
+      "description": "Overlapping disks, triangles and a coherent family of sinusoidal line fields.",
+      "recommended_modes": [
+        "geometric",
+        "bbs-illustration"
+      ],
+      "license": "CC0-1.0",
+      "origin": "self-authored deterministic fixture"
+    },
+    {
+      "id": "11-microforest",
+      "family": "organic structures",
+      "path": "tests/fixtures/structural/11-microforest.png",
+      "sha256": "74db4c2e11f10ed4e1f175bda45c67212fd1cd28717cfe2b6ec000549b71eadc",
+      "width": 640,
+      "height": 640,
+      "description": "Mushroom gills, organic caps, restrained stipple and thin foreground grasses.",
+      "recommended_modes": [
+        "organic",
+        "restrained-photo"
+      ],
+      "license": "CC0-1.0",
+      "origin": "self-authored deterministic fixture"
+    },
+    {
+      "id": "12-texture-regions",
+      "family": "spatial-frequency separation",
+      "path": "tests/fixtures/structural/12-texture-regions.png",
+      "sha256": "73d823dad230d6d7956e11f06b3ccd300cb92c26c539124177f4538783717764",
+      "width": 640,
+      "height": 640,
+      "description": "Four-color regions with reproducible grain surrounding salient circle and crossbar details.",
+      "recommended_modes": [
+        "structural",
+        "geometric"
+      ],
+      "license": "CC0-1.0",
+      "origin": "self-authored deterministic fixture"
+    },
+    {
+      "id": "13-bundled-machinery",
+      "family": "pictorial machinery",
+      "path": "assets/panel_box_cyberpunk_machinery_6LKC6GX0.png",
+      "sha256": "bd4df41a7d5dbc60d6ff97823a4f9593b255f537eeec77506958ebeeb1c159e9",
+      "width": 512,
+      "height": 512,
+      "description": "Unchanged machinery image already distributed with PNG2ANSI: dense lighting, cables, housings and metallic texture.",
+      "recommended_modes": [
+        "mechanical-ink",
+        "restrained-photo"
+      ],
+      "license": "Existing repository asset; no new license is assigned by this generator.",
+      "origin": "PNG2ANSI bundled sample at baseline 67ae97295ab9a9ab32fdee5410c2371e4b21ce87"
+    },
+    {
+      "id": "14-hopper-photo",
+      "family": "photographic portrait",
+      "path": "tests/fixtures/structural/14-hopper-photo.png",
+      "sha256": "1a7dc18e1f32e3b3ccbc6d59990d20a033dfcd1c03efcf324ab072934d286842",
+      "width": 640,
+      "height": 640,
+      "description": "Grace Hopper, official U.S. Navy portrait by James S. Davis, 20 January 1984. Matplotlib sample-data copy, resized proportionally and letterboxed; photograph, not procedural illustration.",
+      "recommended_modes": [
+        "restrained-photo",
+        "bbs-illustration"
+      ],
+      "license": "Public domain, official U.S. Navy photograph; see assets/qualification/SOURCES.md.",
+      "origin": "Matplotlib sample_data/grace_hopper.jpg",
+      "sourceSHA256": "a8ca6d734765703b09728ab47fe59f473d93ae3967fc24c7c0288c3c7adb7130",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:Grace_Hopper.jpg"
+    }
+  ]
+}

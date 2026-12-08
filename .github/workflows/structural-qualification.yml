@@ -1,0 +1,131 @@
+name: structural qualification
+on:
+  push:
+    branches: [renaissance/structural-synthesis-002]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: structural-qualification-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  browsers-and-artwork:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build exact-source standalone and test algorithms
+        run: |
+          npm run build
+          npm test
+      - name: Install pinned qualification dependencies
+        run: |
+          python -m pip install -r scripts/qualification/requirements.txt
+          python -m playwright install --with-deps chromium firefox
+      - name: Recreate procedural sources and original standalone
+        run: |
+          python tests/artwork_metrics_test.py
+          python scripts/qualification/generate_fixtures.py
+          git show 67ae97295ab9a9ab32fdee5410c2371e4b21ce87:PNG2ANSI-web.html > /tmp/PNG2ANSI-baseline.html
+      - name: Exercise offline authoring in both real browsers
+        id: interaction
+        continue-on-error: true
+        run: python tests/browser-app.py --artifact PNG2ANSI-web.html --out evidence/structural-synthesis-002/browser --browser both
+      - name: Original Chromium identities and measured baseline
+        id: baseline_chromium
+        continue-on-error: true
+        run: python scripts/qualification/run_campaign.py --html /tmp/PNG2ANSI-baseline.html --output evidence/structural-synthesis-002/baseline-chromium --browser chromium --baseline-only --repeat 2
+      - name: Chromium structural campaign
+        id: campaign_chromium
+        continue-on-error: true
+        run: |
+          python scripts/qualification/run_campaign.py --output evidence/structural-synthesis-002/chromium --browser chromium --repeat 2
+          python scripts/qualification/compare_legacy.py evidence/structural-synthesis-002/baseline-chromium evidence/structural-synthesis-002/chromium
+      - name: Original Firefox identities and measured baseline
+        id: baseline_firefox
+        continue-on-error: true
+        run: python scripts/qualification/run_campaign.py --html /tmp/PNG2ANSI-baseline.html --output evidence/structural-synthesis-002/baseline-firefox --browser firefox --baseline-only --repeat 2
+      - name: Firefox structural campaign
+        id: campaign_firefox
+        continue-on-error: true
+        run: |
+          python scripts/qualification/run_campaign.py --output evidence/structural-synthesis-002/firefox --browser firefox --repeat 2
+          python scripts/qualification/compare_legacy.py evidence/structural-synthesis-002/baseline-firefox evidence/structural-synthesis-002/firefox
+      - name: Measure the production computational envelope in both browsers
+        id: envelope
+        continue-on-error: true
+        run: python scripts/qualification/run_envelope.py --html PNG2ANSI-web.html --output evidence/structural-synthesis-002/envelope --browser both
+      - name: Preserve original default, v1, Derez and nonlinear-filter outputs
+        id: legacy_controls
+        continue-on-error: true
+        run: |
+          for browser in chromium firefox; do
+            python scripts/qualification/run_campaign.py --html /tmp/PNG2ANSI-baseline.html --output "evidence/structural-synthesis-002/control-baseline-$browser" --browser "$browser" --profile-set legacy-controls --baseline-only --repeat 2
+            python scripts/qualification/run_campaign.py --output "evidence/structural-synthesis-002/control-$browser" --browser "$browser" --profile-set legacy-controls --baseline-only --repeat 2
+            python scripts/qualification/compare_legacy.py "evidence/structural-synthesis-002/control-baseline-$browser" "evidence/structural-synthesis-002/control-$browser"
+          done
+      - name: Compare authored vocabulary choices with matched legacy controls
+        id: vocabulary
+        continue-on-error: true
+        run: python scripts/qualification/run_vocabulary_study.py --html PNG2ANSI-web.html --browser firefox
+      - name: Require all independent qualification stages
+        if: always()
+        env:
+          OUTCOMES: ${{ steps.interaction.outcome }} ${{ steps.baseline_chromium.outcome }} ${{ steps.campaign_chromium.outcome }} ${{ steps.baseline_firefox.outcome }} ${{ steps.campaign_firefox.outcome }} ${{ steps.envelope.outcome }} ${{ steps.legacy_controls.outcome }} ${{ steps.vocabulary.outcome }}
+        run: |
+          for outcome in $OUTCOMES; do
+            if [ "$outcome" != success ]; then exit 1; fi
+          done
+      - name: Build gallery and source identity manifest
+        if: always()
+        run: |
+          python scripts/qualification/summarize_campaign.py
+          python scripts/qualification/build_gallery.py --workflow-status '${{ job.status }}'
+      - name: Upload reviewable evaluator and evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: PNG2ANSI-structural-002-candidate-${{ github.run_id }}
+          path: |
+            PNG2ANSI-web.html
+            png2ansi*.schema.json
+            evidence/
+            src/
+            scripts/
+            tests/
+            package.json
+            LICENSE
+            assets/DejaVuSansMono.ttf
+            assets/qualification/
+            assets/panel_box_cyberpunk_machinery_6LKC6GX0.png
+            assets/FONT-LICENSE.txt
+            README.md
+            PARAMETERS.md
+            QUICKSTART.md
+            docs/
+            !**/__pycache__/**
+            !**/*.pyc
+          retention-days: 30
+      - name: Preserve generated evidence on an isolated review branch
+        if: always()
+        env:
+          EVIDENCE_BRANCH: evidence/structural-002-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add PNG2ANSI-web.html evidence/structural-synthesis-002 tests/fixtures/structural
+          if ! git diff --cached --quiet; then
+            git commit -m "Record structural synthesis evidence for $GITHUB_SHA"
+          fi
+          git push origin "HEAD:refs/heads/$EVIDENCE_BRANCH"

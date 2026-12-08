@@ -1,0 +1,355 @@
+{
+  "description": "Latest a09f91f original objective versus source-conditioned shared ports plus endpoint unary. Fixed source crossing threshold 8, tolerance 2 px; metrics are diagnostics, not an artistic quality score. Actual Firefox 153 captured IR, Node v24.22.3 fitter replay.",
+  "records": [
+    {
+      "family": "arcade",
+      "treatment": "base-passes2",
+      "mode": "architecture",
+      "metrics": {
+        "rgbRMSE": 77.96521601355546,
+        "meanDeltaE76": 33.4263099757891,
+        "directionalRetention": 0.39772397337671933,
+        "sourceRelativeSeamMAE": 17.22658898305085,
+        "isolatedGlyphFraction": 0.235625,
+        "glyphEntropyBits": 3.1812527455531745,
+        "glyphCount": 144,
+        "paletteConcentration4": 1.0,
+        "spatialResidualSecondDifference": 33.04369892046573,
+        "sourceEdgeCrossingPairs": 2147,
+        "sourceEdgeVerticalSeamPairs": 1380,
+        "sourceEdgeHorizontalSeamPairs": 767,
+        "sourceEdgeContinuitySupport": 0.5149478280910738,
+        "sourceEdgeIndependentEndpointSupport": 0.5565550292043504,
+        "sourceEdgeDisconnectedSupportGap": 0.04160720111327667,
+        "sourceEdgeSupportedPairFraction": 0.49091755938518866,
+        "sourceEdgeTolerancePixels": 2,
+        "sourceEdgeContrastThreshold": 8.0,
+        "attributePaletteConcentration4": 1.0,
+        "paletteCoverageConcentration4": 1.0,
+        "paletteCoverageEntropyBits": 0.6160916245945999,
+        "paletteCoverageEffectiveColors": 1.5327172989646338,
+        "paletteCoverageHistogram": {
+          "0": 0.890444067074809,
+          "7": 0.01365951494012961,
+          "8": 0.08167808905557422,
+          "15": 0.014218328929487142
+        }
+      },
+      "fitMs": 6037.597918,
+      "initialEnergy": 89.9638422862712,
+      "finalEnergy": 86.05611241794085,
+      "energy": [
+        89.9638422862712,
+        86.27047176784106,
+        86.05611241794085
+      ],
+      "endpointInitialSelections": 0,
+      "independentFormatAndPreviewVerified": true,
+      "hashes": {
+        "sourcePNG": "8a3dd923c2c926a1977b68430fa1c854f2f7d2cd46a5d572a8d1bf10b49bd37f",
+        "IR": "8d3a7a8ec31ebba146f4b6b02b675200a93334d7e6a2bb0761b96f9592544956",
+        "profile": "5110c7776ad868dc0b5e752e8836ef2698004bab7d76c939f27fa9a558918e3c",
+        "ANSI": "a772cea8adea4a97ebf5679ff6b88d91619d83cd140d4b03857273d1665543fe",
+        "PNG": "3f46a5d0f8c9e76e67363d994d83adb42c34be629b80355c16820e4bde2e25b9"
+      },
+      "sourceHashes": {
+        "structure": "3f15ee7f371bcd74ec3a94129333a9b2fb119be42bafaad9dca1d32b06c793fb",
+        "synthesis": "ed4834158fb906735075075c82a32f27d36c980ce7f053cd793997bdd2f6fc96",
+        "core": "3070f13a512e3009931004eb6d19b920753e82f83e59ce139c57750209d0f86a"
+      },
+      "workUnits": 115343216,
+      "memoryBytes": 125448092
+    },
+    {
+      "family": "arcade",
+      "treatment": "endpoint-passes0",
+      "mode": "architecture",
+      "metrics": {
+        "rgbRMSE": 77.75419098347555,
+        "meanDeltaE76": 33.359999244333636,
+        "directionalRetention": 0.3933474246405783,
+        "sourceRelativeSeamMAE": 18.22197651836158,
+        "isolatedGlyphFraction": 0.2428125,
+        "glyphEntropyBits": 3.2088538761251315,
+        "glyphCount": 137,
+        "paletteConcentration4": 1.0,
+        "spatialResidualSecondDifference": 33.59160134285031,
+        "sourceEdgeCrossingPairs": 2147,
+        "sourceEdgeVerticalSeamPairs": 1380,
+        "sourceEdgeHorizontalSeamPairs": 767,
+        "sourceEdgeContinuitySupport": 0.5191650151734469,
+        "sourceEdgeIndependentEndpointSupport": 0.5656554592061054,
+        "sourceEdgeDisconnectedSupportGap": 0.04649044403265841,
+        "sourceEdgeSupportedPairFraction": 0.49790405216581274,
+        "sourceEdgeTolerancePixels": 2,
+        "sourceEdgeContrastThreshold": 8.0,
+        "attributePaletteConcentration4": 1.0,
+        "paletteCoverageConcentration4": 1.0,
+        "paletteCoverageEntropyBits": 0.6359407100810579,
+        "paletteCoverageEffectiveColors": 1.553950674104156,
+        "paletteCoverageHistogram": {
+          "0": 0.8849516210487173,
+          "7": 0.014199123149751358,
+          "8": 0.08671545694971088,
+          "15": 0.014133798851820529
+        }
+      },
+      "fitMs": 5439.463001,
+      "initialEnergy": 103.53008594903004,
+      "finalEnergy": 103.53008594903004,
+      "energy": [
+        103.53008594903004
+      ],
+      "endpointInitialSelections": 135,
+      "independentFormatAndPreviewVerified": true,
+      "hashes": {
+        "sourcePNG": "8a3dd923c2c926a1977b68430fa1c854f2f7d2cd46a5d572a8d1bf10b49bd37f",
+        "IR": "8d3a7a8ec31ebba146f4b6b02b675200a93334d7e6a2bb0761b96f9592544956",
+        "profile": "4aa56d62556a7763f969678ec02b9c4f8277c9b1ae6ce0bac4a0c7378a395218",
+        "ANSI": "bc4ee4d3679987903c52c1b33786b2894e8c21513f42f938c3f62a44dffcd9c8",
+        "PNG": "574d82fd359e65ca6dd2f42a132c25b70968b92a0ba5ae7ce47428afa6626c8a"
+      },
+      "sourceHashes": {
+        "structure": "3f15ee7f371bcd74ec3a94129333a9b2fb119be42bafaad9dca1d32b06c793fb",
+        "synthesis": "753f3d806416c33fd7783562b1d4e93354834a2ab43322429e083b85fd8f1641",
+        "core": "3070f13a512e3009931004eb6d19b920753e82f83e59ce139c57750209d0f86a"
+      },
+      "workUnits": 109365616,
+      "memoryBytes": 126881692
+    },
+    {
+      "family": "arcade",
+      "treatment": "endpoint-passes2",
+      "mode": "architecture",
+      "metrics": {
+        "rgbRMSE": 77.66946386361876,
+        "meanDeltaE76": 33.34244286869239,
+        "directionalRetention": 0.39501531764311765,
+        "sourceRelativeSeamMAE": 17.84312764830508,
+        "isolatedGlyphFraction": 0.2353125,
+        "glyphEntropyBits": 3.140388578744836,
+        "glyphCount": 135,
+        "paletteConcentration4": 1.0,
+        "spatialResidualSecondDifference": 34.139897179785905,
+        "sourceEdgeCrossingPairs": 2147,
+        "sourceEdgeVerticalSeamPairs": 1380,
+        "sourceEdgeHorizontalSeamPairs": 767,
+        "sourceEdgeContinuitySupport": 0.5265690677933322,
+        "sourceEdgeIndependentEndpointSupport": 0.5667847672839136,
+        "sourceEdgeDisconnectedSupportGap": 0.04021569949058138,
+        "sourceEdgeSupportedPairFraction": 0.5067536096879367,
+        "sourceEdgeTolerancePixels": 2,
+        "sourceEdgeContrastThreshold": 8.0,
+        "attributePaletteConcentration4": 1.0,
+        "paletteCoverageConcentration4": 1.0,
+        "paletteCoverageEntropyBits": 0.6409207789855892,
+        "paletteCoverageEffectiveColors": 1.559324057545378,
+        "paletteCoverageHistogram": {
+          "0": 0.8819702044666303,
+          "7": 0.013145498381959442,
+          "8": 0.09150650131906446,
+          "15": 0.013377795832345782
+        }
+      },
+      "fitMs": 6175.279168,
+      "initialEnergy": 103.53008594903004,
+      "finalEnergy": 99.2839708481182,
+      "energy": [
+        103.53008594903004,
+        99.40450285236624,
+        99.2839708481182
+      ],
+      "endpointInitialSelections": 135,
+      "independentFormatAndPreviewVerified": true,
+      "hashes": {
+        "sourcePNG": "8a3dd923c2c926a1977b68430fa1c854f2f7d2cd46a5d572a8d1bf10b49bd37f",
+        "IR": "8d3a7a8ec31ebba146f4b6b02b675200a93334d7e6a2bb0761b96f9592544956",
+        "profile": "5110c7776ad868dc0b5e752e8836ef2698004bab7d76c939f27fa9a558918e3c",
+        "ANSI": "2ae4d535a22ae5d4ef7818351ce005b5a97c8f96eb4696a7b4ed2e7f82dc51f0",
+        "PNG": "8b2ee88e269f0d1940be34f99ea9e30448ece4901bfa5f7f550d061d56f577e4"
+      },
+      "sourceHashes": {
+        "structure": "3f15ee7f371bcd74ec3a94129333a9b2fb119be42bafaad9dca1d32b06c793fb",
+        "synthesis": "753f3d806416c33fd7783562b1d4e93354834a2ab43322429e083b85fd8f1641",
+        "core": "3070f13a512e3009931004eb6d19b920753e82f83e59ce139c57750209d0f86a"
+      },
+      "workUnits": 117020016,
+      "memoryBytes": 126881692
+    },
+    {
+      "family": "geometry",
+      "treatment": "base-passes2",
+      "mode": "architecture",
+      "metrics": {
+        "rgbRMSE": 58.340657152780075,
+        "meanDeltaE76": 20.179626073302877,
+        "directionalRetention": 0.3076974381161831,
+        "sourceRelativeSeamMAE": 29.725176553672313,
+        "isolatedGlyphFraction": 0.08375,
+        "glyphEntropyBits": 3.4547486781569723,
+        "glyphCount": 93,
+        "paletteConcentration4": 1.0,
+        "spatialResidualSecondDifference": 26.72710083941324,
+        "sourceEdgeCrossingPairs": 2578,
+        "sourceEdgeVerticalSeamPairs": 1716,
+        "sourceEdgeHorizontalSeamPairs": 862,
+        "sourceEdgeContinuitySupport": 0.6085481713963072,
+        "sourceEdgeIndependentEndpointSupport": 0.6357151831509625,
+        "sourceEdgeDisconnectedSupportGap": 0.027167011754655208,
+        "sourceEdgeSupportedPairFraction": 0.5969743987587277,
+        "sourceEdgeTolerancePixels": 2,
+        "sourceEdgeContrastThreshold": 8.0,
+        "attributePaletteConcentration4": 1.0,
+        "paletteCoverageConcentration4": 1.0,
+        "paletteCoverageEntropyBits": 0.9536110587564334,
+        "paletteCoverageEffectiveColors": 1.9367141824600458,
+        "paletteCoverageHistogram": {
+          "0": 0.8032512244980171,
+          "7": 0.02405066652180949,
+          "8": 0.1338502128746518,
+          "15": 0.03884789610552161
+        }
+      },
+      "fitMs": 5755.693235999999,
+      "initialEnergy": 158.2337318775172,
+      "finalEnergy": 152.80409181062896,
+      "energy": [
+        158.2337318775172,
+        152.8930722912369,
+        152.80409181062896
+      ],
+      "endpointInitialSelections": 0,
+      "independentFormatAndPreviewVerified": true,
+      "hashes": {
+        "sourcePNG": "8f463dda8f6bd5c28e8d38cf50f25f5f0e9899c50caaeb774f59d200087a0921",
+        "IR": "4f1ffd203d8cf5c969065ecd7582f664f3ea3d5b62dd73cf7f09f63ca81cc76f",
+        "profile": "5110c7776ad868dc0b5e752e8836ef2698004bab7d76c939f27fa9a558918e3c",
+        "ANSI": "cc1da53609f2c52134b1a0afccdd509718402734bc54b0ef9e4fa134142266fb",
+        "PNG": "511888151cf03d3c07c9911aa00377352ed830dde07ad774e85c7a7a413b0c80"
+      },
+      "sourceHashes": {
+        "structure": "3f15ee7f371bcd74ec3a94129333a9b2fb119be42bafaad9dca1d32b06c793fb",
+        "synthesis": "ed4834158fb906735075075c82a32f27d36c980ce7f053cd793997bdd2f6fc96",
+        "core": "3070f13a512e3009931004eb6d19b920753e82f83e59ce139c57750209d0f86a"
+      },
+      "workUnits": 115343216,
+      "memoryBytes": 125448092
+    },
+    {
+      "family": "geometry",
+      "treatment": "endpoint-passes0",
+      "mode": "architecture",
+      "metrics": {
+        "rgbRMSE": 59.045928230700206,
+        "meanDeltaE76": 20.293820850193946,
+        "directionalRetention": 0.32446452625358435,
+        "sourceRelativeSeamMAE": 31.24171521892655,
+        "isolatedGlyphFraction": 0.0896875,
+        "glyphEntropyBits": 3.5327431319933496,
+        "glyphCount": 92,
+        "paletteConcentration4": 1.0,
+        "spatialResidualSecondDifference": 27.670146225188372,
+        "sourceEdgeCrossingPairs": 2578,
+        "sourceEdgeVerticalSeamPairs": 1716,
+        "sourceEdgeHorizontalSeamPairs": 862,
+        "sourceEdgeContinuitySupport": 0.6143429574344952,
+        "sourceEdgeIndependentEndpointSupport": 0.6450327320372624,
+        "sourceEdgeDisconnectedSupportGap": 0.0306897746027672,
+        "sourceEdgeSupportedPairFraction": 0.604344453064391,
+        "sourceEdgeTolerancePixels": 2,
+        "sourceEdgeContrastThreshold": 8.0,
+        "attributePaletteConcentration4": 1.0,
+        "paletteCoverageConcentration4": 1.0,
+        "paletteCoverageEntropyBits": 0.968774551816536,
+        "paletteCoverageEffectiveColors": 1.9571774311813732,
+        "paletteCoverageHistogram": {
+          "0": 0.8055689996941056,
+          "7": 0.02915851927245967,
+          "8": 0.12030012096001769,
+          "15": 0.04497236007341712
+        }
+      },
+      "fitMs": 5543.309017,
+      "initialEnergy": 192.4701387711559,
+      "finalEnergy": 192.4701387711559,
+      "energy": [
+        192.4701387711559
+      ],
+      "endpointInitialSelections": 200,
+      "independentFormatAndPreviewVerified": true,
+      "hashes": {
+        "sourcePNG": "8f463dda8f6bd5c28e8d38cf50f25f5f0e9899c50caaeb774f59d200087a0921",
+        "IR": "4f1ffd203d8cf5c969065ecd7582f664f3ea3d5b62dd73cf7f09f63ca81cc76f",
+        "profile": "4aa56d62556a7763f969678ec02b9c4f8277c9b1ae6ce0bac4a0c7378a395218",
+        "ANSI": "1cb61b68d6b12895b6c5ab48ea3fa79fc9b4cae39f9dc423929e6a6659179a39",
+        "PNG": "21e2caeaa0f756d100ce776c2a3fa9200351bcf34a4a17df44f3e38983e39bd9"
+      },
+      "sourceHashes": {
+        "structure": "3f15ee7f371bcd74ec3a94129333a9b2fb119be42bafaad9dca1d32b06c793fb",
+        "synthesis": "753f3d806416c33fd7783562b1d4e93354834a2ab43322429e083b85fd8f1641",
+        "core": "3070f13a512e3009931004eb6d19b920753e82f83e59ce139c57750209d0f86a"
+      },
+      "workUnits": 109365616,
+      "memoryBytes": 126881692
+    },
+    {
+      "family": "geometry",
+      "treatment": "endpoint-passes2",
+      "mode": "architecture",
+      "metrics": {
+        "rgbRMSE": 59.40057770076732,
+        "meanDeltaE76": 20.372716950492848,
+        "directionalRetention": 0.32705281795857805,
+        "sourceRelativeSeamMAE": 31.03452507062147,
+        "isolatedGlyphFraction": 0.093125,
+        "glyphEntropyBits": 3.50764275422845,
+        "glyphCount": 87,
+        "paletteConcentration4": 1.0,
+        "spatialResidualSecondDifference": 27.879156255271592,
+        "sourceEdgeCrossingPairs": 2578,
+        "sourceEdgeVerticalSeamPairs": 1716,
+        "sourceEdgeHorizontalSeamPairs": 862,
+        "sourceEdgeContinuitySupport": 0.6182568931505604,
+        "sourceEdgeIndependentEndpointSupport": 0.6479718805607942,
+        "sourceEdgeDisconnectedSupportGap": 0.02971498741023387,
+        "sourceEdgeSupportedPairFraction": 0.6155934833204034,
+        "sourceEdgeTolerancePixels": 2,
+        "sourceEdgeContrastThreshold": 8.0,
+        "attributePaletteConcentration4": 1.0,
+        "paletteCoverageConcentration4": 1.0,
+        "paletteCoverageEntropyBits": 0.9664658294221822,
+        "paletteCoverageEffectiveColors": 1.9540478953758877,
+        "paletteCoverageHistogram": {
+          "0": 0.8063306227248779,
+          "7": 0.030197323273564506,
+          "8": 0.12010197455020148,
+          "15": 0.043370079451356104
+        }
+      },
+      "fitMs": 7243.375808000001,
+      "initialEnergy": 192.4701387711559,
+      "finalEnergy": 184.82670725864108,
+      "energy": [
+        192.4701387711559,
+        185.0201080772,
+        184.82670725864108
+      ],
+      "endpointInitialSelections": 200,
+      "independentFormatAndPreviewVerified": true,
+      "hashes": {
+        "sourcePNG": "8f463dda8f6bd5c28e8d38cf50f25f5f0e9899c50caaeb774f59d200087a0921",
+        "IR": "4f1ffd203d8cf5c969065ecd7582f664f3ea3d5b62dd73cf7f09f63ca81cc76f",
+        "profile": "5110c7776ad868dc0b5e752e8836ef2698004bab7d76c939f27fa9a558918e3c",
+        "ANSI": "1840e9e82b73e44a571727a663c775d2728db9b3788d7c3473fc1adf19a4b67e",
+        "PNG": "9d8926d68484c7a8ba191f8885c55f09f91bf286126e1cd1689e004254fb9954"
+      },
+      "sourceHashes": {
+        "structure": "3f15ee7f371bcd74ec3a94129333a9b2fb119be42bafaad9dca1d32b06c793fb",
+        "synthesis": "753f3d806416c33fd7783562b1d4e93354834a2ab43322429e083b85fd8f1641",
+        "core": "3070f13a512e3009931004eb6d19b920753e82f83e59ce139c57750209d0f86a"
+      },
+      "workUnits": 117020016,
+      "memoryBytes": 126881692
+    }
+  ]
+}

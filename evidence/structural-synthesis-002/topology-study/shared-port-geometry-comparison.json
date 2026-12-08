@@ -1,0 +1,134 @@
+{
+  "records": {
+    "geometry-font16-original-passes2": {
+      "rgbRMSE": 58.16964482390109,
+      "meanDeltaE76": 20.055717957149874,
+      "directionalRetention": 0.31061249942621344,
+      "sourceRelativeSeamMAE": 28.372515007062148,
+      "isolatedGlyphFraction": 0.0825,
+      "glyphEntropyBits": 3.409564981463758,
+      "glyphCount": 99,
+      "paletteConcentration4": 1.0,
+      "spatialResidualSecondDifference": 26.174975618884954,
+      "sourceEdgeCrossingPairs": 2578,
+      "sourceEdgeVerticalSeamPairs": 1716,
+      "sourceEdgeHorizontalSeamPairs": 862,
+      "sourceEdgeContinuitySupport": 0.6201094025276352,
+      "sourceEdgeIndependentEndpointSupport": 0.6462541958728995,
+      "sourceEdgeDisconnectedSupportGap": 0.02614479334526417,
+      "sourceEdgeSupportedPairFraction": 0.6183087664856478,
+      "sourceEdgeTolerancePixels": 2,
+      "sourceEdgeContrastThreshold": 8.0,
+      "energy": [
+        156.7692104401527,
+        152.55121516160594,
+        152.49321286562534
+      ],
+      "estimate": {
+        "workUnits": 101727616,
+        "memoryBytes": 13175900,
+        "breakdown": {
+          "structure": 14953512,
+          "target": 2022400,
+          "palette": 5148832,
+          "nativeDetail": 30520,
+          "multiscale": 666752,
+          "search": 61024000,
+          "candidates": 9932800,
+          "boundaries": 2764800,
+          "refinement": 4608000,
+          "objective": 576000
+        }
+      },
+      "synthesisSHA256": "8450d21e57d0c609cd0c73facfe3d4d312c5fd09fefb809298a0aea53d0b30c2",
+      "ansiSHA256": "22fca0c3a927dbf14263a8dca904e17e6873233947f722cd175865958880203c"
+    },
+    "geometry-font16-shared-port-passes0": {
+      "rgbRMSE": 58.45423277318387,
+      "meanDeltaE76": 20.15847188572414,
+      "directionalRetention": 0.31931931793186463,
+      "sourceRelativeSeamMAE": 30.13972457627118,
+      "isolatedGlyphFraction": 0.085,
+      "glyphEntropyBits": 3.4579744391394165,
+      "glyphCount": 93,
+      "paletteConcentration4": 1.0,
+      "spatialResidualSecondDifference": 26.709991820245726,
+      "sourceEdgeCrossingPairs": 2578,
+      "sourceEdgeVerticalSeamPairs": 1716,
+      "sourceEdgeHorizontalSeamPairs": 862,
+      "sourceEdgeContinuitySupport": 0.6352893211196059,
+      "sourceEdgeIndependentEndpointSupport": 0.6700043573316629,
+      "sourceEdgeDisconnectedSupportGap": 0.03471503621205699,
+      "sourceEdgeSupportedPairFraction": 0.6342125678820791,
+      "sourceEdgeTolerancePixels": 2,
+      "sourceEdgeContrastThreshold": 8.0,
+      "energy": [
+        184.53547604261206
+      ],
+      "estimate": {
+        "workUnits": 98988416,
+        "memoryBytes": 14609500,
+        "breakdown": {
+          "structure": 14953512,
+          "sharedPorts": 2252800,
+          "target": 2022400,
+          "palette": 5148832,
+          "nativeDetail": 30520,
+          "multiscale": 666752,
+          "search": 61024000,
+          "candidates": 9932800,
+          "boundaries": 2764800,
+          "refinement": 0,
+          "objective": 192000
+        }
+      },
+      "synthesisSHA256": "9c8c22ee307bc0b278281e5a91a72e185a90dea6df65e93cad304b362c56718f",
+      "ansiSHA256": "4db2ee1808b2dcdefd5af603fa59045bfb83015a2ef07f561f98e034fb1ea452"
+    },
+    "geometry-font16-shared-port-passes2": {
+      "rgbRMSE": 58.16994473697844,
+      "meanDeltaE76": 20.077168465091834,
+      "directionalRetention": 0.3171033301589819,
+      "sourceRelativeSeamMAE": 28.863974223163844,
+      "isolatedGlyphFraction": 0.0921875,
+      "glyphEntropyBits": 3.4549328490303957,
+      "glyphCount": 99,
+      "paletteConcentration4": 1.0,
+      "spatialResidualSecondDifference": 26.497599821995895,
+      "sourceEdgeCrossingPairs": 2578,
+      "sourceEdgeVerticalSeamPairs": 1716,
+      "sourceEdgeHorizontalSeamPairs": 862,
+      "sourceEdgeContinuitySupport": 0.634487572777077,
+      "sourceEdgeIndependentEndpointSupport": 0.6589871178864508,
+      "sourceEdgeDisconnectedSupportGap": 0.024499545109373733,
+      "sourceEdgeSupportedPairFraction": 0.6384794414274632,
+      "sourceEdgeTolerancePixels": 2,
+      "sourceEdgeContrastThreshold": 8.0,
+      "energy": [
+        184.53547604261206,
+        176.18438846334388,
+        175.9980625089346
+      ],
+      "estimate": {
+        "workUnits": 106642816,
+        "memoryBytes": 14609500,
+        "breakdown": {
+          "structure": 14953512,
+          "sharedPorts": 4915200,
+          "target": 2022400,
+          "palette": 5148832,
+          "nativeDetail": 30520,
+          "multiscale": 666752,
+          "search": 61024000,
+          "candidates": 9932800,
+          "boundaries": 2764800,
+          "refinement": 4608000,
+          "objective": 576000
+        }
+      },
+      "synthesisSHA256": "9c8c22ee307bc0b278281e5a91a72e185a90dea6df65e93cad304b362c56718f",
+      "ansiSHA256": "5b0b2ae545cf3e76bf41a5b25597806b6d4df7cbaef113c34b73ecfc632abd71"
+    }
+  },
+  "changedCells": 419
+}

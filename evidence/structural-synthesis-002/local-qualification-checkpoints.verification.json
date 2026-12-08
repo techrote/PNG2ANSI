@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "verifiedFiles": 86,
+  "partialOutputs": [
+    {
+      "id": "01-default-80x40-full-4x8",
+      "ansiSHA256": "41f02598ef557316a0d95ffc00017421f44acca9a324926c91fea53c205d92ee",
+      "pngSHA256": "36d2a570b71cd969b733f6907c8f078d7c43ed9954f92e2cfb57fc36f02ae317",
+      "independentPixelAgreement": true
+    },
+    {
+      "id": "01b-native-font16-80x40-full-4x8",
+      "ansiSHA256": "3a0fa163241a50ba49884d48d10923fcfa0dd049953b4be08415ecf88b9ce628",
+      "pngSHA256": "34608eacd6d7dde2a395ed702396696171a795bf4c8f861f18730061751a65b4",
+      "independentPixelAgreement": true
+    },
+    {
+      "id": "04-detailed-40x20-full-8x16",
+      "ansiSHA256": "001ab381fbdb643e7f429c538ccaefe9c4f62c3faabfa2fbf23681ec94ed1421",
+      "pngSHA256": "1e441cec2366c0d69cb2ca0202fc56be9c3e0a0916e7d21c03d3404cb4945eae",
+      "independentPixelAgreement": true
+    }
+  ],
+  "archiveSHA256": "4fdc73dac7ef4680ea1356d3d64e6ef101b481be5ef3aba01653419cf57c4752",
+  "archiveBytes": 1183044
+}

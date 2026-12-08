@@ -1,0 +1,4 @@
+Images 01 through 12: self-authored procedural illustrations, CC0 1.0 Universal (public-domain dedication).
+Generator code: repository MIT license.
+13: existing PNG2ANSI bundled sample, referenced unchanged; not relicensed here.
+14: public-domain official U.S. Navy portrait of Grace Hopper by James S. Davis, resized/letterboxed from the Matplotlib sample-data copy. See assets/qualification/SOURCES.md for provenance.

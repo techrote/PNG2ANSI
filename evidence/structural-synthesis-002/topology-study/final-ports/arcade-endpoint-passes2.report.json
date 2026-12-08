@@ -1,0 +1,79 @@
+{
+  "runtime": "v24.22.3",
+  "irSHA256": "8d3a7a8ec31ebba146f4b6b02b675200a93334d7e6a2bb0761b96f9592544956",
+  "captureHTMLSHA256": "1e098beeac489249e54ed9eb8e91adc5c749c9e8ff28cee24cfa28abde2aa3e9",
+  "captureBrowser": "firefox",
+  "captureBrowserVersion": "153.0",
+  "sourceHashes": {
+    "structure": "3f15ee7f371bcd74ec3a94129333a9b2fb119be42bafaad9dca1d32b06c793fb",
+    "synthesis": "753f3d806416c33fd7783562b1d4e93354834a2ab43322429e083b85fd8f1641",
+    "core": "3070f13a512e3009931004eb6d19b920753e82f83e59ce139c57750209d0f86a"
+  },
+  "synthesisSHA256": "753f3d806416c33fd7783562b1d4e93354834a2ab43322429e083b85fd8f1641",
+  "structureSHA256": "3f15ee7f371bcd74ec3a94129333a9b2fb119be42bafaad9dca1d32b06c793fb",
+  "coreSHA256": "3070f13a512e3009931004eb6d19b920753e82f83e59ce139c57750209d0f86a",
+  "workUnits": 117020016,
+  "memoryBytes": 126881692,
+  "ansiSHA256": "2ae4d535a22ae5d4ef7818351ce005b5a97c8f96eb4696a7b4ed2e7f82dc51f0",
+  "rgbSHA256": "0fce483c8ca1b3496d714b31c8ba50957cf58a5ab9b4002b7b182038b53605d2",
+  "fitMs": 6175.279168,
+  "estimate": {
+    "workUnits": 113167064,
+    "memoryBytes": 14675356,
+    "breakdown": {
+      "structure": 14953512,
+      "sharedPortEndpoints": 2086400,
+      "sharedPorts": 4915200,
+      "target": 2022400,
+      "palette": 5684896,
+      "nativeDetail": 245904,
+      "multiscale": 666752,
+      "search": 61024000,
+      "candidates": 13619200,
+      "boundaries": 2764800,
+      "refinement": 4608000,
+      "objective": 576000
+    }
+  },
+  "diagnostics": {
+    "mode": "architecture",
+    "endpointInitialSelections": 135,
+    "toneAnchors": [
+      223,
+      222,
+      254,
+      176,
+      177,
+      178
+    ],
+    "energy": [
+      103.53008594903004,
+      99.40450285236624,
+      99.2839708481182
+    ],
+    "initialEnergy": 103.53008594903004,
+    "finalEnergy": 99.2839708481182,
+    "changed": [
+      403,
+      32
+    ],
+    "passesCompleted": 2,
+    "candidatesPerCell": 6,
+    "storedCandidates": 19200,
+    "fullSearchCells": 800,
+    "fullSearchQuota": 800,
+    "evaluatedCandidates": 100864,
+    "pairEvaluations": 169560,
+    "sampleDotProducts": 35352480,
+    "workUnits": 113167064,
+    "memoryBytes": 14675356,
+    "regionColumns": 14,
+    "regionRows": 7,
+    "silhouetteThreshold": null,
+    "elapsedMs": 6170.213411
+  },
+  "profileSHA256": "5110c7776ad868dc0b5e752e8836ef2698004bab7d76c939f27fa9a558918e3c",
+  "pngSHA256": "8b2ee88e269f0d1940be34f99ea9e30448ece4901bfa5f7f550d061d56f577e4",
+  "sourcePNGSHA256": "8a3dd923c2c926a1977b68430fa1c854f2f7d2cd46a5d572a8d1bf10b49bd37f",
+  "independentFormatAndPreviewVerified": true
+}
