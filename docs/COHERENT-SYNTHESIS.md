@@ -1,0 +1,131 @@
+# Bounded coherent synthesis
+
+This experimental, web-only engine consumes the same raster font masks and
+emits the same chosen/foreground/background cells as the legacy converter.
+It preserves CP437 codes, sixteen foreground colours, eight background
+colours and reference-vocabulary membership.
+
+## Candidate search and fine-detail protection
+
+Actual raster-derived glyph topology supplies directional signatures,
+complexity and antialiased face occupancy. Source analysis supplies
+multiscale edges, colour-sensitive orientation, salience and texture.
+
+A half-sized sampling grid first shortlists 24–48 shapes using continuous
+least-squares RGB fits and a bounded max heap. Salient cells receive more
+coarse candidates. The surviving shapes are fitted again at full sample
+resolution, producing a sixteen-shape shortlist and a configurable pool of
+2–12 glyph/colour choices per cell. Sparse and dense coverage extrema and
+horizontal/vertical representatives survive ties. Those anchors fix bright,
+flat regions that an ASCII-first shortlist cannot represent correctly.
+
+Half-size sampling can cancel thin lines and alternating textures. The
+engine therefore measures the RGB variance lost inside each coarse bin and
+allocates full-resolution search to the highest-loss cells. The quota is
+floor(cells × min(0.5, detail × 0.25)); default detail 1 protects at most a
+quarter of cells. Vocabularies of at most 48 masks use full search directly.
+The quota is an independent hard loop bound, not an input-dependent escape
+hatch. Diagnostics report its allowance and actual usage. No full-search
+fallback can silently exceed it.
+
+## Modes and colour restraint
+
+Modes change target construction and objective weights, rather than just
+renaming profiles:
+
+| Mode | Target construction and objective emphasis |
+| --- | --- |
+| Structural | Edge-preserving low-frequency volume, direction fitting and moderate seam coherence. |
+| Mechanical ink | Sparse coloured edge/accent ink, little low-frequency fill, restrained texture and black background. |
+| Architecture | Stronger linework, faint plane hierarchy, directional emphasis and connected boundaries on black. |
+| BBS illustration | Discrete tonal bands with contour accents and stronger regional colour coherence. |
+| Organic | Smooth volume with controlled residual texture, soft structural accents and weaker axial pressure. |
+| Silhouette | Image-derived Otsu threshold, compressed chroma, binary region emphasis and strong coherence. |
+| Restrained photo | Gentler simplification, stronger reconstruction term and lighter structural penalties. |
+| Geometric | Quantized planes and cell-scale simplification, with strong regional and boundary objectives. |
+
+Regional palettes use greedy weighted medoid selection over the fixed sixteen
+colours. Salient pixels have extra weight. Similar neighbouring regions share
+a small amount of histogram support to reduce arbitrary tile seams. Each
+region includes a legal background inside its configured palette budget;
+foreground/background selection never adds an unbudgeted colour. Different
+regions may legitimately use different palettes, so palette_size limits each
+region rather than the entire image.
+
+The reference-bias control uses only actual reference counts supplied by the
+caller. It is inert without that evidence, and never interprets built-in
+glyph order as frequency. Counts must be finite and nonnegative. Its weak
+logarithmic prior cannot introduce a glyph outside the allowed masks.
+
+## One fixed neighbourhood objective
+
+The unary term combines weighted RGB error with source-guided directional
+fitting and texture restraint. A cell retains at most two colour alternatives
+for one shape, so one glyph cannot fill the entire candidate pool.
+
+Pairwise terms compare actual RGB differences at touching glyph faces to the
+target source differences. Real source discontinuities remain permitted;
+unexplained broken lines and colour seams incur cost. Font margins,
+antialiasing and foreground/background complementarity are included through
+rendered colours, rather than glyph-ID comparisons. A colour-residual term
+encourages coherent region shading. Directional agreement is weighted by
+source salience and weighted RGB contrast, so isoluminant red/blue structure
+remains active. Ink amplitude uses physical gradient magnitude rather than
+normalized edge confidence; smooth ramps therefore remain sparse instead of
+becoming full white sheets. Architectural linework combines thin contours
+with weaker adjacent support, and suppresses incoherent high-frequency ink.
+
+Alternating coordinate descent updates one cell at a time and accepts only
+a strict decrease of its local contribution to the fixed global objective.
+The measured total energy is therefore nonincreasing. Optional inspection
+marks every cell changed during any pass, including when the final stationary
+pass changes no cells; per-pass counts remain separate diagnostics. A stationary pass
+stops early. The objective is an engineering diagnostic, not a universal
+artistic-quality score or a claim of globally optimal synthesis.
+
+## Work and memory bounds
+
+estimate(config, glyphCount) includes source analysis, target preparation,
+palette selection, multiscale preparation, candidate work, boundary colours,
+every permitted refinement pass and objective measurements. Optional full
+search is budgeted using the dearer path when coarse search would be more
+expensive on tiny sample grids. Units are bounded scalar sample/colour work
+estimates consistent with the legacy guard, not exact CPU instructions or
+wall-clock seconds.
+
+The engine independently refuses estimated allocation above 256 MiB, even
+when the browser work ceiling is overridden. The parent pipeline separately
+budgets decoding, preprocessing, raster masks, preview and export. Regional
+JavaScript arrays and sorting indices are included conservatively.
+
+With the recovered structure/core implementations, default 80×40 / 4×8 /
+224-mask synthesis was evaluated in the available V8 runtime at 98,382,920
+units; the complete parent-pipeline estimate was 105,913,416. The unchanged
+default ceiling remains 125,000,000. These are deterministic estimates,
+not measured latency or peak process memory.
+
+## Qualification evidence and limits
+
+Ten tests executed against the recovered modules in the available V8 runtime.
+After executor recovery, twelve synthesis tests passed in Node, including
+additional ink-amplitude and isoluminant-colour regressions: exact legal-cell reconstruction, bright-flat coverage,
+reference restrictions, palette budgets, deterministic repetition,
+nonincreasing optimisation energy, distinct mode outputs, reference-count
+validation, malformed input rejection, bounded multiscale work, tiny-grid
+cost and memory guards. The same tests are supplied as ordinary Node tests
+for repository CI. Browser and native-artwork qualification belongs to the
+parent campaign; these pure-JavaScript tests do not establish font-rasterizer
+parity or universal aesthetic improvement.
+
+A ten-seed comparison against identical full-resolution per-glyph search
+used 96 self-authored raster masks and 1,280 total cells, alternating exact
+and noisy legal-cell sources. Both methods selected identical cells in
+this deliberately limited campaign. Multiscale RGB dot work was 81.1% of
+the full-search count. This does not prove losslessness for arbitrary
+images; the approximation must still be reviewed on actual artwork.
+
+Reproduce the candidate comparison with `node tests/synthesis-candidates.benchmark.mjs`.
+The report records hashes of both source modules. The research harness changes
+only coarse-candidate selection in an in-memory reference copy, never the
+production source or its safety policy. The recovered implementation was also
+rerun under Node; its 1,280 compared cells and work ratio matched the V8 run.

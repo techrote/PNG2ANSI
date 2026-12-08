@@ -13,7 +13,7 @@
 </head>
 <body>
   <header class="masthead">
-    <div class="brand"><span class="brand-mark">P2A</span><div><h1>PNG2ANSI</h1><p>CP437 RASTER FITTING CONSOLE // OFFLINE</p></div></div>
+    <div class="brand"><span class="brand-mark">P2A</span><div><h1>PNG2ANSI</h1><p>CP437 STRUCTURAL SYNTHESIS // OFFLINE</p></div></div>
     <div class="header-tools">
       <label class="theme-control" for="theme-select"><span>THEME://</span><select id="theme-select">
         <option value="industrial-chase">industrial-chase</option>
@@ -27,24 +27,41 @@
   </header>
 
   <main>
-    <section class="workbench" aria-label="Conversion workbench">
+    <section class="workspace-toolbar" aria-label="Synthesis and inspection">
+      <label for="engine-select">Engine <select id="engine-select"><option value="legacy">Legacy fitting · v2</option><option value="synthesis">Structural synthesis · v3 experimental</option></select></label>
+      <label class="compare-control" for="compare-legacy"><input id="compare-legacy" type="checkbox" disabled>Compare matched legacy</label>
+      <label for="preview-scale">Display <select id="preview-scale"><option value="fit">Fit view</option><option value="1">Native 1×</option><option value="2">Enlarged 2×</option><option value="4">Enlarged 4×</option></select></label>
+      <label for="inspection-mode">Inspect <select id="inspection-mode"><option value="result">Finished artwork</option><option value="glyph-grid">Glyph boundaries</option><option value="edges" disabled>Source structure</option><option value="palette" disabled>Cell palette assignments</option><option value="regions" disabled>Regional colour vocabularies</option></select></label>
+      <div class="job-actions"><button id="run-conversion" disabled>Run conversion</button><button id="cancel-conversion" disabled>Cancel</button></div>
+    </section>
+    <p id="profile-boundary" class="profile-boundary">Schema v2 · legacy conversion and portable pyANSI profile.</p>
+    <section id="workbench" class="workbench" aria-label="Conversion workbench">
       <article class="viewport source-panel">
         <div class="panel-head"><div><span class="eyebrow">01 / input</span><h2>Source raster</h2></div><div class="source-actions"><button id="load-sample" title="Load the bundled cyberpunk machinery sample">LOAD SAMPLE</button><label class="button primary">CHOOSE IMAGE<input id="source-file" type="file" accept="image/png,image/jpeg,image/webp,image/bmp"></label></div></div>
-        <div id="source-stage" class="stage empty"><div class="empty-state"><div class="drop-icon">＋</div><strong>Drop a source image</strong><small>PNG, JPEG, WebP or BMP</small></div><img id="source-preview" alt="Source preview"></div>
+        <div id="source-stage" class="stage empty"><div class="empty-state"><div class="drop-icon">＋</div><strong>Drop a source image</strong><small>PNG, JPEG, WebP or BMP</small><small>Up to 64 MiB · 16,777,216 source pixels</small></div><div id="source-frame" class="preview-frame"><img id="source-preview" alt="Source preview"></div></div>
         <div id="source-meta" class="meta-row"><span>No image loaded</span><span>Local memory only</span></div>
       </article>
 
       <article class="viewport output-panel">
-        <div class="panel-head"><div><span class="eyebrow">02 / result</span><h2>ANSI preview</h2></div><div class="status-wrap"><span id="status-dot" class="status-dot"></span><span id="status">Waiting for source</span></div></div>
-        <div id="output-stage" class="stage ansi-stage empty"><div class="empty-state"><div class="terminal-glyph">▦</div><strong>80 × 40 cells</strong><small>Windows Terminal 16-colour palette</small></div><img id="ansi-preview" alt="ANSI rendering preview"></div>
+        <div class="panel-head"><div><span class="eyebrow">02 / current result</span><h2>ANSI preview</h2></div><div class="status-wrap"><span id="status-dot" class="status-dot"></span><span id="status" role="status" aria-live="polite">Waiting for source</span></div></div>
+        <div id="output-stage" class="stage ansi-stage empty"><div class="empty-state"><div class="terminal-glyph">▦</div><strong>Current result</strong><small>Windows Terminal 16-colour palette</small></div><div id="result-frame" class="preview-frame"><img id="ansi-preview" alt="ANSI rendering preview"><canvas id="inspection-canvas" aria-label="Cell foreground and background palette inspection" hidden></canvas><div id="glyph-grid" class="glyph-grid" hidden></div></div></div>
         <div class="progress"><i id="progress"></i></div>
+        <div id="result-meta" class="result-meta">Awaiting current settings</div>
         <div class="result-actions">
           <button id="download-ansi" disabled>Download .ANS</button>
           <button id="download-png" disabled>Download preview .PNG</button>
           <button id="download-config">Export profile</button>
         </div>
       </article>
+      <article id="legacy-panel" class="viewport legacy-panel" hidden>
+        <div class="panel-head"><div><span class="eyebrow">03 / matched baseline</span><h2 id="legacy-title">Legacy photographic</h2></div><span class="baseline-label">Same raster · cells · vocabulary</span></div>
+        <div id="legacy-stage" class="stage ansi-stage empty"><div class="empty-state"><div class="terminal-glyph">▤</div><strong>Matched legacy result</strong><small>Runs sequentially within the total work estimate</small></div><div id="legacy-frame" class="preview-frame"><img id="legacy-preview" alt="Matched legacy ANSI rendering"></div></div>
+        <div id="legacy-meta" class="result-meta">Enable comparison to generate a matched baseline</div>
+        <div class="result-actions"><button id="download-legacy-ansi" disabled>Legacy .ANS</button><button id="download-legacy-png" disabled>Legacy .PNG</button><button id="download-legacy-config" disabled>Legacy profile</button></div>
+      </article>
     </section>
+    <div class="inspection-caption"><span id="inspection-note">Finished ANSI cells. PNG export is the same raster without inspection overlays.</span><span id="cell-readout">Hover the current result to inspect a cell.</span></div>
+    <details class="diagnostics-panel"><summary><span>Optimisation and palettes</span><small id="diagnostics-summary">Run experimental synthesis to inspect refinement.</small></summary><div id="diagnostics-body"></div></details>
 
     <section class="control-deck">
       <div class="control-title">
@@ -52,12 +69,18 @@
           <div class="workload-row">
             <span>LOAD ESTIMATE</span><strong id="workload-estimate"></strong>
             <label class="work-limit" title="Local browser safety ceiling; this is not saved in portable conversion profiles."><span>MAX WORK UNITS</span><input id="max-work-units" type="number" min="1" max="9007199254740991" step="1000000" value="125000000" inputmode="numeric"></label>
-            <button id="override-go" class="override-go" disabled title="Ignore the current work ceiling for one conversion. This may take a long time or make the tab unresponsive.">GO / OVERRIDE</button>
+            <button id="override-go" class="override-go" disabled title="Ignore the work ceiling for one conversion or comparison. The fixed memory bound still applies.">GO / OVERRIDE</button>
             <button id="safe-max-candidates" class="inline-action">SAFE 12×8</button><span id="worker-health" class="worker-health">WORKER IDLE</span>
           </div>
         </div>
         <div class="profile-actions"><label class="button">Import profile<input id="config-file" type="file" accept="application/json,.json"></label><button id="reset-config">Reset defaults</button></div>
       </div>
+      <div class="estimate-detail"><span id="estimate-detail"></span><strong id="memory-estimate"></strong></div>
+      <section id="synthesis-panel" class="synthesis-panel" aria-label="Experimental synthesis parameters" hidden>
+        <div class="synthesis-heading"><h3>Structural synthesis controls</h3><span>Explicit v3 profile · web only</span></div>
+        <p id="synthesis-guidance"></p>
+        <div id="synthesis-controls" class="field-grid synthesis-grid"></div>
+      </section>
       <div class="control-grid">
         <div class="control-column">
           <div id="basic-controls" class="field-grid"></div>
@@ -70,7 +93,7 @@
         </div>
       </div>
       <details class="advanced">
-        <summary><span>Advanced parameters</span><small>Every field in schema version 2</small></summary>
+        <summary><span>Advanced parameters</span><small>All legacy controls remain editable</small></summary>
         <div class="guidance-grid"><p id="derez-guidance"></p><p id="nl-guidance"></p></div>
         <div id="advanced-controls" class="field-grid advanced-grid"></div>
       </details>

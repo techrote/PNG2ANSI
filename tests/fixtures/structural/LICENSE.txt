@@ -1,0 +1,3 @@
+The twelve procedural fixture images and their source generator are contributed by the PNG2ANSI project.
+Fixture artwork: CC0 1.0 Universal (public-domain dedication). Generator code: repository MIT license.
+These are authored procedural test illustrations, not photographs or licensed third-party artworks.

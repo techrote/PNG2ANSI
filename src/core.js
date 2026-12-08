@@ -40,6 +40,11 @@
   };
   const GLYPH_SHORTLIST = 32;
   const MAX_WORK_UNITS = 125000000;
+  const MAX_MEMORY_BYTES = 512 * 1024 * 1024;
+  const MAX_SOURCE_PIXELS = 16777216;
+  const SYNTHESIS_MODES = ["structural","mechanical-ink","architecture","bbs-illustration","organic","silhouette","restrained-photo","geometric"];
+  const SYNTHESIS_DEFAULTS = {"mode":"structural","structure":0.75,"coherence":0.55,"abstraction":0.3,"continuity":0.65,"palette_size":8,"texture":0.25,"detail":1,"passes":2,"candidates":6,"region_size":6,"reference_bias":0.1};
+  const SYNTHESIS_LIMITS = {"synthesis.structure":[0,2],"synthesis.coherence":[0,2],"synthesis.abstraction":[0,1],"synthesis.continuity":[0,2],"synthesis.palette_size":[2,16,1],"synthesis.texture":[0,1],"synthesis.detail":[0,2],"synthesis.passes":[0,6,1],"synthesis.candidates":[2,12,1],"synthesis.region_size":[2,16,1],"synthesis.reference_bias":[0,1]};
   const SPARSE = " _─═│▐▀~\"▌║▄-∙█╫.=┐/╤j\\≡╞╥≤`├πΓ╡Hⁿ]¬|}'┬■√÷%:┤╨╪Æτ╒╕└┘µ";
   const DENSE = SPARSE + "░▒▓╔╗╚╝╬╦╩╠╣╧╪╫╭╮╯╰≈≥«»⌠⌡φΩΣ₧,![0123456789abcdefghijklnopqrstuvwxyz";
   const clone = value => JSON.parse(JSON.stringify(value));
@@ -49,7 +54,7 @@
   function mergeConfig(base, update, path="") {
     if (!update || Array.isArray(update) || typeof update !== "object") throw new Error("configuration root must be an object");
     for (const [key, value] of Object.entries(update)) {
-      if (!(key in base)) throw new Error(`unknown configuration key: ${path}${key}`);
+      if (!Object.hasOwn(base,key)) throw new Error(`unknown configuration key: ${path}${key}`);
       if (base[key] && typeof base[key] === "object" && !Array.isArray(base[key])) {
         if (!value || Array.isArray(value) || typeof value !== "object") throw new Error(`${path}${key} must be an object`);
         mergeConfig(base[key], value, `${path}${key}.`);
@@ -61,17 +66,20 @@
     if (!value || Array.isArray(value) || typeof value !== "object") throw new Error("configuration root must be an object");
     const migrated=clone(value),version=migrated.schema_version ?? 1;
     if(version===1)migrated.schema_version=2;
-    else if(version!==2)throw new Error("schema_version must be 1 or 2");
+    else if(version!==2&&version!==3)throw new Error("schema_version must be 1, 2 or 3");
+    if(version!==3&&Object.hasOwn(migrated,"synthesis"))throw new Error("synthesis settings require explicit web-only schema_version 3");
     return migrated;
   }
   function validateConfig(config) {
-    if (config.schema_version !== 2) throw new Error("schema_version must be 2 after migration");
+    if (config.schema_version !== 2 && config.schema_version !== 3) throw new Error("schema_version must be 2 or 3 after migration");
+    if(config.schema_version===2&&Object.hasOwn(config,"synthesis"))throw new Error("synthesis settings require explicit web-only schema_version 3");
+    if(config.schema_version===3&&(!config.synthesis||!SYNTHESIS_MODES.includes(config.synthesis.mode)))throw new Error("unknown synthesis mode");
     if (!["photographic","industrial"].includes(config.style)) throw new Error("style must be photographic or industrial");
     if (!Object.keys(vocabularies()).includes(config.vocabulary)) throw new Error("unknown vocabulary");
     if (!["nearest","bilinear","bicubic","lanczos"].includes(config.canvas.resampler)) throw new Error("invalid resampler");
     if(!["alpha-trimmed-mean","optimal-estimation","edge-enhancement"].includes(config.nl_filter.mode))throw new Error("invalid NL Filter mode");
     for(const path of ["derez.enabled","nl_filter.enabled"]){const [group,key]=path.split(".");if(typeof config[group][key]!=="boolean")throw new Error(`${path} must be boolean`);}
-    for (const [path, [low, high, integer]] of Object.entries(LIMITS)) {
+    for (const [path, [low, high, integer]] of Object.entries(config.schema_version===3?{...LIMITS,...SYNTHESIS_LIMITS}:LIMITS)) {
       const [group,key] = path.split("."); const value = config[group][key];
       if (typeof value !== "number" || !Number.isFinite(value) || value < low || value > high || (integer && !Number.isInteger(value)))
         throw new Error(`${path} must be ${integer ? "an integer " : ""}between ${low} and ${high}`);
@@ -79,8 +87,45 @@
     if(config.derez.width*config.derez.height>4194304)throw new Error("derez.width × derez.height must not exceed 4,194,304 pixels");
     return config;
   }
-  function configFrom(value={}) { return validateConfig(mergeConfig(clone(DEFAULTS), migrateConfig(value))); }
+  function configFrom(value={}) {
+ const migrated=migrateConfig(value),base=clone(DEFAULTS);
+ if(migrated.schema_version===3){base.schema_version=3;base.synthesis=clone(SYNTHESIS_DEFAULTS);}
+ return validateConfig(mergeConfig(base,migrated));
+}
+
+  function experimentalConfig(value={}) {return configFrom({...clone(value),schema_version:3});}
+
+  function legacyConfig(value={}) {const result=clone(value);delete result.synthesis;result.schema_version=2;return configFrom(result);}
+
+  function synthesisModule(){if(!scope.PNG2ANSISynthesis)throw new Error("Experimental synthesis module is missing from this build");return scope.PNG2ANSISynthesis;}
+
+  function preparationWork(config,glyphCount){
+ const c=config.canvas,p=c.columns*c.rows*c.sample_width*c.sample_height,
+ stage=config.derez.enabled?config.derez.width*config.derez.height:p,
+ rendered=c.columns*c.rows*c.cell_width*c.cell_height;
+ // Scalar pixel touches, filters and glyph sampling; not a wall-clock promise.
+ return stage*(config.nl_filter.enabled?48:12)+p*8+rendered*4+glyphCount*(c.cell_width*c.cell_height*4+c.sample_width*c.sample_height*6);
+}
+
+  function memoryEstimate(config,glyphCount){
+ const c=config.canvas,cells=c.columns*c.rows,samples=cells*c.sample_width*c.sample_height,
+ stage=config.derez.enabled?config.derez.width*config.derez.height:samples,
+ pixels=cells*c.cell_width*c.cell_height,
+ masks=glyphCount*(c.cell_width*c.cell_height+c.sample_width*c.sample_height)*4;
+ // Includes 64MiB source-decode allowance, 32MiB cache/font allowance,
+ // intermediate surfaces, PNG surfaces, output and bounded synthesis arrays.
+ // This is an application-managed allocation estimate, not process RSS.
+ const fit=config.schema_version===3?synthesisModule().estimate(config,glyphCount).memoryBytes:samples*32+cells*8;
+ return Math.ceil(64*1024*1024+32*1024*1024+stage*16+samples*12+pixels*20+masks*2+fit+cells*64);
+}
+
+  function validateMemory(config,glyphCount){
+ const bytes=memoryEstimate(config,glyphCount);
+ if(!Number.isFinite(bytes)||bytes>MAX_MEMORY_BYTES)throw new Error(`Estimated working memory ${(bytes/1048576).toFixed(1)} MiB exceeds the fixed ${MAX_MEMORY_BYTES/1048576} MiB bound; reduce canvas dimensions, cell size, sampling, or candidate storage. Work override cannot bypass the memory bound.`);
+ return bytes;
+}
   function workloadUnits(config,glyphCount){
+    if(config.schema_version===3)return Math.ceil(synthesisModule().estimate(config,glyphCount).workUnits+preparationWork(config,glyphCount));
     const c=config.canvas,cells=c.columns*c.rows,samples=c.sample_width*c.sample_height,base=glyphCount*(samples*3+12);
     const fitting=config.style==="industrial"?glyphCount*15*3:Math.min(GLYPH_SHORTLIST,glyphCount)*config.fit.foreground_candidates*config.fit.background_candidates*3;
     return Math.trunc(cells*(base+fitting));
@@ -110,7 +155,7 @@
     if (end && bytes[end-1]===0x1a) end--;
     return bytes.slice(0,end);
   }
-  function referenceVocabulary(inputs) {
+  function referenceStatistics(inputs) {
     const counts=new Map(), first=new Map(); let order=0;
     for (const input of inputs) {
       const bytes=stripSauce(input); let i=0;
@@ -120,8 +165,10 @@
         counts.set(value,(counts.get(value)||0)+1); if (!first.has(value)) first.set(value,order++);
       }
     }
-    return [32,...[...counts.keys()].filter(v=>v!==32).sort((a,b)=>counts.get(b)-counts.get(a)||first.get(a)-first.get(b))];
+    const codes=[32,...[...counts.keys()].filter(v=>v!==32).sort((a,b)=>counts.get(b)-counts.get(a)||first.get(a)-first.get(b))];
+    return {codes,counts:Object.fromEntries(counts)};
   }
+  function referenceVocabulary(inputs) { return referenceStatistics(inputs).codes; }
   function glyphStrip(codes) { return codes.slice(0,96).map(code=>CP437[code]).join(""); }
   function nearest(color, count, allowed=null) {
     const ids=allowed || PALETTE.map((_,i)=>i);
@@ -137,6 +184,7 @@
   function maskCacheKey(codes,c) { return `${codes.join(",")}|${c.cell_width}x${c.cell_height}|${c.sample_width}x${c.sample_height}|${c.font_size}`; }
   const maskCache=new Map();
   async function glyphMasks(codes, canvas) {
+    if(!codes||!Number.isInteger(codes.length)||codes.length<1||codes.length>224||Array.from(codes).some(code=>!Number.isInteger(code)||code<32||code>255))throw new Error("Vocabulary must contain 1–224 printable CP437 byte codes (32–255)");
     const key=maskCacheKey(codes,canvas); if(maskCache.has(key)) return maskCache.get(key);
     await loadFont(); const kept=[], hi=[], low=[], signatures=new Set();
     const tile=new OffscreenCanvas(canvas.cell_width,canvas.cell_height), ctx=tile.getContext("2d",{willReadFrequently:true});
@@ -155,7 +203,10 @@
       }
       low.push(sm);
     }
-    const result={codes:kept,hi,low}; maskCache.set(key,result); return result;
+    const result={codes:kept,hi,low}; maskCache.set(key,result);
+    // Bound direct-API cache growth without changing raster identities.
+    while(maskCache.size>8)maskCache.delete(maskCache.keys().next().value);
+    return result;
   }
   function smoothing(ctx,resampler){ctx.imageSmoothingEnabled=resampler!=="nearest";ctx.imageSmoothingQuality=resampler==="lanczos"?"high":resampler==="bilinear"?"low":"medium";}
   function nlFilterPixels(input,w,h,mode,radius,alpha){
@@ -234,7 +285,39 @@
   }
   function ansiBytes(masks,result,config){const chunks=[];let current="";for(let i=0;i<result.chosen.length;i++){const f=result.fg[i],b=result.bg[i],state=`${f},${b}`;if(state!==current){for(const ch of `\x1b[${f>=8?1:22};${30+f%8};${40+b}m`)chunks.push(ch.charCodeAt(0));current=state;}chunks.push(masks.codes[result.chosen[i]]);}for(const ch of "\x1b[0m")chunks.push(ch.charCodeAt(0));return new Uint8Array(chunks);}
   function preview(masks,result,config){const c=config.canvas,w=c.columns*c.cell_width,h=c.rows*c.cell_height,cv=new OffscreenCanvas(w,h),ctx=cv.getContext("2d"),image=ctx.createImageData(w,h),p=image.data;for(let cell=0;cell<result.chosen.length;cell++){const cx=cell%c.columns,cy=Math.floor(cell/c.columns),mask=masks.hi[result.chosen[cell]],f=PALETTE[result.fg[cell]],b=PALETTE[result.bg[cell]];for(let y=0;y<c.cell_height;y++)for(let x=0;x<c.cell_width;x++){const m=mask[y*c.cell_width+x],at=((cy*c.cell_height+y)*w+cx*c.cell_width+x)*4;for(let k=0;k<3;k++)p[at+k]=Math.round(b[k]+m*(f[k]-b[k]));p[at+3]=255;}}ctx.putImageData(image,0,0);return cv;}
-  async function convert(bitmap,config,codes,progress,workPolicy={}){config=configFrom(config);const masks=await glyphMasks(codes,config.canvas),maxWorkUnits=workPolicy.maxWorkUnits??MAX_WORK_UNITS,workUnits=workPolicy.overrideWorkLimit?workloadUnits(config,masks.codes.length):validateWorkload(config,masks.codes.length,maxWorkUnits),source=preprocess(bitmap,config),result=config.style==="industrial"?industrialFit(source,masks,config,progress):photoFit(source,masks,config,progress),ansi=ansiBytes(masks,result,config),canvas=preview(masks,result,config),png=await canvas.convertToBlob({type:"image/png"});return{ansi,png,width:canvas.width,height:canvas.height,glyphCount:masks.codes.length,workUnits};}
+  async function convert(bitmap,config,codes,progress,workPolicy={}){
+ config=configFrom(config);
+ if(!bitmap||!Number.isInteger(bitmap.width)||!Number.isInteger(bitmap.height)||bitmap.width<1||bitmap.height<1||bitmap.width*bitmap.height>MAX_SOURCE_PIXELS)throw new Error(`Source image must have positive dimensions and at most ${MAX_SOURCE_PIXELS.toLocaleString("en-US")} pixels`);
+ codes=codes||vocabularies()[config.vocabulary];
+ const memoryBytes=validateMemory(config,codes.length),now=()=>scope.performance?.now()??Date.now(),start=now();
+ const masks=await glyphMasks(codes,config.canvas),maxWorkUnits=workPolicy.maxWorkUnits??MAX_WORK_UNITS,
+ workUnits=workPolicy.overrideWorkLimit?workloadUnits(config,masks.codes.length):validateWorkload(config,masks.codes.length,maxWorkUnits),maskEnd=now(),source=preprocess(bitmap,config),prepareEnd=now();
+ let result;
+ if(config.schema_version===3){
+  let referenceWeights;
+  if(workPolicy.referenceCounts){
+   referenceWeights=masks.codes.map(code=>{
+    const count=workPolicy.referenceCounts[code]??0;
+    if(!Number.isSafeInteger(count)||count<0)throw new Error("Reference frequencies must be nonnegative safe integers");
+    return count;
+   });
+  }
+  result=await synthesisModule().fit(source,masks,config,progress,{palette:PALETTE,structure:scope.PNG2ANSIStructure,referenceWeights,inspect:!!workPolicy.inspect});
+ }else result=config.style==="industrial"?industrialFit(source,masks,config,progress):photoFit(source,masks,config,progress);
+ const fitEnd=now(),ansi=ansiBytes(masks,result,config),canvas=preview(masks,result,config),png=await canvas.convertToBlob({type:"image/png"});
+ const cells={chosen:result.chosen,fg:result.fg,bg:result.bg,codes:Uint8Array.from(result.chosen,g=>masks.codes[g])};
+ let inspection;
+ if(workPolicy.inspect&&result.inspection?.edge){
+  const raw=result.inspection,edgeCanvas=new OffscreenCanvas(source.width,source.height),ctx=edgeCanvas.getContext("2d"),image=ctx.createImageData(source.width,source.height);
+  for(let i=0;i<raw.edge.length;i++){const v=Math.round(clamp(raw.edge[i])*255);image.data.set([v,v,v,255],i*4);}
+  ctx.putImageData(image,0,0);
+  inspection={edge:await edgeCanvas.convertToBlob({type:"image/png"}),sampleWidth:source.width,sampleHeight:source.height,salience:raw.salience,regionIndex:raw.regionIndex,changes:raw.changes};
+ }
+ const end=now();
+ return{ansi,png,width:canvas.width,height:canvas.height,glyphCount:masks.codes.length,workUnits,memoryBytes,cells,diagnostics:result.diagnostics||null,inspection,
+ timing:{masksMs:maskEnd-start,preprocessMs:prepareEnd-maskEnd,fitMs:fitEnd-prepareEnd,exportMs:end-fitEnd,totalMs:end-start}};
+}
 
-  scope.PNG2ANSI={DEFAULTS,LIMITS,PALETTE,CP437,GLYPH_SHORTLIST,MAX_WORK_UNITS,clone,configFrom,migrateConfig,mergeConfig,validateConfig,workloadUnits,validateWorkload,nlFilterPixels,vocabularies,referenceVocabulary,glyphStrip,ansiBytes,convert};
+  scope.PNG2ANSI={DEFAULTS,LIMITS,PALETTE,CP437,GLYPH_SHORTLIST,MAX_WORK_UNITS,MAX_MEMORY_BYTES,MAX_SOURCE_PIXELS,SYNTHESIS_DEFAULTS,SYNTHESIS_LIMITS,SYNTHESIS_MODES,clone,configFrom,migrateConfig,mergeConfig,validateConfig,experimentalConfig,legacyConfig,workloadUnits,validateWorkload,memoryEstimate,validateMemory,nlFilterPixels,vocabularies,referenceVocabulary,referenceStatistics,glyphStrip,ansiBytes,glyphMasks,preprocess,preview,photoFit,industrialFit,convert};
 })(globalThis);
+
