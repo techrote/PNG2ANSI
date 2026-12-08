@@ -1,0 +1,354 @@
+{
+  "browser": "firefox",
+  "browserVersion": "141.0",
+  "baselineArtifactSHA256": "bf63833794dbfcfc179c50c09f6f363363feaf65bf295caf9b3640fdc165958f",
+  "candidateArtifactSHA256": "9ab5597e360a0bf9422b55bdf30758fbb88de68198b8f485aaae9f5257be39c3",
+  "checks": [
+    {
+      "id": "02-panel--legacy-photographic-defaults",
+      "ansiIdentity": true,
+      "previewPixelsIdentical": true,
+      "profileIdentical": true,
+      "formatValid": true,
+      "baselinePreviewExportAgreement": true,
+      "baselineCoverageMetrics": {
+        "attributePaletteConcentration4": 0.90265625,
+        "paletteCoverageConcentration4": 0.9413784463207332,
+        "paletteCoverageEntropyBits": 1.62567665702465,
+        "paletteCoverageEffectiveColors": 3.0858686545430656,
+        "paletteCoverageHistogram": {
+          "0": 0.6525907398385402,
+          "1": 0.0019085669351784418,
+          "2": 0.02309085856924298,
+          "3": 0.010789052919694769,
+          "4": 0.0035617341202316766,
+          "5": 0.005480018736268449,
+          "6": 0.04750819556710667,
+          "7": 0.0063140701792985966,
+          "8": 0.21818865234584336,
+          "9": 0.001457835485052783,
+          "11": 0.0037197266096177374,
+          "12": 0.0017287262671027293,
+          "14": 0.017974102113723803,
+          "15": 0.00568772031309777
+        }
+      }
+    },
+    {
+      "id": "02-panel--legacy-photographic-v1-alpha-derez",
+      "ansiIdentity": true,
+      "previewPixelsIdentical": true,
+      "profileIdentical": true,
+      "formatValid": true,
+      "baselinePreviewExportAgreement": true,
+      "baselineCoverageMetrics": {
+        "attributePaletteConcentration4": 0.92546875,
+        "paletteCoverageConcentration4": 0.9370581916166191,
+        "paletteCoverageEntropyBits": 1.9669550216089955,
+        "paletteCoverageEffectiveColors": 3.909421181107285,
+        "paletteCoverageHistogram": {
+          "0": 0.5032698441582534,
+          "1": 8.216528825869318e-05,
+          "2": 0.061938457797778027,
+          "3": 0.008865157769960205,
+          "4": 0.00016433057651738637,
+          "5": 0.1074949730722517,
+          "6": 0.03782745476349419,
+          "7": 0.008255907273381808,
+          "8": 0.264354916588336,
+          "10": 0.0002579848369487081,
+          "11": 0.0003354492215726168,
+          "12": 0.0028757850890542614,
+          "13": 0.00013319546827915473,
+          "14": 0.0038969631125019078,
+          "15": 0.00024741498341199984
+        }
+      }
+    },
+    {
+      "id": "02-panel--legacy-photographic-optimal-aspect",
+      "ansiIdentity": true,
+      "previewPixelsIdentical": true,
+      "profileIdentical": true,
+      "formatValid": true,
+      "baselinePreviewExportAgreement": true,
+      "baselineCoverageMetrics": {
+        "attributePaletteConcentration4": 0.919677734375,
+        "paletteCoverageConcentration4": 0.9734162122989272,
+        "paletteCoverageEntropyBits": 0.7921722397918448,
+        "paletteCoverageEffectiveColors": 1.7316798596731002,
+        "paletteCoverageHistogram": {
+          "0": 0.8800901361202076,
+          "1": 0.00015981337448778277,
+          "2": 0.006079206262880277,
+          "3": 0.00399636657784086,
+          "4": 0.0005076539350383769,
+          "5": 0.0068939358427293485,
+          "6": 0.004549647362710019,
+          "7": 0.003217240904078267,
+          "8": 0.06976580251230402,
+          "9": 0.0005991917145014014,
+          "10": 0.00020811791918617928,
+          "11": 0.003697952644786895,
+          "14": 0.016666337823686206,
+          "15": 0.003568597005562779
+        }
+      }
+    },
+    {
+      "id": "02-panel--legacy-industrial-defaults",
+      "ansiIdentity": true,
+      "previewPixelsIdentical": true,
+      "profileIdentical": true,
+      "formatValid": true,
+      "baselinePreviewExportAgreement": true,
+      "baselineCoverageMetrics": {
+        "attributePaletteConcentration4": 0.87484375,
+        "paletteCoverageConcentration4": 0.9744682708155972,
+        "paletteCoverageEntropyBits": 0.7944439547184747,
+        "paletteCoverageEffectiveColors": 1.7344087675231041,
+        "paletteCoverageHistogram": {
+          "0": 0.884196584497721,
+          "1": 0.00034380744564259657,
+          "2": 0.0013495040773091205,
+          "3": 0.0006808555504176183,
+          "4": 0.00046106197453127607,
+          "6": 0.014388873060257766,
+          "7": 0.00748344640024925,
+          "8": 0.0495556357183375,
+          "9": 0.002208993991159787,
+          "11": 0.006496381083102278,
+          "12": 6.661688312306068e-05,
+          "14": 0.026327177539280912,
+          "15": 0.006441061778867834
+        }
+      }
+    },
+    {
+      "id": "02-panel--legacy-industrial-v1-alpha-derez",
+      "ansiIdentity": true,
+      "previewPixelsIdentical": true,
+      "profileIdentical": true,
+      "formatValid": true,
+      "baselinePreviewExportAgreement": true,
+      "baselineCoverageMetrics": {
+        "attributePaletteConcentration4": 0.9959375,
+        "paletteCoverageConcentration4": 0.9999181985258474,
+        "paletteCoverageEntropyBits": 0.20115406158961308,
+        "paletteCoverageEffectiveColors": 1.149617606105166,
+        "paletteCoverageHistogram": {
+          "0": 0.9701276229095117,
+          "7": 0.0001840533168433467,
+          "8": 0.0288849287648452,
+          "11": 3.067555280722445e-05,
+          "14": 0.0007215935346471269,
+          "15": 5.112592134537408e-05
+        }
+      }
+    },
+    {
+      "id": "02-panel--legacy-industrial-optimal-aspect",
+      "ansiIdentity": true,
+      "previewPixelsIdentical": true,
+      "profileIdentical": true,
+      "formatValid": true,
+      "baselinePreviewExportAgreement": true,
+      "baselineCoverageMetrics": {
+        "attributePaletteConcentration4": 0.95166015625,
+        "paletteCoverageConcentration4": 0.990336758311539,
+        "paletteCoverageEntropyBits": 0.42424520270444815,
+        "paletteCoverageEffectiveColors": 1.3418702718711921,
+        "paletteCoverageHistogram": {
+          "0": 0.942787528601162,
+          "1": 8.604760405006573e-05,
+          "2": 0.0007699256034285895,
+          "3": 6.634581469455725e-05,
+          "4": 9.020637186551994e-06,
+          "6": 0.0015684988254438537,
+          "7": 0.003864093913408695,
+          "8": 0.03601944911697608,
+          "9": 0.0024492301716065867,
+          "11": 0.0008500791186420997,
+          "14": 0.006275461337962085,
+          "15": 0.005254319255438844
+        }
+      }
+    },
+    {
+      "id": "14-hopper-photo--legacy-photographic-defaults",
+      "ansiIdentity": true,
+      "previewPixelsIdentical": true,
+      "profileIdentical": true,
+      "formatValid": true,
+      "baselinePreviewExportAgreement": true,
+      "baselineCoverageMetrics": {
+        "attributePaletteConcentration4": 0.6953125,
+        "paletteCoverageConcentration4": 0.7458214605569299,
+        "paletteCoverageEntropyBits": 2.6062187724085732,
+        "paletteCoverageEffectiveColors": 6.089056806926586,
+        "paletteCoverageHistogram": {
+          "0": 0.4906189958039886,
+          "1": 0.051677514095580364,
+          "2": 0.0006467333123475783,
+          "3": 0.05868182229126433,
+          "4": 0.03809553109871899,
+          "5": 0.02341997935278414,
+          "6": 0.12541753734186045,
+          "7": 0.06165713069944559,
+          "8": 0.06812779671163526,
+          "9": 0.03608343891568097,
+          "11": 0.008355420969863872,
+          "12": 0.027632075665070487,
+          "13": 1.0225184269074816e-05,
+          "14": 0.0003939376581547549,
+          "15": 0.009181860899335561
+        }
+      }
+    },
+    {
+      "id": "14-hopper-photo--legacy-photographic-v1-alpha-derez",
+      "ansiIdentity": true,
+      "previewPixelsIdentical": true,
+      "profileIdentical": true,
+      "formatValid": true,
+      "baselinePreviewExportAgreement": true,
+      "baselineCoverageMetrics": {
+        "attributePaletteConcentration4": 0.85140625,
+        "paletteCoverageConcentration4": 0.8695708675716936,
+        "paletteCoverageEntropyBits": 2.441841603297889,
+        "paletteCoverageEffectiveColors": 5.433348566005157,
+        "paletteCoverageHistogram": {
+          "0": 0.4389879733615908,
+          "1": 0.021231196354478926,
+          "2": 0.005882726407368182,
+          "3": 0.02267826087890171,
+          "4": 0.0019346948012332632,
+          "5": 0.03808280660104174,
+          "6": 0.09295066433688703,
+          "7": 0.17096004660196173,
+          "8": 0.16667218327125397,
+          "9": 0.02238132874384405,
+          "11": 0.006018717527095987,
+          "12": 0.00027045037191783197,
+          "13": 0.00013319546827915473,
+          "14": 0.0010944584936669343,
+          "15": 0.010721296780478723
+        }
+      }
+    },
+    {
+      "id": "14-hopper-photo--legacy-photographic-optimal-aspect",
+      "ansiIdentity": true,
+      "previewPixelsIdentical": true,
+      "profileIdentical": true,
+      "formatValid": true,
+      "baselinePreviewExportAgreement": true,
+      "baselineCoverageMetrics": {
+        "attributePaletteConcentration4": 0.795166015625,
+        "paletteCoverageConcentration4": 0.8229226804022556,
+        "paletteCoverageEntropyBits": 2.1503228732737205,
+        "paletteCoverageEffectiveColors": 4.439271280245932,
+        "paletteCoverageHistogram": {
+          "0": 0.6127512014429612,
+          "1": 0.04321160404363411,
+          "2": 0.0021020178946216106,
+          "3": 0.04062564309637828,
+          "4": 0.03431088305597285,
+          "5": 0.028086105131899686,
+          "6": 0.08200912426626594,
+          "7": 0.06192399555130734,
+          "8": 0.06623835914172105,
+          "9": 0.008641890051462653,
+          "11": 0.003737460898218359,
+          "12": 0.0002787870544622706,
+          "13": 0.001281738299638846,
+          "14": 0.0008241242212374544,
+          "15": 0.013977065850218295
+        }
+      }
+    },
+    {
+      "id": "14-hopper-photo--legacy-industrial-defaults",
+      "ansiIdentity": true,
+      "previewPixelsIdentical": true,
+      "profileIdentical": true,
+      "formatValid": true,
+      "baselinePreviewExportAgreement": true,
+      "baselineCoverageMetrics": {
+        "attributePaletteConcentration4": 0.8753125,
+        "paletteCoverageConcentration4": 0.9362382229848003,
+        "paletteCoverageEntropyBits": 1.2800481751658739,
+        "paletteCoverageEffectiveColors": 2.4284708601017604,
+        "paletteCoverageHistogram": {
+          "0": 0.7997313466690548,
+          "1": 0.008173789953438017,
+          "3": 0.009017683495449092,
+          "4": 0.021491795376236952,
+          "5": 0.0006668485841260008,
+          "6": 0.04814730867785329,
+          "7": 0.013490397205226828,
+          "8": 0.0422674922747683,
+          "9": 0.046092075363123965,
+          "11": 0.0030294884011254908,
+          "12": 0.0006050857952232036,
+          "14": 0.00048035386914875745,
+          "15": 0.006806334335225301
+        }
+      }
+    },
+    {
+      "id": "14-hopper-photo--legacy-industrial-v1-alpha-derez",
+      "ansiIdentity": true,
+      "previewPixelsIdentical": true,
+      "profileIdentical": true,
+      "formatValid": true,
+      "baselinePreviewExportAgreement": true,
+      "baselineCoverageMetrics": {
+        "attributePaletteConcentration4": 0.98671875,
+        "paletteCoverageConcentration4": 0.9970803461335255,
+        "paletteCoverageEntropyBits": 0.6487975348836161,
+        "paletteCoverageEffectiveColors": 1.5678608620584216,
+        "paletteCoverageHistogram": {
+          "0": 0.860223304936784,
+          "1": 0.0015828929541180515,
+          "3": 0.00039958640483746423,
+          "7": 0.0035650850770900886,
+          "8": 0.13113705603298173,
+          "9": 0.0021549000866696133,
+          "11": 0.0003073874149595213,
+          "15": 0.0006297870925595817
+        }
+      }
+    },
+    {
+      "id": "14-hopper-photo--legacy-industrial-optimal-aspect",
+      "ansiIdentity": true,
+      "previewPixelsIdentical": true,
+      "profileIdentical": true,
+      "formatValid": true,
+      "baselinePreviewExportAgreement": true,
+      "baselineCoverageMetrics": {
+        "attributePaletteConcentration4": 0.82763671875,
+        "paletteCoverageConcentration4": 0.943153799372304,
+        "paletteCoverageEntropyBits": 1.018504511991013,
+        "paletteCoverageEffectiveColors": 2.0258179215288328,
+        "paletteCoverageHistogram": {
+          "0": 0.8540554254092729,
+          "1": 0.0014864603864150894,
+          "3": 0.0016785416112909957,
+          "5": 0.0007019791027573774,
+          "6": 0.004633376260295918,
+          "7": 0.028004425815442602,
+          "8": 0.03704831025744504,
+          "9": 0.024045637890143468,
+          "11": 0.011232009779323704,
+          "12": 0.005276878314056432,
+          "13": 9.020637186551994e-06,
+          "14": 0.011929545911891992,
+          "15": 0.019898388624477903
+        }
+      }
+    }
+  ],
+  "passed": true
+}

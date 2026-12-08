@@ -1,0 +1,72 @@
+{
+  "formatVersion": 1,
+  "description": "Explicit schema-v3 structural synthesis workload and memory envelope. Limits are runtime policy, never silently embedded in portable profiles.",
+  "cases": [
+    {
+      "id": "01-default-80x40-full-4x8",
+      "profile": {"schema_version": 3, "vocabulary": "full-cp437", "canvas": {"columns": 80, "rows": 40, "sample_width": 4, "sample_height": 8}, "synthesis": {"mode": "structural"}},
+      "maxWorkUnits": 125000000,
+      "overrideWorkLimit": false,
+      "expectedOutcome": "CONVERTED"
+    },
+    {
+      "id": "01b-native-font16-80x40-full-4x8",
+      "profile": {"schema_version": 3, "vocabulary": "full-cp437", "canvas": {"columns": 80, "rows": 40, "sample_width": 4, "sample_height": 8, "font_size": 16}, "synthesis": {"mode": "structural"}},
+      "maxWorkUnits": 125000000,
+      "overrideWorkLimit": false,
+      "expectedOutcome": "CONVERTED"
+    },
+    {
+      "id": "02-wide-100x50-box-4x8",
+      "profile": {"schema_version": 3, "vocabulary": "box-block", "canvas": {"columns": 100, "rows": 50, "sample_width": 4, "sample_height": 8}, "synthesis": {"mode": "structural"}},
+      "maxWorkUnits": 150000000,
+      "overrideWorkLimit": false,
+      "expectedOutcome": "CONVERTED"
+    },
+    {
+      "id": "03-dense-128x64-box-2x4",
+      "profile": {"schema_version": 3, "vocabulary": "box-block", "canvas": {"columns": 128, "rows": 64, "sample_width": 2, "sample_height": 4}, "synthesis": {"mode": "structural", "passes": 2}},
+      "maxWorkUnits": 150000000,
+      "overrideWorkLimit": false,
+      "expectedOutcome": "CONVERTED"
+    },
+    {
+      "id": "04-detailed-40x20-full-8x16",
+      "profile": {"schema_version": 3, "vocabulary": "full-cp437", "canvas": {"columns": 40, "rows": 20, "sample_width": 8, "sample_height": 16}, "synthesis": {"mode": "structural"}},
+      "maxWorkUnits": 125000000,
+      "overrideWorkLimit": false,
+      "expectedOutcome": "CONVERTED"
+    },
+    {
+      "id": "05-aspect-64x48-box-6x8",
+      "profile": {"schema_version": 3, "vocabulary": "box-block", "canvas": {"columns": 64, "rows": 48, "cell_width": 12, "cell_height": 16, "sample_width": 6, "sample_height": 8, "font_size": 14}, "synthesis": {"mode": "structural"}},
+      "maxWorkUnits": 125000000,
+      "overrideWorkLimit": false,
+      "expectedOutcome": "CONVERTED"
+    },
+    {
+      "id": "06-large-128x64-default-refusal",
+      "profile": {"schema_version": 3, "vocabulary": "box-block", "canvas": {"columns": 128, "rows": 64, "sample_width": 4, "sample_height": 8}, "synthesis": {"mode": "structural"}},
+      "maxWorkUnits": 125000000,
+      "overrideWorkLimit": false,
+      "expectedOutcome": "REFUSED",
+      "expectedReason": "workload"
+    },
+    {
+      "id": "07-large-128x64-explicit-250m",
+      "profile": {"schema_version": 3, "vocabulary": "box-block", "canvas": {"columns": 128, "rows": 64, "sample_width": 4, "sample_height": 8}, "synthesis": {"mode": "structural"}},
+      "maxWorkUnits": 250000000,
+      "overrideWorkLimit": false,
+      "expectedOutcome": "CONVERTED",
+      "sameProfileAs": "06-large-128x64-default-refusal"
+    },
+    {
+      "id": "08-maximum-canvas-memory-refusal",
+      "profile": {"schema_version": 3, "vocabulary": "full-cp437", "canvas": {"columns": 512, "rows": 512, "cell_width": 32, "cell_height": 64, "sample_width": 16, "sample_height": 32}, "synthesis": {"mode": "structural"}},
+      "maxWorkUnits": 125000000,
+      "overrideWorkLimit": true,
+      "expectedOutcome": "REFUSED",
+      "expectedReason": "memory"
+    }
+  ]
+}
