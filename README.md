@@ -73,11 +73,16 @@ help distinguish useful texture from arbitrary glyph noise.
 See [the synthesis objective and bounds](docs/COHERENT-SYNTHESIS.md),
 [glyph and source descriptors](docs/GLYPH-STRUCTURE.md), and the
 [shared synthesis contract](docs/STRUCTURAL-SYNTHESIS-CONTRACT.md).
-The [source-supported connection objective](docs/SHARED-PORT-SYNTHESIS.md)
+The architecture-only [source-supported connection objective](docs/SHARED-PORT-SYNTHESIS.md)
 documents actual repaired joins, their bounded cost, and remaining curve and
 texture tradeoffs. [Artwork diagnostics](docs/ARTWORK-DIAGNOSTICS.md) explain
 why pixel error, cell-average colour, local continuity and visual judgment
 must be considered separately.
+The qualification campaign also includes a matched full-CP437 versus box/block
+study: three authored sources, both vocabularies, their own legacy industrial
+controls, and twice-repeated experimental results. Reproduce it with
+`python scripts/qualification/run_vocabulary_study.py`; its report verifies
+that only vocabulary changes and that common glyph masks have identical pixels.
 
 ## Shared and experimental profiles
 

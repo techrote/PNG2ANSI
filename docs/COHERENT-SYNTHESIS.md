@@ -75,13 +75,16 @@ normalized edge confidence; smooth ramps therefore remain sparse instead of
 becoming full white sheets. Architectural linework combines thin contours
 with weaker adjacent support, and suppresses incoherent high-frequency ink.
 
-Mechanical ink and architecture also penalize missing shared ink where the
+Architecture also penalizes missing shared ink where the
 source supports a line crossing the cell boundary. A separable endpoint term
 is incorporated into the unary cost before initialization; the full pair term
 uses the smaller of the two actual rendered face occupancies. Source direction
 and coherence gate both terms. This addresses a limitation of difference-only
 seam costs, which can assign zero mismatch to two missing endpoints. The other
-six modes do not allocate these buffers or evaluate these terms. See
+seven modes do not allocate these buffers or evaluate these terms. Mechanical
+ink retains the existing RGB, directional and regional pair costs: the broader
+two-mode candidate visibly filled fine panel gaps and added stem texture in
+the final matched browser review. See
 [the shared-port study](SHARED-PORT-SYNTHESIS.md) for actual local join repairs
 and the measured noise/reconstruction tradeoff.
 
@@ -113,9 +116,10 @@ With the final integrated structure/core implementations, default 80×40 / 4×8 
 units; the complete current parent-pipeline default estimate, including the
 enabled nonlinear filter, is 123,540,168. Ink modes omit the volume-only
 mixture-centroid search and have at most two colour pairs per shortlisted glyph,
-because their only legal background is black. Including shared-port preparation,
-endpoint initialization and refinement, they use 114,499,400 synthesis units;
-their complete default estimate is 122,043,336. These figures were evaluated under Node
+because their only legal background is black. Architecture includes shared-port
+preparation, endpoint initialization and refinement, using 114,499,400 synthesis
+units and 122,043,336 complete units. Mechanical ink uses 107,497,800 synthesis
+units and 115,041,736 complete units. These figures were evaluated under Node
 against the current parent core. The unchanged
 default ceiling remains 125,000,000. These are deterministic estimates,
 not measured latency or peak process memory.
@@ -128,7 +132,11 @@ deterministic repetition, nonincreasing optimisation energy, distinct modes,
 invalid inputs, bounded candidate work, memory guards, isoluminant structure,
 ink amplitude, vocabulary permutation, boundary integration, native fine-mark
 suppression, muted-hue preservation, ink colour-pair cardinality and the complete
-endpoint/shared-port objective. Four additional replay tests check core-setting
+architecture endpoint/shared-port objective. Eight additional captured-input
+identity regressions require exact qualified-browser ANSI hashes: all five
+mechanical cases restore the pre-port choices and all three architecture cases
+retain their qualified port choices. They also pin source, input and profile
+hashes. Four additional replay tests check core-setting
 rejection, captured-geometry refusal, complete-pipeline workload enforcement and
 exact packed-mask byte lengths. Browser/font qualification is provided
 by the parent campaign; pure-JavaScript tests do not establish rasterizer parity

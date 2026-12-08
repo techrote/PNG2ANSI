@@ -30,7 +30,7 @@ test("ink candidate colour-pair cardinality is at most two per shortlisted glyph
   }
 });
 
-test("endpoint initialisation and complete shared-port objective are deterministic and monotone",()=>{
+test("architecture endpoint initialisation and both fixed objectives are deterministic and monotone",()=>{
   for(const mode of ["mechanical-ink","architecture"]){
     const config=configuration(mode),zero=configuration(mode,0),{masks,source}=fixture(config);
     const run=c=>api.fit(source,masks,c,null,{palette:app.PALETTE});
@@ -38,22 +38,27 @@ test("endpoint initialisation and complete shared-port objective are determinist
     assert.equal(signature(initial),signature(repeat));
     assert.equal(initial.diagnostics.initialEnergy,refined.diagnostics.initialEnergy);
     assert.equal(initial.diagnostics.endpointInitialSelections,refined.diagnostics.endpointInitialSelections);
+    if(mode==="mechanical-ink")assert.equal(initial.diagnostics.endpointInitialSelections,0,"Mechanical ink must retain its original unary initialisation");
     for(let i=1;i<refined.diagnostics.energy.length;i++)assert.ok(refined.diagnostics.energy[i]<=refined.diagnostics.energy[i-1]+1e-9);
     assert.ok(refined.diagnostics.finalEnergy<=initial.diagnostics.finalEnergy+1e-9);
     const disabled=run(configuration(mode,0,0));assert.equal(disabled.diagnostics.endpointInitialSelections,0);
   }
 });
 
-test("ink-only port preparation is charged and full default conversions remain within 125M",()=>{
-  const ordinary=app.configFrom({schema_version:3,synthesis:{mode:"structural"}}),volume=api.estimate(ordinary,224);
-  assert.equal(volume.breakdown.sharedPorts,0);assert.equal(volume.breakdown.sharedPortEndpoints,0);
-  for(const mode of ["mechanical-ink","architecture"]){
-    const config=app.configFrom({schema_version:3,synthesis:{mode}}),bound=api.estimate(config,224);
-    assert.ok(bound.breakdown.sharedPorts>0);assert.ok(bound.breakdown.sharedPortEndpoints>0);
-    assert.ok(bound.memoryBytes>volume.memoryBytes,"Target and candidate face-ink buffers must be budgeted");
-    assert.ok(app.workloadUnits(config,224)<=app.MAX_WORK_UNITS,"Full pipeline, including enabled NL filtering, must fit the default ceiling");
-    const deeper=app.configFrom({schema_version:3,synthesis:{mode,passes:6,candidates:12}});
-    assert.ok(api.estimate(deeper,224).workUnits>bound.workUnits);
-    assert.ok(api.estimate(deeper,224).memoryBytes>bound.memoryBytes);
+test("only architecture allocates and charges ports; complete default bounds stay below 125M",()=>{
+  const config=mode=>app.configFrom({schema_version:3,synthesis:{mode}});
+  const volume=api.estimate(config("structural"),224),mechanical=api.estimate(config("mechanical-ink"),224),architecture=api.estimate(config("architecture"),224);
+  for(const bound of [volume,mechanical]){assert.equal(bound.breakdown.sharedPorts,0);assert.equal(bound.breakdown.sharedPortEndpoints,0);}
+  assert.equal(architecture.breakdown.sharedPorts,4915200);
+  assert.equal(architecture.breakdown.sharedPortEndpoints,2086400);
+  assert.equal(architecture.workUnits-mechanical.workUnits,4915200+2086400);
+  assert.equal(architecture.memoryBytes-mechanical.memoryBytes,4*3200*(6+1)*16,"Only architecture budgets the actual target/candidate face-ink arrays");
+  const expected={structural:123540168,"mechanical-ink":115041736,architecture:122043336};
+  for(const mode of Object.keys(expected)){
+    assert.equal(app.workloadUnits(config(mode),224),expected[mode],"Full pipeline includes the ordinary enabled nonlinear filter");
+    assert.ok(expected[mode]<=app.MAX_WORK_UNITS);
   }
+  const deeper=app.configFrom({schema_version:3,synthesis:{mode:"architecture",passes:6,candidates:12}});
+  assert.ok(api.estimate(deeper,224).workUnits>architecture.workUnits);
+  assert.ok(api.estimate(deeper,224).memoryBytes>architecture.memoryBytes);
 });

@@ -1,9 +1,18 @@
 # Source-conditioned shared ports and endpoint preparation
 
-This change adds a bounded connection-presence objective to `mechanical-ink`
-and `architecture`. It uses the actual raster masks and the existing four-bin
-face descriptors. Other synthesis modes retain their prior objective. Legacy
-photographic and industrial fitting is unchanged.
+Architecture uses a bounded connection-presence objective based on actual
+raster masks and the existing four-bin face descriptors. Other synthesis modes
+retain their prior objective. Mechanical ink keeps its source-relative RGB,
+directional and regional pair costs. Legacy photographic and industrial
+fitting is unchanged.
+
+The earlier candidate also enabled the new term in mechanical ink. Matched
+hosted review of artifact `9ab5597e360a0bf9422b55bdf30758fbb88de68198b8f485aaae9f5257be39c3`
+showed a long stippled band filling the panel bezel gap, repeated wiring
+texture, and F-like marks interrupting a thin flower stem. The production
+scope was therefore narrowed to architecture. Its visible frame and upright
+repairs are retained; the mechanical regressions remain documented in the
+original candidate evidence rather than being rewritten.
 
 ## Objective and optimisation
 
@@ -20,7 +29,7 @@ Its weight is `continuity × mode.link × 0.3`, multiplied by a source gate.
 The gate combines the smaller source tensor anisotropy, doubled-angle
 orientation agreement, and a tangent crossing factor that becomes zero when
 an edge runs along the seam. This is supported ink presence in the existing
-black-background modes; it is not an arbitrary smoothing penalty on every
+black-background architecture mode; it is not an arbitrary smoothing penalty on every
 border. The existing RGB seam-difference and regional-colour terms remain.
 
 A minimum-based pair term alone cannot reward a single-endpoint change when
@@ -42,7 +51,7 @@ joins over a black background. See [the mask study](CONTINUITY-STUDY.md).
 ## Bounded work and memory
 
 Let `C` be cell count, `K` the retained candidate cap and `p` the pass count.
-The ink-only work additions are:
+The architecture-only work additions are:
 
 ```
 shared port preparation/evaluation:
@@ -66,7 +75,9 @@ regression exercises multiple foreground alternatives and proves that actual
 evaluated pairs do not exceed `C × min(16,G) × 2` in either ink mode. Volume
 modes retain the four-pair bound. The complete pipeline estimate, with the
 ordinary enabled nonlinear filter and all 224 possible glyphs, is 122,043,336
-for either ink mode and remains 123,540,168 for default structural mode. The
+for architecture, 115,041,736 for mechanical ink, and 123,540,168 for default
+structural mode. Mechanical ink allocates no shared-port buffers and is charged
+no shared-port or endpoint work. The
 125-million ceiling and independent memory cap remain enforced.
 
 ## Matched actual-image comparison
@@ -126,15 +137,23 @@ include all six ANSI files, matching PNGs, exact profiles, source and output
 hashes, reduced reports and both 4× crops. All six ANSI streams passed the
 independent classic-SGR/CP437/dimension parser, and independent rendering with
 the captured high-resolution masks matched their preview pixels exactly.
-There are 21 passing synthesis/port tests, including deterministic repeat,
-complete-objective monotonicity, candidate cardinality and total-work bounds.
+The synthesis/port tests cover deterministic repeat, complete-objective
+monotonicity, candidate cardinality and exact total-work/array bounds. Eight
+captured-input identity regressions pin the qualified browser ANSI hashes for
+all five mechanical cases before ports and all three architecture cases after
+ports. Their exact source/profile/input hashes are retained under
+`tests/fixtures/port-scope`; these case-specific identities do not establish
+general rasterizer parity.
 
 ## Independent replay archive
 
 `shared-port-replay-archive.tar.gz` in the delivered evidence archive contains
 the two compressed captured IR packets, both source images, exact original and
-patched `core.js`, `structure.js`, `synthesis.js`, the replay harness, every
+then-patched `core.js`, `structure.js`, `synthesis.js`, the replay harness, every
 full report, and the earlier complete topology-study snapshots. The archive's
 manifest hashes every included file. It contains actual source files rather
 than depending on a local git commit being reachable remotely. See its README
-for six serial replay commands and hash verification.
+for six serial replay commands and hash verification. This historical archive
+pins the original two-mode candidate; its architecture artwork is unchanged
+by the final mode-scope correction. The current source and captured-input
+identity regressions reproduce the narrowed production scope.

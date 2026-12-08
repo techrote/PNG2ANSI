@@ -1,0 +1,167 @@
+{
+  "note": "Actual Firefox153 captured raster/mask inputs replayed against byte hashes observed in qualified Firefox141 conversions. This is a case-specific identity regression, not a claim of general cross-browser or Python/JavaScript parity. Mechanical cases preserve pre-port choices; architecture cases preserve qualified shared-port choices.",
+  "inputs": {
+    "01-press": {
+      "path": "01-press.json.gz",
+      "rawIRSHA256": "ba418524856f2b533ad50d5d711f6a4aa6a7ef4663d6047c793452208f09f8ab",
+      "compressedSHA256": "ad06a3c8a92ec979a10b1cba39a612aef04a610e79b788492215d329610f0f3a",
+      "captureBrowser": "firefox",
+      "captureBrowserVersion": "153.0",
+      "captureHTMLSHA256": "1e098beeac489249e54ed9eb8e91adc5c749c9e8ff28cee24cfa28abde2aa3e9"
+    },
+    "02-panel": {
+      "path": "02-panel.json.gz",
+      "rawIRSHA256": "27c91f2899a326d49ef7c76986841b4f7a9e2b6cda9a76d8881bf4421d932798",
+      "compressedSHA256": "7eaeb76df2de2cbba6b8e2d80bbdd12779b4da5b13978f75682b7cb66a431e3a",
+      "captureBrowser": "firefox",
+      "captureBrowserVersion": "153.0",
+      "captureHTMLSHA256": "1e098beeac489249e54ed9eb8e91adc5c749c9e8ff28cee24cfa28abde2aa3e9"
+    },
+    "03-arcade": {
+      "path": "03-arcade.json.gz",
+      "rawIRSHA256": "8d3a7a8ec31ebba146f4b6b02b675200a93334d7e6a2bb0761b96f9592544956",
+      "compressedSHA256": "d5fd2ac4e7b15ab2a516f51a4cc6c5ba333472c834e0d86fd30a08e458719b65",
+      "captureBrowser": "firefox",
+      "captureBrowserVersion": "153.0",
+      "captureHTMLSHA256": "1e098beeac489249e54ed9eb8e91adc5c749c9e8ff28cee24cfa28abde2aa3e9"
+    },
+    "04-city": {
+      "path": "04-city.json.gz",
+      "rawIRSHA256": "929dd37bf980dd57609d3195dbeb327a53b4f1d9666dd1718f761c2303a49c0c",
+      "compressedSHA256": "37480bf29871460a6e98d070c884d161b3bdd7bacba937993805151e2cd6132d",
+      "captureBrowser": "firefox",
+      "captureBrowserVersion": "153.0",
+      "captureHTMLSHA256": "1e098beeac489249e54ed9eb8e91adc5c749c9e8ff28cee24cfa28abde2aa3e9"
+    },
+    "06-fern": {
+      "path": "06-fern.json.gz",
+      "rawIRSHA256": "e60b9d3e49d7287d52032233f42b7742e34c6f717514948812fed579b35cd477",
+      "compressedSHA256": "5081b0cbd77282af517b452a45107db5b32d700ff2be027ce45321c30394dff6",
+      "captureBrowser": "firefox",
+      "captureBrowserVersion": "153.0",
+      "captureHTMLSHA256": "1e098beeac489249e54ed9eb8e91adc5c749c9e8ff28cee24cfa28abde2aa3e9"
+    },
+    "09-geometry": {
+      "path": "09-geometry.json.gz",
+      "rawIRSHA256": "4f1ffd203d8cf5c969065ecd7582f664f3ea3d5b62dd73cf7f09f63ca81cc76f",
+      "compressedSHA256": "1ad25fbc52d2888dd7d7762bf0b55e4fac42a96f93083edbe9b73c3eb6bad020",
+      "captureBrowser": "firefox",
+      "captureBrowserVersion": "153.0",
+      "captureHTMLSHA256": "1e098beeac489249e54ed9eb8e91adc5c749c9e8ff28cee24cfa28abde2aa3e9"
+    },
+    "13-bundled-machinery": {
+      "path": "13-bundled-machinery.json.gz",
+      "rawIRSHA256": "e813c16ea1c821894e27fa8819e600b6cfbf67cb57691383b0be42393703e135",
+      "compressedSHA256": "86e83c86e87bbe75f9579baf89433445c628ed0ba3761aa4ace0eb9dbfe3e89e",
+      "captureBrowser": "firefox",
+      "captureBrowserVersion": "153.0",
+      "captureHTMLSHA256": "1e098beeac489249e54ed9eb8e91adc5c749c9e8ff28cee24cfa28abde2aa3e9"
+    }
+  },
+  "cases": [
+    {
+      "id": "01-press--mechanical-ink",
+      "fixture": "01-press",
+      "mode": "mechanical-ink",
+      "expectation": "restored pre-port mechanical choices",
+      "expectedANSISHA256": "d468b98ef6f3a0945d958d60b3b99680b1d80d8b446adf232122535fd674cb4f",
+      "expectedProfileSHA256": "f54ccaeb89145df198df632350eb2897c4d8f23b7480dbae7eedf7268f8da176",
+      "expectedSourcePNGSHA256": "2e1f97649e7c719f317e65a0ab1342b424cf75e6af1f88d86706d84761ea0ec4",
+      "observedBrowser": "firefox",
+      "observedBrowserVersion": "141.0",
+      "observedHTMLSHA256": "148b20719d5362fe8deede6a0bc4c3edc06d608411b239a109e93bbf04a8b5b1",
+      "observedMaskBank": "masks-463906f8dc7926577050.npz"
+    },
+    {
+      "id": "02-panel--mechanical-ink",
+      "fixture": "02-panel",
+      "mode": "mechanical-ink",
+      "expectation": "restored pre-port mechanical choices",
+      "expectedANSISHA256": "9af51bd2f3345257b2b9975153ad434672e7485777c1f2ea4e432691b404aa8e",
+      "expectedProfileSHA256": "f54ccaeb89145df198df632350eb2897c4d8f23b7480dbae7eedf7268f8da176",
+      "expectedSourcePNGSHA256": "67518ab04c69f4f599a3476e6205d4c57c8dc5c97cec4a2e42f65c4f6814e598",
+      "observedBrowser": "firefox",
+      "observedBrowserVersion": "141.0",
+      "observedHTMLSHA256": "148b20719d5362fe8deede6a0bc4c3edc06d608411b239a109e93bbf04a8b5b1",
+      "observedMaskBank": "masks-463906f8dc7926577050.npz"
+    },
+    {
+      "id": "03-arcade--architecture",
+      "fixture": "03-arcade",
+      "mode": "architecture",
+      "expectation": "unchanged qualified architecture choices",
+      "expectedANSISHA256": "2ae4d535a22ae5d4ef7818351ce005b5a97c8f96eb4696a7b4ed2e7f82dc51f0",
+      "expectedProfileSHA256": "5110c7776ad868dc0b5e752e8836ef2698004bab7d76c939f27fa9a558918e3c",
+      "expectedSourcePNGSHA256": "8a3dd923c2c926a1977b68430fa1c854f2f7d2cd46a5d572a8d1bf10b49bd37f",
+      "observedBrowser": "firefox",
+      "observedBrowserVersion": "141.0",
+      "observedHTMLSHA256": "9ab5597e360a0bf9422b55bdf30758fbb88de68198b8f485aaae9f5257be39c3",
+      "observedMaskBank": "masks-463906f8dc7926577050.npz"
+    },
+    {
+      "id": "03-arcade--mechanical-ink",
+      "fixture": "03-arcade",
+      "mode": "mechanical-ink",
+      "expectation": "restored pre-port mechanical choices",
+      "expectedANSISHA256": "8d91fd0040eb36d9b88cd200016f0025ecf15f8dc3410805c68a0dc4955dfb56",
+      "expectedProfileSHA256": "f54ccaeb89145df198df632350eb2897c4d8f23b7480dbae7eedf7268f8da176",
+      "expectedSourcePNGSHA256": "8a3dd923c2c926a1977b68430fa1c854f2f7d2cd46a5d572a8d1bf10b49bd37f",
+      "observedBrowser": "firefox",
+      "observedBrowserVersion": "141.0",
+      "observedHTMLSHA256": "148b20719d5362fe8deede6a0bc4c3edc06d608411b239a109e93bbf04a8b5b1",
+      "observedMaskBank": "masks-463906f8dc7926577050.npz"
+    },
+    {
+      "id": "04-city--architecture",
+      "fixture": "04-city",
+      "mode": "architecture",
+      "expectation": "unchanged qualified architecture choices",
+      "expectedANSISHA256": "ba9f90adbcc6ff6b90d3eba57d31a834712b04725fa75c78a5ea0f1405dbc948",
+      "expectedProfileSHA256": "5110c7776ad868dc0b5e752e8836ef2698004bab7d76c939f27fa9a558918e3c",
+      "expectedSourcePNGSHA256": "6b5042ea3ef4145e45c110a6935325a10f5e746fdcb1dc1466b4f15cbc7b2ae9",
+      "observedBrowser": "firefox",
+      "observedBrowserVersion": "141.0",
+      "observedHTMLSHA256": "9ab5597e360a0bf9422b55bdf30758fbb88de68198b8f485aaae9f5257be39c3",
+      "observedMaskBank": "masks-463906f8dc7926577050.npz"
+    },
+    {
+      "id": "06-fern--mechanical-ink",
+      "fixture": "06-fern",
+      "mode": "mechanical-ink",
+      "expectation": "restored pre-port mechanical choices",
+      "expectedANSISHA256": "dfed832caf4f281c388b847d01baf19c6098966c77d3fb97eca5e4c6acd8547f",
+      "expectedProfileSHA256": "f54ccaeb89145df198df632350eb2897c4d8f23b7480dbae7eedf7268f8da176",
+      "expectedSourcePNGSHA256": "0f51350dc222d65ab08482aa285168ef7aa4bb8861c8e87a27a1b6d33b1f6b36",
+      "observedBrowser": "firefox",
+      "observedBrowserVersion": "141.0",
+      "observedHTMLSHA256": "148b20719d5362fe8deede6a0bc4c3edc06d608411b239a109e93bbf04a8b5b1",
+      "observedMaskBank": "masks-463906f8dc7926577050.npz"
+    },
+    {
+      "id": "09-geometry--architecture",
+      "fixture": "09-geometry",
+      "mode": "architecture",
+      "expectation": "unchanged qualified architecture choices",
+      "expectedANSISHA256": "1840e9e82b73e44a571727a663c775d2728db9b3788d7c3473fc1adf19a4b67e",
+      "expectedProfileSHA256": "5110c7776ad868dc0b5e752e8836ef2698004bab7d76c939f27fa9a558918e3c",
+      "expectedSourcePNGSHA256": "8f463dda8f6bd5c28e8d38cf50f25f5f0e9899c50caaeb774f59d200087a0921",
+      "observedBrowser": "firefox",
+      "observedBrowserVersion": "141.0",
+      "observedHTMLSHA256": "9ab5597e360a0bf9422b55bdf30758fbb88de68198b8f485aaae9f5257be39c3",
+      "observedMaskBank": "masks-463906f8dc7926577050.npz"
+    },
+    {
+      "id": "13-bundled-machinery--mechanical-ink",
+      "fixture": "13-bundled-machinery",
+      "mode": "mechanical-ink",
+      "expectation": "restored pre-port mechanical choices",
+      "expectedANSISHA256": "cfc897ddcc7c506ce251375fdc1a3a158ef0d8864d52fe89e370caaa16c46303",
+      "expectedProfileSHA256": "f54ccaeb89145df198df632350eb2897c4d8f23b7480dbae7eedf7268f8da176",
+      "expectedSourcePNGSHA256": "bd4df41a7d5dbc60d6ff97823a4f9593b255f537eeec77506958ebeeb1c159e9",
+      "observedBrowser": "firefox",
+      "observedBrowserVersion": "141.0",
+      "observedHTMLSHA256": "148b20719d5362fe8deede6a0bc4c3edc06d608411b239a109e93bbf04a8b5b1",
+      "observedMaskBank": "masks-463906f8dc7926577050.npz"
+    }
+  ]
+}

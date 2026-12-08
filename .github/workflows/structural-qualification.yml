@@ -75,10 +75,14 @@ jobs:
             python scripts/qualification/run_campaign.py --output "evidence/structural-synthesis-002/control-$browser" --browser "$browser" --profile-set legacy-controls --baseline-only --repeat 2
             python scripts/qualification/compare_legacy.py "evidence/structural-synthesis-002/control-baseline-$browser" "evidence/structural-synthesis-002/control-$browser"
           done
+      - name: Compare authored vocabulary choices with matched legacy controls
+        id: vocabulary
+        continue-on-error: true
+        run: python scripts/qualification/run_vocabulary_study.py --html PNG2ANSI-web.html --browser firefox
       - name: Require all independent qualification stages
         if: always()
         env:
-          OUTCOMES: ${{ steps.interaction.outcome }} ${{ steps.baseline_chromium.outcome }} ${{ steps.campaign_chromium.outcome }} ${{ steps.baseline_firefox.outcome }} ${{ steps.campaign_firefox.outcome }} ${{ steps.envelope.outcome }} ${{ steps.legacy_controls.outcome }}
+          OUTCOMES: ${{ steps.interaction.outcome }} ${{ steps.baseline_chromium.outcome }} ${{ steps.campaign_chromium.outcome }} ${{ steps.baseline_firefox.outcome }} ${{ steps.campaign_firefox.outcome }} ${{ steps.envelope.outcome }} ${{ steps.legacy_controls.outcome }} ${{ steps.vocabulary.outcome }}
         run: |
           for outcome in $OUTCOMES; do
             if [ "$outcome" != success ]; then exit 1; fi

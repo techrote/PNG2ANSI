@@ -40,8 +40,8 @@
     const search=G<=COARSE_SHORTLIST?C*fullPerCell:C*coarsePerCell+fullQuota*Math.max(0,fullPerCell-coarsePerCell);
     const work={
       structure:structure.workUnits,
-      sharedPortEndpoints:["mechanical-ink","architecture"].includes(s.mode)?C*2*32+C*K*16*6+C*K*2:0,
-      sharedPorts:["mechanical-ink","architecture"].includes(s.mode)?C*(K+1)*16*6+(C*K*4*s.passes+C*2*(s.passes+1))*16:0,
+      sharedPortEndpoints:s.mode==="architecture"?C*2*32+C*K*16*6+C*K*2:0,
+      sharedPorts:s.mode==="architecture"?C*(K+1)*16*6+(C*K*4*s.passes+C*2*(s.passes+1))*16:0,
       target:P*16+C*6*(c.sample_width+c.sample_height+8),
       palette:P*16*3+P*3+C*16*3+regions*((colourSynthesis?16*92*22:0)+16*16*(s.palette_size+4)+4*20),
       nativeDetail:G*(c.cell_width*c.cell_height*8+104),
@@ -54,7 +54,7 @@
     };
     // Float arrays, JS region palettes and sort indices are included conservatively.
     // The caller additionally budgets decoded input, masks, preprocessing and export.
-    const memoryBytes=Math.ceil(structure.memoryBytes+P*12+C*(EDGE_VALUES*4+24+NC*12+24+K*(2+1+1+8+EDGE_VALUES*4+3*4+4))+regions*1120+G*(N*4+NC*4+128)+(["mechanical-ink","architecture"].includes(s.mode)?C*(K+1)*16*4:0)+131072);
+    const memoryBytes=Math.ceil(structure.memoryBytes+P*12+C*(EDGE_VALUES*4+24+NC*12+24+K*(2+1+1+8+EDGE_VALUES*4+3*4+4))+regions*1120+G*(N*4+NC*4+128)+(s.mode==="architecture"?C*(K+1)*16*4:0)+131072);
     return {workUnits:Math.ceil(Object.values(work).reduce((a,b)=>a+b,0)),memoryBytes,breakdown:work};
   }
   function paletteVectors(palette) {
@@ -229,7 +229,8 @@
     const palette=paletteVectors(context.palette||scope.PNG2ANSI?.PALETTE),descriptors=structure.describeGlyphs(masks,c),analysis=structure.analyseStructure(source,config);
     progress?.(.07);
     const target=makeTarget(source,analysis,config,s),regions=regionPalettes(target.pixels,analysis,config,s,palette),features=targetFeatures(target.pixels,config),scale=multiscale(target.pixels,masks,config,s);
-    const outlinePairs=model.target==="ink"||model.target==="linework",targetInk=outlinePairs?new Float32Array(C*16):null;
+    // Shared presence benefits architectural outlines; fine mechanical gaps retain the existing difference-based terms.
+    const outlinePairs=s.mode==="architecture",targetInk=outlinePairs?new Float32Array(C*16):null;
     if(outlinePairs)for(let i=0;i<C*16;i++)targetInk[i]=luma(features.edges[i*3],features.edges[i*3+1],features.edges[i*3+2]);
     progress?.(.15);
     const count=new Uint8Array(C),glyph=new Uint16Array(C*K),foreground=new Uint8Array(C*K),background=new Uint8Array(C*K),unary=new Float64Array(C*K),candidateEdges=new Float32Array(C*K*EDGE_VALUES),candidateMean=new Float32Array(C*K*3),candidateInk=outlinePairs?new Float32Array(C*K*16):null,candidateContrast=new Float32Array(C*K),selected=new Uint8Array(C),changes=new Uint8Array(C);
