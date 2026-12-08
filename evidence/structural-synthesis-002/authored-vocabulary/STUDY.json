@@ -1,0 +1,25 @@
+{
+  "formatVersion": 1,
+  "status": "PASS",
+  "htmlSHA256": "340cdcda75239d1ca0e47e088cd4ba721ddf47d74b99708ea9daabf0e852bfcb",
+  "browser": "firefox",
+  "browserVersion": "141.0",
+  "outputCount": 12,
+  "actualExecutions": 24,
+  "campaignHarnessSHA256": "dd6bdd70657f3f75896d5a3398a7858367dea7fde7b5921ff1e1593b6cf77c55",
+  "studyHarnessSHA256": "d85a707867f4eb6bbd73c5e1707a84093c949f1a6950ac4a0124e23c4af87dbc",
+  "launches": [
+    {
+      "vocabulary": "full-cp437",
+      "availableHostMemoryBeforeLaunch": 15261331456
+    },
+    {
+      "vocabulary": "box-block",
+      "availableHostMemoryBeforeLaunch": 14910570496
+    }
+  ],
+  "matchedProfilesExceptVocabulary": true,
+  "actualCommonMaskPixelsIdentical": true,
+  "noWorkOverride": true,
+  "note": "Each vocabulary has its own legacy industrial control. Both vocabularies use matched font16, 80x40 cells, 4x8 samples, neutral image controls and disabled nonlinear filtering."
+}

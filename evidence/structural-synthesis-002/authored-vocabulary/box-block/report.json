@@ -1,0 +1,2598 @@
+{
+  "browser": "firefox",
+  "browserVersion": "141.0",
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "python": "3.12.16",
+  "profileSet": "gallery",
+  "htmlSHA256": "340cdcda75239d1ca0e47e088cd4ba721ddf47d74b99708ea9daabf0e852bfcb",
+  "networkAttempts": [],
+  "browserBackgroundProxy": "http://127.0.0.1:9",
+  "records": [
+    {
+      "id": "01-press--legacy-industrial",
+      "fixture": "01-press",
+      "family": "industrial machinery",
+      "mode": "legacy-industrial",
+      "sourceSHA256": "2e1f97649e7c719f317e65a0ab1342b424cf75e6af1f88d86706d84761ea0ec4",
+      "ansiSHA256": "35056d77a21e57cfd47611310b098813e126d0b8a7383b1ae3b56da437d18e5e",
+      "pngSHA256": "273ed1a72a268261c5c1864711627e792f61931460d1eec37a42a93fe4406771",
+      "elapsedMs": [
+        194,
+        128
+      ],
+      "peakSummedProcessRSSBytes": 941608960,
+      "workUnits": 29376000,
+      "memoryEstimateBytes": 115306496,
+      "glyphMasks": 60,
+      "formatValid": true,
+      "previewExportAgreement": true,
+      "maskBank": "masks-0c271db6ec8b68261d06.npz",
+      "repeatCount": 2,
+      "metrics": {
+        "rgbRMSE": 61.08553978293813,
+        "meanDeltaE76": 24.05663365427292,
+        "cellMeanSRGBRMSE": 50.38710008224507,
+        "cellMeanDeltaE76": 20.99188971001519,
+        "directionalRetention": 0.3136176696284575,
+        "sourceRelativeSeamMAE": 12.799059851694915,
+        "isolatedGlyphFraction": 0.0515625,
+        "glyphEntropyBits": 2.522596441749939,
+        "glyphCount": 41,
+        "paletteConcentration4": 0.9565625,
+        "spatialResidualSecondDifference": 16.050252937594887,
+        "glyphHistogram": {
+          "32": 2010,
+          "43": 1,
+          "44": 41,
+          "46": 6,
+          "47": 1,
+          "61": 52,
+          "92": 7,
+          "95": 152,
+          "124": 22,
+          "176": 67,
+          "177": 147,
+          "178": 29,
+          "179": 17,
+          "181": 11,
+          "183": 3,
+          "184": 1,
+          "186": 35,
+          "189": 3,
+          "190": 3,
+          "193": 106,
+          "196": 1,
+          "199": 14,
+          "200": 5,
+          "201": 1,
+          "202": 1,
+          "204": 12,
+          "205": 75,
+          "207": 19,
+          "209": 24,
+          "210": 5,
+          "212": 1,
+          "213": 1,
+          "214": 1,
+          "215": 1,
+          "216": 1,
+          "217": 1,
+          "219": 48,
+          "220": 39,
+          "221": 95,
+          "222": 101,
+          "223": 40
+        },
+        "sourceEdgeCrossingPairs": 1924,
+        "sourceEdgeVerticalSeamPairs": 1257,
+        "sourceEdgeHorizontalSeamPairs": 667,
+        "sourceEdgeContinuitySupport": 0.5244818348553721,
+        "sourceEdgeIndependentEndpointSupport": 0.5371913706531396,
+        "sourceEdgeDisconnectedSupportGap": 0.01270953579776748,
+        "sourceEdgeSupportedPairFraction": 0.5561330561330561,
+        "sourceEdgeTolerancePixels": 2,
+        "sourceEdgeContrastThreshold": 8.0,
+        "attributePaletteConcentration4": 0.9565625,
+        "paletteCoverageConcentration4": 0.984442459234989,
+        "paletteCoverageEntropyBits": 0.7329021183504029,
+        "paletteCoverageEffectiveColors": 1.6619789600902757,
+        "paletteCoverageHistogram": {
+          "0": 0.8800635043514217,
+          "1": 0.0006380974390231131,
+          "3": 0.010846181982797133,
+          "6": 0.012961061970054288,
+          "7": 0.006828575038130111,
+          "8": 0.08057171093071588,
+          "9": 0.0004169156012630992,
+          "11": 0.0023598058685820435,
+          "14": 0.0038264016887751494,
+          "15": 0.00148774512923751
+        }
+      },
+      "diagnostics": null
+    },
+    {
+      "id": "01-press--mechanical-ink",
+      "fixture": "01-press",
+      "family": "industrial machinery",
+      "mode": "mechanical-ink",
+      "sourceSHA256": "2e1f97649e7c719f317e65a0ab1342b424cf75e6af1f88d86706d84761ea0ec4",
+      "ansiSHA256": "acbf06413a34268064a6ba45899915cec7db039635dfae0c0402cba040fc88d2",
+      "pngSHA256": "4908f305a9ce8e917cc624bdad7a41e9db04638fce204bb0b128dd1f18120f51",
+      "elapsedMs": [
+        332,
+        284
+      ],
+      "peakSummedProcessRSSBytes": 1029488640,
+      "workUnits": 75926456,
+      "memoryEstimateBytes": 125157688,
+      "glyphMasks": 60,
+      "formatValid": true,
+      "previewExportAgreement": true,
+      "maskBank": "masks-0c271db6ec8b68261d06.npz",
+      "repeatCount": 2,
+      "metrics": {
+        "rgbRMSE": 62.75641474749522,
+        "meanDeltaE76": 24.27070531523386,
+        "cellMeanSRGBRMSE": 46.48452100988372,
+        "cellMeanDeltaE76": 19.522139648620136,
+        "directionalRetention": 0.24322117050920802,
+        "sourceRelativeSeamMAE": 17.12705685028249,
+        "isolatedGlyphFraction": 0.0509375,
+        "glyphEntropyBits": 2.4922775069478256,
+        "glyphCount": 35,
+        "paletteConcentration4": 0.999375,
+        "spatialResidualSecondDifference": 25.80768689332757,
+        "glyphHistogram": {
+          "32": 1928,
+          "44": 3,
+          "45": 1,
+          "46": 10,
+          "47": 1,
+          "95": 92,
+          "124": 1,
+          "176": 23,
+          "177": 25,
+          "178": 31,
+          "182": 19,
+          "186": 23,
+          "187": 2,
+          "188": 1,
+          "189": 3,
+          "191": 1,
+          "192": 1,
+          "199": 37,
+          "200": 2,
+          "202": 84,
+          "203": 1,
+          "204": 7,
+          "205": 23,
+          "207": 17,
+          "209": 46,
+          "211": 2,
+          "212": 2,
+          "215": 22,
+          "216": 14,
+          "217": 2,
+          "219": 244,
+          "220": 142,
+          "221": 169,
+          "222": 93,
+          "223": 128
+        },
+        "sourceEdgeCrossingPairs": 1924,
+        "sourceEdgeVerticalSeamPairs": 1257,
+        "sourceEdgeHorizontalSeamPairs": 667,
+        "sourceEdgeContinuitySupport": 0.5581642172827914,
+        "sourceEdgeIndependentEndpointSupport": 0.5831706415660478,
+        "sourceEdgeDisconnectedSupportGap": 0.0250064242832564,
+        "sourceEdgeSupportedPairFraction": 0.5509355509355509,
+        "sourceEdgeTolerancePixels": 2,
+        "sourceEdgeContrastThreshold": 8.0,
+        "attributePaletteConcentration4": 0.999375,
+        "paletteCoverageConcentration4": 0.9995664924145239,
+        "paletteCoverageEntropyBits": 0.963389143576977,
+        "paletteCoverageEffectiveColors": 1.9498851407325977,
+        "paletteCoverageHistogram": {
+          "0": 0.8003858181127645,
+          "7": 0.03170385274699584,
+          "8": 0.13826563491408023,
+          "11": 0.00043350758547603616,
+          "15": 0.02921118664068331
+        }
+      },
+      "diagnostics": {
+        "mode": "mechanical-ink",
+        "endpointInitialSelections": 0,
+        "toneAnchors": [
+          223,
+          222,
+          220,
+          176,
+          177,
+          178
+        ],
+        "energy": [
+          85.9756689338918,
+          84.61894231260656,
+          84.5451244452363
+        ],
+        "initialEnergy": 85.9756689338918,
+        "finalEnergy": 84.5451244452363,
+        "changed": [
+          175,
+          28
+        ],
+        "passesCompleted": 2,
+        "candidatesPerCell": 6,
+        "storedCandidates": 19200,
+        "fullSearchCells": 800,
+        "fullSearchQuota": 800,
+        "evaluatedCandidates": 101120,
+        "pairEvaluations": 169560,
+        "sampleDotProducts": 14177088,
+        "workUnits": 72194216,
+        "memoryBytes": 13153592,
+        "regionPalettes": [
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            11,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            11,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            11,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            11,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            11,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            11,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            11,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            11,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            11,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            11,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            11,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            11,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            11,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            11,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            11,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            11,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            11,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            11,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            11,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            11,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            11,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            11,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            11,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            11,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            11,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            11,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            11,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            0,
+            7,
+            8
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ]
+        ],
+        "regionColumns": 14,
+        "regionRows": 7,
+        "silhouetteThreshold": null,
+        "elapsedMs": 269,
+        "fontRaster": {
+          "glyphCount": 60,
+          "left": 38,
+          "right": 38,
+          "top": 36,
+          "bottom": 35,
+          "cellWidth": 8,
+          "cellHeight": 16,
+          "fontSize": 16
+        }
+      }
+    },
+    {
+      "id": "02-panel--legacy-industrial",
+      "fixture": "02-panel",
+      "family": "dense mechanical panels",
+      "mode": "legacy-industrial",
+      "sourceSHA256": "67518ab04c69f4f599a3476e6205d4c57c8dc5c97cec4a2e42f65c4f6814e598",
+      "ansiSHA256": "b1bd263f2d45e626507e651697f2bdc85130145f4e159eefbba80cfa0909b46c",
+      "pngSHA256": "117ac49539cfe346023e3ed1232bb9845a08742c37b6cadd87e9150ed87e803a",
+      "elapsedMs": [
+        140,
+        125
+      ],
+      "peakSummedProcessRSSBytes": 979628032,
+      "workUnits": 29376000,
+      "memoryEstimateBytes": 115306496,
+      "glyphMasks": 60,
+      "formatValid": true,
+      "previewExportAgreement": true,
+      "maskBank": "masks-0c271db6ec8b68261d06.npz",
+      "repeatCount": 2,
+      "metrics": {
+        "rgbRMSE": 44.233881429013685,
+        "meanDeltaE76": 18.12726219280501,
+        "cellMeanSRGBRMSE": 29.383246128676287,
+        "cellMeanDeltaE76": 14.742916640120757,
+        "directionalRetention": 0.32744051386283607,
+        "sourceRelativeSeamMAE": 16.00690324858757,
+        "isolatedGlyphFraction": 0.0896875,
+        "glyphEntropyBits": 2.3523340618381083,
+        "glyphCount": 45,
+        "paletteConcentration4": 0.94546875,
+        "spatialResidualSecondDifference": 16.405196834672317,
+        "glyphHistogram": {
+          "32": 1911,
+          "43": 2,
+          "44": 5,
+          "45": 28,
+          "46": 30,
+          "47": 5,
+          "61": 5,
+          "92": 5,
+          "95": 484,
+          "124": 38,
+          "176": 62,
+          "177": 264,
+          "178": 29,
+          "179": 2,
+          "181": 34,
+          "182": 1,
+          "183": 1,
+          "184": 16,
+          "185": 1,
+          "186": 21,
+          "187": 2,
+          "188": 1,
+          "190": 12,
+          "191": 2,
+          "194": 1,
+          "198": 1,
+          "200": 7,
+          "201": 6,
+          "202": 12,
+          "204": 3,
+          "205": 3,
+          "207": 51,
+          "209": 4,
+          "210": 3,
+          "212": 1,
+          "213": 2,
+          "214": 1,
+          "216": 12,
+          "217": 8,
+          "218": 2,
+          "219": 19,
+          "220": 44,
+          "221": 13,
+          "222": 13,
+          "223": 33
+        },
+        "sourceEdgeCrossingPairs": 2630,
+        "sourceEdgeVerticalSeamPairs": 1945,
+        "sourceEdgeHorizontalSeamPairs": 685,
+        "sourceEdgeContinuitySupport": 0.3848790948608529,
+        "sourceEdgeIndependentEndpointSupport": 0.40235922499754584,
+        "sourceEdgeDisconnectedSupportGap": 0.01748013013669293,
+        "sourceEdgeSupportedPairFraction": 0.33878326996197716,
+        "sourceEdgeTolerancePixels": 2,
+        "sourceEdgeContrastThreshold": 8.0,
+        "attributePaletteConcentration4": 0.94546875,
+        "paletteCoverageConcentration4": 0.9911159331185126,
+        "paletteCoverageEntropyBits": 0.5860400318262301,
+        "paletteCoverageEffectiveColors": 1.5011207499562205,
+        "paletteCoverageHistogram": {
+          "0": 0.9018574015004378,
+          "2": 0.00019876876742841887,
+          "6": 0.0054231196911041476,
+          "7": 0.0019093999320307375,
+          "8": 0.07766531763219518,
+          "9": 0.0020645776327364728,
+          "11": 0.0025665211689920395,
+          "14": 0.006170094294775481,
+          "15": 0.0021447993802996734
+        }
+      },
+      "diagnostics": null
+    },
+    {
+      "id": "02-panel--mechanical-ink",
+      "fixture": "02-panel",
+      "family": "dense mechanical panels",
+      "mode": "mechanical-ink",
+      "sourceSHA256": "67518ab04c69f4f599a3476e6205d4c57c8dc5c97cec4a2e42f65c4f6814e598",
+      "ansiSHA256": "c2a7d33db02d0baa584fc3151e4b7c5008fb5314288125be7b9271700dd0d7f8",
+      "pngSHA256": "e1e3518f23951e566e47240499db050860f65e9d8dcef5c24d61048e5c054796",
+      "elapsedMs": [
+        343,
+        299
+      ],
+      "peakSummedProcessRSSBytes": 1063051264,
+      "workUnits": 75926456,
+      "memoryEstimateBytes": 125157688,
+      "glyphMasks": 60,
+      "formatValid": true,
+      "previewExportAgreement": true,
+      "maskBank": "masks-0c271db6ec8b68261d06.npz",
+      "repeatCount": 2,
+      "metrics": {
+        "rgbRMSE": 53.03845062279012,
+        "meanDeltaE76": 20.548384028478118,
+        "cellMeanSRGBRMSE": 30.830521097001764,
+        "cellMeanDeltaE76": 14.425023398018139,
+        "directionalRetention": 0.2944843331953506,
+        "sourceRelativeSeamMAE": 23.066181144067798,
+        "isolatedGlyphFraction": 0.1090625,
+        "glyphEntropyBits": 3.1022071790813492,
+        "glyphCount": 36,
+        "paletteConcentration4": 0.99984375,
+        "spatialResidualSecondDifference": 31.413542962599813,
+        "glyphHistogram": {
+          "32": 1332,
+          "43": 11,
+          "61": 33,
+          "92": 12,
+          "95": 211,
+          "124": 2,
+          "176": 65,
+          "177": 105,
+          "178": 84,
+          "179": 13,
+          "181": 2,
+          "182": 6,
+          "183": 2,
+          "184": 4,
+          "185": 5,
+          "186": 32,
+          "187": 3,
+          "188": 5,
+          "189": 1,
+          "190": 7,
+          "194": 1,
+          "198": 1,
+          "200": 10,
+          "201": 3,
+          "202": 6,
+          "205": 1,
+          "207": 45,
+          "209": 62,
+          "210": 1,
+          "216": 12,
+          "217": 1,
+          "219": 202,
+          "220": 242,
+          "221": 125,
+          "222": 98,
+          "223": 455
+        },
+        "sourceEdgeCrossingPairs": 2630,
+        "sourceEdgeVerticalSeamPairs": 1945,
+        "sourceEdgeHorizontalSeamPairs": 685,
+        "sourceEdgeContinuitySupport": 0.5943403254443702,
+        "sourceEdgeIndependentEndpointSupport": 0.6106645203815214,
+        "sourceEdgeDisconnectedSupportGap": 0.016324194937151194,
+        "sourceEdgeSupportedPairFraction": 0.5764258555133079,
+        "sourceEdgeTolerancePixels": 2,
+        "sourceEdgeContrastThreshold": 8.0,
+        "attributePaletteConcentration4": 0.99984375,
+        "paletteCoverageConcentration4": 0.9998730085778516,
+        "paletteCoverageEntropyBits": 1.0358261060113962,
+        "paletteCoverageEffectiveColors": 2.050287331287358,
+        "paletteCoverageHistogram": {
+          "0": 0.7364310266247912,
+          "7": 0.03119941041396032,
+          "8": 0.2212406373965541,
+          "11": 0.0001269914221484214,
+          "15": 0.011001934142545905
+        }
+      },
+      "diagnostics": {
+        "mode": "mechanical-ink",
+        "endpointInitialSelections": 0,
+        "toneAnchors": [
+          223,
+          222,
+          220,
+          176,
+          177,
+          178
+        ],
+        "energy": [
+          105.51700811580037,
+          103.35063506283474,
+          103.32003137829943
+        ],
+        "initialEnergy": 105.51700811580037,
+        "finalEnergy": 103.32003137829943,
+        "changed": [
+          301,
+          10
+        ],
+        "passesCompleted": 2,
+        "candidatesPerCell": 6,
+        "storedCandidates": 19200,
+        "fullSearchCells": 800,
+        "fullSearchQuota": 800,
+        "evaluatedCandidates": 102400,
+        "pairEvaluations": 169560,
+        "sampleDotProducts": 14605056,
+        "workUnits": 72194216,
+        "memoryBytes": 13153592,
+        "regionPalettes": [
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            11,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            11,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            11,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            11,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            11,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            11,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            11,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            11,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            11,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            11,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            11,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            11,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            11,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8
+          ],
+          [
+            0,
+            7,
+            8
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            14,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8
+          ]
+        ],
+        "regionColumns": 14,
+        "regionRows": 7,
+        "silhouetteThreshold": null,
+        "elapsedMs": 280,
+        "fontRaster": {
+          "glyphCount": 60,
+          "left": 38,
+          "right": 38,
+          "top": 36,
+          "bottom": 35,
+          "cellWidth": 8,
+          "cellHeight": 16,
+          "fontSize": 16
+        }
+      }
+    },
+    {
+      "id": "09-geometry--legacy-industrial",
+      "fixture": "09-geometry",
+      "family": "fine geometric structures",
+      "mode": "legacy-industrial",
+      "sourceSHA256": "8f463dda8f6bd5c28e8d38cf50f25f5f0e9899c50caaeb774f59d200087a0921",
+      "ansiSHA256": "37a03ef4e1b4a0934d36e970eee071e112225f0b0f72329b77c4ade94d0ecb97",
+      "pngSHA256": "41ff6867c5daf555e0de0940d24102439ed617a796ec4ee69fca44cdc508b9e0",
+      "elapsedMs": [
+        125,
+        123
+      ],
+      "peakSummedProcessRSSBytes": 1005248512,
+      "workUnits": 29376000,
+      "memoryEstimateBytes": 115306496,
+      "glyphMasks": 60,
+      "formatValid": true,
+      "previewExportAgreement": true,
+      "maskBank": "masks-0c271db6ec8b68261d06.npz",
+      "repeatCount": 2,
+      "metrics": {
+        "rgbRMSE": 41.35264157426065,
+        "meanDeltaE76": 16.664644355189356,
+        "cellMeanSRGBRMSE": 18.6234370606329,
+        "cellMeanDeltaE76": 11.383180029366748,
+        "directionalRetention": 0.27810314202866704,
+        "sourceRelativeSeamMAE": 18.02891949152542,
+        "isolatedGlyphFraction": 0.073125,
+        "glyphEntropyBits": 3.0508694162400705,
+        "glyphCount": 39,
+        "paletteConcentration4": 0.951875,
+        "spatialResidualSecondDifference": 14.900798734114936,
+        "glyphHistogram": {
+          "32": 1540,
+          "44": 54,
+          "45": 2,
+          "46": 3,
+          "47": 1,
+          "61": 85,
+          "92": 3,
+          "95": 282,
+          "176": 135,
+          "177": 94,
+          "178": 13,
+          "181": 19,
+          "184": 3,
+          "187": 1,
+          "188": 4,
+          "189": 13,
+          "190": 3,
+          "191": 1,
+          "192": 2,
+          "194": 38,
+          "200": 6,
+          "201": 3,
+          "202": 10,
+          "203": 2,
+          "204": 24,
+          "205": 3,
+          "207": 121,
+          "209": 12,
+          "211": 1,
+          "212": 2,
+          "213": 1,
+          "216": 5,
+          "217": 117,
+          "218": 1,
+          "219": 77,
+          "220": 216,
+          "221": 139,
+          "222": 68,
+          "223": 96
+        },
+        "sourceEdgeCrossingPairs": 2578,
+        "sourceEdgeVerticalSeamPairs": 1716,
+        "sourceEdgeHorizontalSeamPairs": 862,
+        "sourceEdgeContinuitySupport": 0.5053985100369568,
+        "sourceEdgeIndependentEndpointSupport": 0.5184770121973924,
+        "sourceEdgeDisconnectedSupportGap": 0.013078502160435596,
+        "sourceEdgeSupportedPairFraction": 0.40768037238169125,
+        "sourceEdgeTolerancePixels": 2,
+        "sourceEdgeContrastThreshold": 8.0,
+        "attributePaletteConcentration4": 0.951875,
+        "paletteCoverageConcentration4": 0.9917193913732945,
+        "paletteCoverageEntropyBits": 0.8453795499660892,
+        "paletteCoverageEffectiveColors": 1.796737376430317,
+        "paletteCoverageHistogram": {
+          "0": 0.8348346917644244,
+          "3": 0.0012422641123703215,
+          "6": 0.016812921490084135,
+          "7": 0.00480620023819938,
+          "8": 0.1274478120067886,
+          "11": 0.0005442708400369156,
+          "14": 0.012623966111997334,
+          "15": 0.0016878734360989255
+        }
+      },
+      "diagnostics": null
+    },
+    {
+      "id": "09-geometry--architecture",
+      "fixture": "09-geometry",
+      "family": "fine geometric structures",
+      "mode": "architecture",
+      "sourceSHA256": "8f463dda8f6bd5c28e8d38cf50f25f5f0e9899c50caaeb774f59d200087a0921",
+      "ansiSHA256": "1da7b5e60fdeecb720fe705dfe50a312e15a5520991538c180823f81fec475e5",
+      "pngSHA256": "b4e3b77a4aa4be998ffc8e90262d591753442b4caac46393410fdf7c5fb8fc6b",
+      "elapsedMs": [
+        291,
+        298
+      ],
+      "peakSummedProcessRSSBytes": 1072254976,
+      "workUnits": 82928056,
+      "memoryEstimateBytes": 126591288,
+      "glyphMasks": 60,
+      "formatValid": true,
+      "previewExportAgreement": true,
+      "maskBank": "masks-0c271db6ec8b68261d06.npz",
+      "repeatCount": 2,
+      "metrics": {
+        "rgbRMSE": 56.578227246351965,
+        "meanDeltaE76": 20.02348375181646,
+        "cellMeanSRGBRMSE": 26.149160353052395,
+        "cellMeanDeltaE76": 13.370567337145143,
+        "directionalRetention": 0.3208896748948134,
+        "sourceRelativeSeamMAE": 28.506241172316383,
+        "isolatedGlyphFraction": 0.0721875,
+        "glyphEntropyBits": 3.203138919152436,
+        "glyphCount": 45,
+        "paletteConcentration4": 1.0,
+        "spatialResidualSecondDifference": 27.883929440613755,
+        "glyphHistogram": {
+          "32": 1414,
+          "43": 1,
+          "47": 1,
+          "58": 1,
+          "61": 127,
+          "92": 5,
+          "95": 237,
+          "124": 4,
+          "176": 28,
+          "177": 55,
+          "178": 39,
+          "179": 56,
+          "180": 30,
+          "181": 24,
+          "182": 1,
+          "183": 2,
+          "184": 1,
+          "186": 61,
+          "187": 2,
+          "188": 5,
+          "189": 2,
+          "191": 1,
+          "192": 2,
+          "193": 51,
+          "194": 39,
+          "196": 1,
+          "200": 7,
+          "201": 2,
+          "202": 7,
+          "203": 2,
+          "204": 54,
+          "205": 1,
+          "206": 1,
+          "207": 2,
+          "209": 43,
+          "211": 1,
+          "212": 3,
+          "213": 3,
+          "214": 2,
+          "217": 4,
+          "219": 88,
+          "220": 277,
+          "221": 87,
+          "222": 140,
+          "223": 286
+        },
+        "sourceEdgeCrossingPairs": 2578,
+        "sourceEdgeVerticalSeamPairs": 1716,
+        "sourceEdgeHorizontalSeamPairs": 862,
+        "sourceEdgeContinuitySupport": 0.6568520331539971,
+        "sourceEdgeIndependentEndpointSupport": 0.6710125662449998,
+        "sourceEdgeDisconnectedSupportGap": 0.01416053309100279,
+        "sourceEdgeSupportedPairFraction": 0.665244375484872,
+        "sourceEdgeTolerancePixels": 2,
+        "sourceEdgeContrastThreshold": 8.0,
+        "attributePaletteConcentration4": 1.0,
+        "paletteCoverageConcentration4": 1.0,
+        "paletteCoverageEntropyBits": 0.980304200404362,
+        "paletteCoverageEffectiveColors": 1.9728813583188711,
+        "paletteCoverageHistogram": {
+          "0": 0.7904560152469002,
+          "7": 0.021539560472925812,
+          "8": 0.14843191876204287,
+          "15": 0.03957250551813104
+        }
+      },
+      "diagnostics": {
+        "mode": "architecture",
+        "endpointInitialSelections": 79,
+        "toneAnchors": [
+          223,
+          222,
+          220,
+          176,
+          177,
+          178
+        ],
+        "energy": [
+          199.61022129119104,
+          197.98402407709915,
+          197.9264569932377
+        ],
+        "initialEnergy": 199.61022129119104,
+        "finalEnergy": 197.9264569932377,
+        "changed": [
+          215,
+          13
+        ],
+        "passesCompleted": 2,
+        "candidatesPerCell": 6,
+        "storedCandidates": 19200,
+        "fullSearchCells": 800,
+        "fullSearchQuota": 800,
+        "evaluatedCandidates": 102400,
+        "pairEvaluations": 169560,
+        "sampleDotProducts": 14589984,
+        "workUnits": 79195816,
+        "memoryBytes": 14587192,
+        "regionPalettes": [
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ],
+          [
+            0,
+            7,
+            8,
+            15
+          ]
+        ],
+        "regionColumns": 14,
+        "regionRows": 7,
+        "silhouetteThreshold": null,
+        "elapsedMs": 283,
+        "fontRaster": {
+          "glyphCount": 60,
+          "left": 38,
+          "right": 38,
+          "top": 36,
+          "bottom": 35,
+          "cellWidth": 8,
+          "cellHeight": 16,
+          "fontSize": 16
+        }
+      }
+    }
+  ],
+  "notes": [
+    "Latency is measured inside the actual browser, from convert call through PNG creation, includes font/masks on first use.",
+    "RSS is peak summed child-process RSS sampled every 50ms including browser services. Shared pages can be double counted; not a per-algorithm allocation measurement.",
+    "Metrics compare output to source resized to preview dimensions; no metric is an artistic score.",
+    "Cell-mean colour diagnostics average encoded sRGB within each character cell before comparison. They expose coarse colour versus glyph texture, not a calibrated viewing-distance or linear-light perception model.",
+    "Gallery profiles use explicit font16 in8x16 cells; the separate legacy-controls set exercises preserved font14 defaults, v1 migration, Derez and all three NL modes. Original and current runs always use identical requested profiles.",
+    "The collection mixes controlled procedural illustrations, an existing repository image and one public-domain portrait photograph; it does not establish broad photographic generalization."
+  ]
+}

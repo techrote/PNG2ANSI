@@ -1,0 +1,72 @@
+{
+  "schema_version": 3,
+  "style": "photographic",
+  "vocabulary": "full-cp437",
+  "canvas": {
+    "columns": 80,
+    "rows": 40,
+    "cell_width": 8,
+    "cell_height": 16,
+    "sample_width": 4,
+    "sample_height": 8,
+    "font_size": 16,
+    "resampler": "lanczos"
+  },
+  "image": {
+    "brightness": 1,
+    "contrast": 1,
+    "saturation": 1,
+    "gamma": 1,
+    "sharpness": 1
+  },
+  "fit": {
+    "foreground_candidates": 6,
+    "background_candidates": 5
+  },
+  "derez": {
+    "enabled": false,
+    "width": 160,
+    "height": 160
+  },
+  "nl_filter": {
+    "enabled": false,
+    "mode": "edge-enhancement",
+    "radius": 1,
+    "alpha": 0.9
+  },
+  "industrial": {
+    "structure_blur": 0.85,
+    "texture_blur": 1.85,
+    "edge_threshold": 11,
+    "edge_range": 57,
+    "texture_threshold": 24,
+    "texture_range": 62,
+    "highlight_threshold": 138,
+    "highlight_range": 110,
+    "highlight_exponent": 2.2,
+    "accent_luminance_scale": 145,
+    "edge_weight": 0.92,
+    "texture_weight": 0.18,
+    "highlight_weight": 0.05,
+    "accent_weight": 0.7,
+    "sparsity_threshold": 0.14,
+    "sparsity_range": 0.86,
+    "ink_exponent": 0.92,
+    "saturation_threshold": 0.1,
+    "saturation_range": 0.34
+  },
+  "synthesis": {
+    "mode": "bbs-illustration",
+    "structure": 0.75,
+    "coherence": 0.55,
+    "abstraction": 0.3,
+    "continuity": 0.65,
+    "palette_size": 8,
+    "texture": 0.25,
+    "detail": 1,
+    "passes": 2,
+    "candidates": 6,
+    "region_size": 6,
+    "reference_bias": 0.1
+  }
+}

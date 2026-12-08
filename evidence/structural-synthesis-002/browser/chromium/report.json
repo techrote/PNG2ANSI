@@ -1,0 +1,5006 @@
+{
+  "browser": "chromium",
+  "artifact_sha256": "340cdcda75239d1ca0e47e088cd4ba721ddf47d74b99708ea9daabf0e852bfcb",
+  "cases": [
+    {
+      "name": "real browser launch and network-disabled file loading",
+      "version": "140.0.7339.16",
+      "status": "PASS",
+      "seconds": 2.4476
+    },
+    {
+      "name": "v1 migration and all ordinary numeric controls remain accessible",
+      "status": "PASS",
+      "seconds": 0.0368
+    },
+    {
+      "name": "bundled sample makes a real legacy conversion",
+      "worker_stats": {
+        "created": 1,
+        "terminated": 1,
+        "active": 0,
+        "maxActive": 1,
+        "started": 1,
+        "completed": 1,
+        "cancelled": 0,
+        "results": 1,
+        "staleIgnored": 0,
+        "retiring": 0,
+        "retired": 0,
+        "deferredCancellations": 0,
+        "phase": "idle"
+      },
+      "status": "PASS",
+      "seconds": 0.6667
+    },
+    {
+      "name": "independent CP437, classic SGR, dimensions and ANSI round trip",
+      "status": "PASS",
+      "seconds": 0.0175
+    },
+    {
+      "name": "displayed preview equals downloaded PNG pixels",
+      "status": "PASS",
+      "seconds": 0.0239
+    },
+    {
+      "name": "repeat legacy conversion is byte-identical",
+      "status": "PASS",
+      "seconds": 0.4718
+    },
+    {
+      "name": "explicit v3 engine and complete slider plus numeric control access",
+      "status": "PASS",
+      "seconds": 1.509
+    },
+    {
+      "name": "font boundary diagnosis follows actual masks and explicit geometry choices",
+      "font14": {
+        "glyphCount": 60,
+        "left": 38,
+        "right": 38,
+        "top": 34,
+        "bottom": 0,
+        "cellWidth": 8,
+        "cellHeight": 16,
+        "fontSize": 14
+      },
+      "font16": {
+        "glyphCount": 60,
+        "left": 38,
+        "right": 38,
+        "top": 36,
+        "bottom": 35,
+        "cellWidth": 8,
+        "cellHeight": 16,
+        "fontSize": 16
+      },
+      "status": "PASS",
+      "seconds": 1.231
+    },
+    {
+      "name": "all synthesis modes run through the real worker",
+      "modes": [
+        "structural",
+        "mechanical-ink",
+        "architecture",
+        "bbs-illustration",
+        "organic",
+        "silhouette",
+        "restrained-photo",
+        "geometric"
+      ],
+      "status": "PASS",
+      "seconds": 5.1837
+    },
+    {
+      "name": "matched comparison is sequential and fully costed",
+      "worker_stats": {
+        "created": 17,
+        "terminated": 17,
+        "active": 0,
+        "maxActive": 1,
+        "started": 17,
+        "completed": 17,
+        "cancelled": 0,
+        "results": 18,
+        "staleIgnored": 0,
+        "retiring": 0,
+        "retired": 0,
+        "deferredCancellations": 0,
+        "phase": "idle"
+      },
+      "status": "PASS",
+      "seconds": 1.0194
+    },
+    {
+      "name": "native and enlarged previews preserve PNG export identity",
+      "status": "PASS",
+      "seconds": 0.7117
+    },
+    {
+      "name": "repeat v3 conversion and profile import reproduce exact bytes",
+      "status": "PASS",
+      "seconds": 1.1448
+    },
+    {
+      "name": "unsupported, mixed-version and invalid profiles reject transactionally",
+      "status": "PASS",
+      "seconds": 0.0869
+    },
+    {
+      "name": "late profile reads cannot overwrite newer edits or imports",
+      "status": "PASS",
+      "seconds": 0.5405
+    },
+    {
+      "name": "invalid image and excessive source dimensions preserve current source",
+      "status": "PASS",
+      "seconds": 0.0749
+    },
+    {
+      "name": "racing source loads retain the latest successfully chosen image",
+      "status": "PASS",
+      "seconds": 0.5452
+    },
+    {
+      "name": "PNG JPEG WebP and BMP source formats decode and convert",
+      "status": "PASS",
+      "seconds": 2.1196
+    },
+    {
+      "name": "large JPEG metadata is bounded and dimensions are checked before decoding",
+      "status": "PASS",
+      "seconds": 0.5585
+    },
+    {
+      "name": "reference vocabulary restriction and actual frequency metadata",
+      "status": "PASS",
+      "seconds": 0.474
+    },
+    {
+      "name": "clearing references fences a pending asynchronous reference import",
+      "status": "PASS",
+      "seconds": 0.4296
+    },
+    {
+      "name": "comparison sum is rejected even when each component is individually allowed",
+      "status": "PASS",
+      "seconds": 1.2062
+    },
+    {
+      "name": "maximum canvas cannot bypass the independent memory guard",
+      "status": "PASS",
+      "seconds": 0.5377
+    },
+    {
+      "name": "cancellation immediately stops expensive fitting and prevents late publication",
+      "worker_stats": {
+        "created": 32,
+        "terminated": 32,
+        "active": 0,
+        "maxActive": 1,
+        "started": 32,
+        "completed": 31,
+        "cancelled": 1,
+        "results": 33,
+        "staleIgnored": 0,
+        "retiring": 0,
+        "retired": 0,
+        "deferredCancellations": 0,
+        "phase": "idle"
+      },
+      "status": "PASS",
+      "seconds": 1.9284
+    },
+    {
+      "name": "repeated cancellation during native preparation retires safely without overlap",
+      "retirements": [
+        {
+          "iteration": 0,
+          "milliseconds": 664.64
+        },
+        {
+          "iteration": 1,
+          "milliseconds": 664.12
+        },
+        {
+          "iteration": 2,
+          "milliseconds": 667.48
+        },
+        {
+          "iteration": 3,
+          "milliseconds": 662.54
+        },
+        {
+          "iteration": 4,
+          "milliseconds": 650.96
+        },
+        {
+          "iteration": 5,
+          "milliseconds": 646.92
+        },
+        {
+          "iteration": 6,
+          "milliseconds": 644.01
+        },
+        {
+          "iteration": 7,
+          "milliseconds": 639.71
+        },
+        {
+          "iteration": 8,
+          "milliseconds": 664.52
+        },
+        {
+          "iteration": 9,
+          "milliseconds": 641.59
+        },
+        {
+          "iteration": 10,
+          "milliseconds": 640.65
+        },
+        {
+          "iteration": 11,
+          "milliseconds": 632.55
+        }
+      ],
+      "worker_stats": {
+        "created": 45,
+        "terminated": 45,
+        "active": 0,
+        "maxActive": 1,
+        "started": 45,
+        "completed": 32,
+        "cancelled": 13,
+        "results": 34,
+        "staleIgnored": 12,
+        "retiring": 0,
+        "retired": 12,
+        "deferredCancellations": 12,
+        "phase": "idle"
+      },
+      "status": "PASS",
+      "seconds": 11.9144
+    },
+    {
+      "name": "rapid control changes coalesce to one latest job",
+      "status": "PASS",
+      "seconds": 0.4845
+    },
+    {
+      "name": "obsolete worker messages cannot replace current results",
+      "status": "PASS",
+      "seconds": 0.0015
+    },
+    {
+      "name": "repeated worker lifecycle stays at one worker and releases each completed worker",
+      "worker_stats": {
+        "created": 50,
+        "terminated": 50,
+        "active": 0,
+        "maxActive": 1,
+        "started": 50,
+        "completed": 37,
+        "cancelled": 13,
+        "results": 39,
+        "staleIgnored": 14,
+        "retiring": 0,
+        "retired": 12,
+        "deferredCancellations": 12,
+        "phase": "idle"
+      },
+      "status": "PASS",
+      "seconds": 1.4909
+    },
+    {
+      "name": "responsive layout, themes and native-scale inspection remain accessible",
+      "status": "PASS",
+      "seconds": 0.3453
+    },
+    {
+      "name": "legacy engine restores portable v2 exports without experimental keys",
+      "status": "PASS",
+      "seconds": 0.4808
+    },
+    {
+      "name": "no application network requests or unhandled script errors",
+      "status": "PASS",
+      "seconds": 0.0
+    }
+  ],
+  "network_requests": [],
+  "page_errors": [],
+  "worker_events": [
+    {
+      "worker": 1,
+      "action": "created",
+      "atMs": 469,
+      "type": "convert"
+    },
+    {
+      "worker": 1,
+      "action": "sent",
+      "atMs": 470.79999999998836,
+      "id": 2,
+      "type": "convert"
+    },
+    {
+      "worker": 1,
+      "action": "received",
+      "atMs": 481,
+      "id": 2,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 1,
+      "action": "sent",
+      "atMs": 481.29999999998836,
+      "id": 2,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 1,
+      "action": "received",
+      "atMs": 516,
+      "id": 2,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 1,
+      "action": "sent",
+      "atMs": 516.2999999999884,
+      "id": 2,
+      "type": "continue",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 1,
+      "action": "received",
+      "atMs": 596.1000000000058,
+      "id": 2,
+      "type": "checkpoint",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 1,
+      "action": "sent",
+      "atMs": 596.1999999999825,
+      "id": 2,
+      "type": "continue",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 1,
+      "action": "received",
+      "atMs": 602.1999999999825,
+      "id": 2,
+      "type": "checkpoint",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 1,
+      "action": "sent",
+      "atMs": 602.2999999999884,
+      "id": 2,
+      "type": "continue",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 1,
+      "action": "received",
+      "atMs": 603.8999999999942,
+      "id": 2,
+      "type": "result"
+    },
+    {
+      "worker": 1,
+      "action": "terminate",
+      "atMs": 606.6000000000058,
+      "type": "convert"
+    },
+    {
+      "worker": 2,
+      "action": "created",
+      "atMs": 1148.2999999999884,
+      "type": "convert"
+    },
+    {
+      "worker": 2,
+      "action": "sent",
+      "atMs": 1148.6000000000058,
+      "id": 3,
+      "type": "convert"
+    },
+    {
+      "worker": 2,
+      "action": "received",
+      "atMs": 1159.6999999999825,
+      "id": 3,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 2,
+      "action": "sent",
+      "atMs": 1159.7999999999884,
+      "id": 3,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 2,
+      "action": "received",
+      "atMs": 1192.2999999999884,
+      "id": 3,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 2,
+      "action": "sent",
+      "atMs": 1192.5,
+      "id": 3,
+      "type": "continue",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 2,
+      "action": "received",
+      "atMs": 1288.2999999999884,
+      "id": 3,
+      "type": "checkpoint",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 2,
+      "action": "sent",
+      "atMs": 1288.3999999999942,
+      "id": 3,
+      "type": "continue",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 2,
+      "action": "received",
+      "atMs": 1294.8999999999942,
+      "id": 3,
+      "type": "checkpoint",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 2,
+      "action": "sent",
+      "atMs": 1295.1000000000058,
+      "id": 3,
+      "type": "continue",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 2,
+      "action": "received",
+      "atMs": 1296.2999999999884,
+      "id": 3,
+      "type": "result"
+    },
+    {
+      "worker": 2,
+      "action": "terminate",
+      "atMs": 1297.6999999999825,
+      "type": "convert"
+    },
+    {
+      "worker": 3,
+      "action": "created",
+      "atMs": 1611.7999999999884,
+      "type": "convert"
+    },
+    {
+      "worker": 3,
+      "action": "sent",
+      "atMs": 1612,
+      "id": 4,
+      "type": "convert"
+    },
+    {
+      "worker": 3,
+      "action": "received",
+      "atMs": 1623.1000000000058,
+      "id": 4,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 3,
+      "action": "sent",
+      "atMs": 1623.1999999999825,
+      "id": 4,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 3,
+      "action": "received",
+      "atMs": 1651.6000000000058,
+      "id": 4,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 3,
+      "action": "sent",
+      "atMs": 1651.6000000000058,
+      "id": 4,
+      "type": "continue",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 3,
+      "action": "received",
+      "atMs": 1803.6999999999825,
+      "id": 4,
+      "type": "checkpoint",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 3,
+      "action": "sent",
+      "atMs": 1803.7999999999884,
+      "id": 4,
+      "type": "continue",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 3,
+      "action": "received",
+      "atMs": 1817,
+      "id": 4,
+      "type": "checkpoint",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 3,
+      "action": "sent",
+      "atMs": 1817.1000000000058,
+      "id": 4,
+      "type": "continue",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 3,
+      "action": "received",
+      "atMs": 1818.3999999999942,
+      "id": 4,
+      "type": "result"
+    },
+    {
+      "worker": 3,
+      "action": "terminate",
+      "atMs": 1820.8999999999942,
+      "type": "convert"
+    },
+    {
+      "worker": 4,
+      "action": "created",
+      "atMs": 2105.2999999999884,
+      "type": "convert"
+    },
+    {
+      "worker": 4,
+      "action": "sent",
+      "atMs": 2105.5,
+      "id": 5,
+      "type": "convert"
+    },
+    {
+      "worker": 4,
+      "action": "received",
+      "atMs": 2117.100000000006,
+      "id": 5,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 4,
+      "action": "sent",
+      "atMs": 2117.2999999999884,
+      "id": 5,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 4,
+      "action": "received",
+      "atMs": 2148.7999999999884,
+      "id": 5,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 4,
+      "action": "sent",
+      "atMs": 2149,
+      "id": 5,
+      "type": "continue",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 4,
+      "action": "received",
+      "atMs": 2292.899999999994,
+      "id": 5,
+      "type": "checkpoint",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 4,
+      "action": "sent",
+      "atMs": 2293.6999999999825,
+      "id": 5,
+      "type": "continue",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 4,
+      "action": "received",
+      "atMs": 2302.1999999999825,
+      "id": 5,
+      "type": "checkpoint",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 4,
+      "action": "sent",
+      "atMs": 2302.2999999999884,
+      "id": 5,
+      "type": "continue",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 4,
+      "action": "received",
+      "atMs": 2303.6999999999825,
+      "id": 5,
+      "type": "result"
+    },
+    {
+      "worker": 4,
+      "action": "terminate",
+      "atMs": 2306.1999999999825,
+      "type": "convert"
+    },
+    {
+      "worker": 5,
+      "action": "created",
+      "atMs": 2633.5,
+      "type": "convert"
+    },
+    {
+      "worker": 5,
+      "action": "sent",
+      "atMs": 2633.6999999999825,
+      "id": 6,
+      "type": "convert"
+    },
+    {
+      "worker": 5,
+      "action": "received",
+      "atMs": 2645.399999999994,
+      "id": 6,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 5,
+      "action": "sent",
+      "atMs": 2645.5,
+      "id": 6,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 5,
+      "action": "received",
+      "atMs": 2675.899999999994,
+      "id": 6,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 5,
+      "action": "sent",
+      "atMs": 2676,
+      "id": 6,
+      "type": "continue",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 5,
+      "action": "received",
+      "atMs": 2833.5,
+      "id": 6,
+      "type": "checkpoint",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 5,
+      "action": "sent",
+      "atMs": 2833.600000000006,
+      "id": 6,
+      "type": "continue",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 5,
+      "action": "received",
+      "atMs": 2842.1999999999825,
+      "id": 6,
+      "type": "checkpoint",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 5,
+      "action": "sent",
+      "atMs": 2842.399999999994,
+      "id": 6,
+      "type": "continue",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 5,
+      "action": "received",
+      "atMs": 2844.399999999994,
+      "id": 6,
+      "type": "result"
+    },
+    {
+      "worker": 5,
+      "action": "terminate",
+      "atMs": 2846.5,
+      "type": "convert"
+    },
+    {
+      "worker": 6,
+      "action": "created",
+      "atMs": 3139.1999999999825,
+      "type": "convert"
+    },
+    {
+      "worker": 6,
+      "action": "sent",
+      "atMs": 3139.5,
+      "id": 7,
+      "type": "convert"
+    },
+    {
+      "worker": 6,
+      "action": "received",
+      "atMs": 3151.1999999999825,
+      "id": 7,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 6,
+      "action": "sent",
+      "atMs": 3151.1999999999825,
+      "id": 7,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 6,
+      "action": "received",
+      "atMs": 3182.1999999999825,
+      "id": 7,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 6,
+      "action": "sent",
+      "atMs": 3182.2999999999884,
+      "id": 7,
+      "type": "continue",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 6,
+      "action": "received",
+      "atMs": 3347.100000000006,
+      "id": 7,
+      "type": "checkpoint",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 6,
+      "action": "sent",
+      "atMs": 3347.2999999999884,
+      "id": 7,
+      "type": "continue",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 6,
+      "action": "received",
+      "atMs": 3358.5,
+      "id": 7,
+      "type": "checkpoint",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 6,
+      "action": "sent",
+      "atMs": 3358.600000000006,
+      "id": 7,
+      "type": "continue",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 6,
+      "action": "received",
+      "atMs": 3360,
+      "id": 7,
+      "type": "result"
+    },
+    {
+      "worker": 6,
+      "action": "terminate",
+      "atMs": 3362.7999999999884,
+      "type": "convert"
+    },
+    {
+      "worker": 7,
+      "action": "created",
+      "atMs": 3851,
+      "type": "convert"
+    },
+    {
+      "worker": 7,
+      "action": "sent",
+      "atMs": 3851.2999999999884,
+      "id": 8,
+      "type": "convert"
+    },
+    {
+      "worker": 7,
+      "action": "received",
+      "atMs": 3863.5,
+      "id": 8,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 7,
+      "action": "sent",
+      "atMs": 3863.5,
+      "id": 8,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 7,
+      "action": "received",
+      "atMs": 3890.2999999999884,
+      "id": 8,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 7,
+      "action": "sent",
+      "atMs": 3890.399999999994,
+      "id": 8,
+      "type": "continue",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 7,
+      "action": "received",
+      "atMs": 4056.600000000006,
+      "id": 8,
+      "type": "checkpoint",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 7,
+      "action": "sent",
+      "atMs": 4056.6999999999825,
+      "id": 8,
+      "type": "continue",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 7,
+      "action": "received",
+      "atMs": 4068.899999999994,
+      "id": 8,
+      "type": "checkpoint",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 7,
+      "action": "sent",
+      "atMs": 4069,
+      "id": 8,
+      "type": "continue",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 7,
+      "action": "received",
+      "atMs": 4070.2999999999884,
+      "id": 8,
+      "type": "result"
+    },
+    {
+      "worker": 7,
+      "action": "terminate",
+      "atMs": 4072.7999999999884,
+      "type": "convert"
+    },
+    {
+      "worker": 8,
+      "action": "created",
+      "atMs": 4416.399999999994,
+      "type": "convert"
+    },
+    {
+      "worker": 8,
+      "action": "sent",
+      "atMs": 4416.600000000006,
+      "id": 9,
+      "type": "convert"
+    },
+    {
+      "worker": 8,
+      "action": "received",
+      "atMs": 4428.299999999988,
+      "id": 9,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 8,
+      "action": "sent",
+      "atMs": 4428.399999999994,
+      "id": 9,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 8,
+      "action": "received",
+      "atMs": 4461.6999999999825,
+      "id": 9,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 8,
+      "action": "sent",
+      "atMs": 4461.799999999988,
+      "id": 9,
+      "type": "continue",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 8,
+      "action": "received",
+      "atMs": 4609.6999999999825,
+      "id": 9,
+      "type": "checkpoint",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 8,
+      "action": "sent",
+      "atMs": 4609.899999999994,
+      "id": 9,
+      "type": "continue",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 8,
+      "action": "received",
+      "atMs": 4620.5,
+      "id": 9,
+      "type": "checkpoint",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 8,
+      "action": "sent",
+      "atMs": 4620.5,
+      "id": 9,
+      "type": "continue",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 8,
+      "action": "received",
+      "atMs": 4622.6999999999825,
+      "id": 9,
+      "type": "result"
+    },
+    {
+      "worker": 8,
+      "action": "terminate",
+      "atMs": 4624.799999999988,
+      "type": "convert"
+    },
+    {
+      "worker": 9,
+      "action": "created",
+      "atMs": 4942.6999999999825,
+      "type": "convert"
+    },
+    {
+      "worker": 9,
+      "action": "sent",
+      "atMs": 4943,
+      "id": 10,
+      "type": "convert"
+    },
+    {
+      "worker": 9,
+      "action": "received",
+      "atMs": 4954,
+      "id": 10,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 9,
+      "action": "sent",
+      "atMs": 4954.1999999999825,
+      "id": 10,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 9,
+      "action": "received",
+      "atMs": 4984.399999999994,
+      "id": 10,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 9,
+      "action": "sent",
+      "atMs": 4984.5,
+      "id": 10,
+      "type": "continue",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 9,
+      "action": "received",
+      "atMs": 5174,
+      "id": 10,
+      "type": "checkpoint",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 9,
+      "action": "sent",
+      "atMs": 5174.100000000006,
+      "id": 10,
+      "type": "continue",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 9,
+      "action": "received",
+      "atMs": 5183,
+      "id": 10,
+      "type": "checkpoint",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 9,
+      "action": "sent",
+      "atMs": 5183.1999999999825,
+      "id": 10,
+      "type": "continue",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 9,
+      "action": "received",
+      "atMs": 5184.399999999994,
+      "id": 10,
+      "type": "result"
+    },
+    {
+      "worker": 9,
+      "action": "terminate",
+      "atMs": 5186.1999999999825,
+      "type": "convert"
+    },
+    {
+      "worker": 10,
+      "action": "created",
+      "atMs": 5524.399999999994,
+      "type": "convert"
+    },
+    {
+      "worker": 10,
+      "action": "sent",
+      "atMs": 5524.6999999999825,
+      "id": 11,
+      "type": "convert"
+    },
+    {
+      "worker": 10,
+      "action": "received",
+      "atMs": 5536.1999999999825,
+      "id": 11,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 10,
+      "action": "sent",
+      "atMs": 5536.299999999988,
+      "id": 11,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 10,
+      "action": "received",
+      "atMs": 5571.399999999994,
+      "id": 11,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 10,
+      "action": "sent",
+      "atMs": 5571.600000000006,
+      "id": 11,
+      "type": "continue",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 10,
+      "action": "received",
+      "atMs": 5728.600000000006,
+      "id": 11,
+      "type": "checkpoint",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 10,
+      "action": "sent",
+      "atMs": 5728.6999999999825,
+      "id": 11,
+      "type": "continue",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 10,
+      "action": "received",
+      "atMs": 5740.799999999988,
+      "id": 11,
+      "type": "checkpoint",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 10,
+      "action": "sent",
+      "atMs": 5740.899999999994,
+      "id": 11,
+      "type": "continue",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 10,
+      "action": "received",
+      "atMs": 5742.6999999999825,
+      "id": 11,
+      "type": "result"
+    },
+    {
+      "worker": 10,
+      "action": "terminate",
+      "atMs": 5744.399999999994,
+      "type": "convert"
+    },
+    {
+      "worker": 11,
+      "action": "created",
+      "atMs": 6049.6999999999825,
+      "type": "convert"
+    },
+    {
+      "worker": 11,
+      "action": "sent",
+      "atMs": 6049.899999999994,
+      "id": 12,
+      "type": "convert"
+    },
+    {
+      "worker": 11,
+      "action": "received",
+      "atMs": 6062,
+      "id": 12,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 11,
+      "action": "sent",
+      "atMs": 6062.100000000006,
+      "id": 12,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 11,
+      "action": "received",
+      "atMs": 6091.899999999994,
+      "id": 12,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 11,
+      "action": "sent",
+      "atMs": 6091.899999999994,
+      "id": 12,
+      "type": "continue",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 11,
+      "action": "received",
+      "atMs": 6308.299999999988,
+      "id": 12,
+      "type": "checkpoint",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 11,
+      "action": "sent",
+      "atMs": 6308.399999999994,
+      "id": 12,
+      "type": "continue",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 11,
+      "action": "received",
+      "atMs": 6317.100000000006,
+      "id": 12,
+      "type": "checkpoint",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 11,
+      "action": "sent",
+      "atMs": 6317.1999999999825,
+      "id": 12,
+      "type": "continue",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 11,
+      "action": "received",
+      "atMs": 6318.399999999994,
+      "id": 12,
+      "type": "result"
+    },
+    {
+      "worker": 11,
+      "action": "terminate",
+      "atMs": 6320.399999999994,
+      "type": "convert"
+    },
+    {
+      "worker": 12,
+      "action": "created",
+      "atMs": 6623.100000000006,
+      "type": "convert"
+    },
+    {
+      "worker": 12,
+      "action": "sent",
+      "atMs": 6623.299999999988,
+      "id": 13,
+      "type": "convert"
+    },
+    {
+      "worker": 12,
+      "action": "received",
+      "atMs": 6634.799999999988,
+      "id": 13,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 12,
+      "action": "sent",
+      "atMs": 6634.899999999994,
+      "id": 13,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 12,
+      "action": "received",
+      "atMs": 6667.6999999999825,
+      "id": 13,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 12,
+      "action": "sent",
+      "atMs": 6667.899999999994,
+      "id": 13,
+      "type": "continue",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 12,
+      "action": "received",
+      "atMs": 6816,
+      "id": 13,
+      "type": "checkpoint",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 12,
+      "action": "sent",
+      "atMs": 6816.100000000006,
+      "id": 13,
+      "type": "continue",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 12,
+      "action": "received",
+      "atMs": 6826.600000000006,
+      "id": 13,
+      "type": "checkpoint",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 12,
+      "action": "sent",
+      "atMs": 6826.600000000006,
+      "id": 13,
+      "type": "continue",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 12,
+      "action": "received",
+      "atMs": 6828.5,
+      "id": 13,
+      "type": "result"
+    },
+    {
+      "worker": 12,
+      "action": "terminate",
+      "atMs": 6830.799999999988,
+      "type": "convert"
+    },
+    {
+      "worker": 13,
+      "action": "created",
+      "atMs": 7143.5,
+      "type": "convert"
+    },
+    {
+      "worker": 13,
+      "action": "sent",
+      "atMs": 7143.600000000006,
+      "id": 14,
+      "type": "convert"
+    },
+    {
+      "worker": 13,
+      "action": "received",
+      "atMs": 7156.799999999988,
+      "id": 14,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 13,
+      "action": "sent",
+      "atMs": 7157,
+      "id": 14,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 13,
+      "action": "received",
+      "atMs": 7194,
+      "id": 14,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 13,
+      "action": "sent",
+      "atMs": 7194.1999999999825,
+      "id": 14,
+      "type": "continue",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 13,
+      "action": "received",
+      "atMs": 7439.1999999999825,
+      "id": 14,
+      "type": "checkpoint",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 13,
+      "action": "sent",
+      "atMs": 7439.399999999994,
+      "id": 14,
+      "type": "continue",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 13,
+      "action": "received",
+      "atMs": 7451.399999999994,
+      "id": 14,
+      "type": "checkpoint",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 13,
+      "action": "sent",
+      "atMs": 7451.5,
+      "id": 14,
+      "type": "continue",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 13,
+      "action": "received",
+      "atMs": 7453.899999999994,
+      "id": 14,
+      "type": "result"
+    },
+    {
+      "worker": 13,
+      "action": "terminate",
+      "atMs": 7456,
+      "type": "convert"
+    },
+    {
+      "worker": 14,
+      "action": "created",
+      "atMs": 7775.6999999999825,
+      "type": "convert"
+    },
+    {
+      "worker": 14,
+      "action": "sent",
+      "atMs": 7776,
+      "id": 15,
+      "type": "convert"
+    },
+    {
+      "worker": 14,
+      "action": "received",
+      "atMs": 7787.899999999994,
+      "id": 15,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 14,
+      "action": "sent",
+      "atMs": 7788,
+      "id": 15,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 14,
+      "action": "received",
+      "atMs": 7826.299999999988,
+      "id": 15,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 14,
+      "action": "sent",
+      "atMs": 7826.399999999994,
+      "id": 15,
+      "type": "continue",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 14,
+      "action": "received",
+      "atMs": 8004,
+      "id": 15,
+      "type": "checkpoint",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 14,
+      "action": "sent",
+      "atMs": 8004.100000000006,
+      "id": 15,
+      "type": "continue",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 14,
+      "action": "received",
+      "atMs": 8015.899999999994,
+      "id": 15,
+      "type": "checkpoint",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 14,
+      "action": "sent",
+      "atMs": 8016.100000000006,
+      "id": 15,
+      "type": "continue",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 14,
+      "action": "received",
+      "atMs": 8018.1999999999825,
+      "id": 15,
+      "type": "result"
+    },
+    {
+      "worker": 14,
+      "action": "terminate",
+      "atMs": 8020.299999999988,
+      "type": "convert"
+    },
+    {
+      "worker": 15,
+      "action": "created",
+      "atMs": 8359.300000000017,
+      "type": "convert"
+    },
+    {
+      "worker": 15,
+      "action": "sent",
+      "atMs": 8359.49999999997,
+      "id": 16,
+      "type": "convert"
+    },
+    {
+      "worker": 15,
+      "action": "received",
+      "atMs": 8370.49999999997,
+      "id": 16,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 15,
+      "action": "sent",
+      "atMs": 8370.699999999983,
+      "id": 16,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 15,
+      "action": "received",
+      "atMs": 8407.99999999997,
+      "id": 16,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 15,
+      "action": "sent",
+      "atMs": 8408.100000000006,
+      "id": 16,
+      "type": "continue",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 15,
+      "action": "received",
+      "atMs": 8656.899999999994,
+      "id": 16,
+      "type": "checkpoint",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 15,
+      "action": "sent",
+      "atMs": 8656.99999999997,
+      "id": 16,
+      "type": "continue",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 15,
+      "action": "received",
+      "atMs": 8664.300000000017,
+      "id": 16,
+      "type": "checkpoint",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 15,
+      "action": "sent",
+      "atMs": 8664.399999999994,
+      "id": 16,
+      "type": "continue",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 15,
+      "action": "received",
+      "atMs": 8670.300000000017,
+      "id": 16,
+      "type": "result"
+    },
+    {
+      "worker": 15,
+      "action": "terminate",
+      "atMs": 8672.49999999997,
+      "type": "convert"
+    },
+    {
+      "worker": 16,
+      "action": "created",
+      "atMs": 8991.800000000017,
+      "type": "convert"
+    },
+    {
+      "worker": 16,
+      "action": "sent",
+      "atMs": 8991.99999999997,
+      "id": 17,
+      "type": "convert"
+    },
+    {
+      "worker": 16,
+      "action": "received",
+      "atMs": 9004.99999999997,
+      "id": 17,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 16,
+      "action": "sent",
+      "atMs": 9005.100000000006,
+      "id": 17,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 16,
+      "action": "received",
+      "atMs": 9041.49999999997,
+      "id": 17,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 16,
+      "action": "sent",
+      "atMs": 9041.49999999997,
+      "id": 17,
+      "type": "continue",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 16,
+      "action": "received",
+      "atMs": 9214.199999999983,
+      "id": 17,
+      "type": "checkpoint",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 16,
+      "action": "sent",
+      "atMs": 9215.100000000006,
+      "id": 17,
+      "type": "continue",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 16,
+      "action": "received",
+      "atMs": 9229.600000000006,
+      "id": 17,
+      "type": "checkpoint",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 16,
+      "action": "sent",
+      "atMs": 9229.699999999983,
+      "id": 17,
+      "type": "continue",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 16,
+      "action": "received",
+      "atMs": 9232.699999999983,
+      "id": 17,
+      "type": "result"
+    },
+    {
+      "worker": 16,
+      "action": "terminate",
+      "atMs": 9235.399999999994,
+      "type": "convert"
+    },
+    {
+      "worker": 17,
+      "action": "created",
+      "atMs": 9568.899999999994,
+      "type": "convert"
+    },
+    {
+      "worker": 17,
+      "action": "sent",
+      "atMs": 9569.100000000006,
+      "id": 18,
+      "type": "convert"
+    },
+    {
+      "worker": 17,
+      "action": "received",
+      "atMs": 9581.199999999983,
+      "id": 18,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 17,
+      "action": "sent",
+      "atMs": 9581.199999999983,
+      "id": 18,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 17,
+      "action": "received",
+      "atMs": 9620.899999999994,
+      "id": 18,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 17,
+      "action": "sent",
+      "atMs": 9620.99999999997,
+      "id": 18,
+      "type": "continue",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 17,
+      "action": "received",
+      "atMs": 9805.99999999997,
+      "id": 18,
+      "type": "checkpoint",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 17,
+      "action": "sent",
+      "atMs": 9806.600000000006,
+      "id": 18,
+      "type": "continue",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 17,
+      "action": "received",
+      "atMs": 9817.899999999994,
+      "id": 18,
+      "type": "checkpoint",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 17,
+      "action": "sent",
+      "atMs": 9817.899999999994,
+      "id": 18,
+      "type": "continue",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 17,
+      "action": "received",
+      "atMs": 9819.600000000006,
+      "id": 18,
+      "type": "result"
+    },
+    {
+      "worker": 17,
+      "action": "received",
+      "atMs": 9822.100000000006,
+      "id": 18,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 5
+    },
+    {
+      "worker": 17,
+      "action": "sent",
+      "atMs": 9822.199999999983,
+      "id": 18,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 5
+    },
+    {
+      "worker": 17,
+      "action": "received",
+      "atMs": 9853.49999999997,
+      "id": 18,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 6
+    },
+    {
+      "worker": 17,
+      "action": "sent",
+      "atMs": 9853.600000000006,
+      "id": 18,
+      "type": "continue",
+      "phase": "fit",
+      "token": 6
+    },
+    {
+      "worker": 17,
+      "action": "received",
+      "atMs": 9955.800000000017,
+      "id": 18,
+      "type": "checkpoint",
+      "phase": "render",
+      "token": 7
+    },
+    {
+      "worker": 17,
+      "action": "sent",
+      "atMs": 9955.899999999994,
+      "id": 18,
+      "type": "continue",
+      "phase": "render",
+      "token": 7
+    },
+    {
+      "worker": 17,
+      "action": "received",
+      "atMs": 9963.699999999983,
+      "id": 18,
+      "type": "checkpoint",
+      "phase": "complete",
+      "token": 8
+    },
+    {
+      "worker": 17,
+      "action": "sent",
+      "atMs": 9963.800000000017,
+      "id": 18,
+      "type": "continue",
+      "phase": "complete",
+      "token": 8
+    },
+    {
+      "worker": 17,
+      "action": "received",
+      "atMs": 9966.300000000017,
+      "id": 18,
+      "type": "result"
+    },
+    {
+      "worker": 17,
+      "action": "terminate",
+      "atMs": 9968.300000000017,
+      "type": "convert"
+    },
+    {
+      "worker": 18,
+      "action": "created",
+      "atMs": 11281.899999999994,
+      "type": "convert"
+    },
+    {
+      "worker": 18,
+      "action": "sent",
+      "atMs": 11281.99999999997,
+      "id": 19,
+      "type": "convert"
+    },
+    {
+      "worker": 18,
+      "action": "received",
+      "atMs": 11294.99999999997,
+      "id": 19,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 18,
+      "action": "sent",
+      "atMs": 11295.100000000006,
+      "id": 19,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 18,
+      "action": "received",
+      "atMs": 11330.399999999994,
+      "id": 19,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 18,
+      "action": "sent",
+      "atMs": 11330.49999999997,
+      "id": 19,
+      "type": "continue",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 18,
+      "action": "received",
+      "atMs": 11492.49999999997,
+      "id": 19,
+      "type": "checkpoint",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 18,
+      "action": "sent",
+      "atMs": 11492.600000000006,
+      "id": 19,
+      "type": "continue",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 18,
+      "action": "received",
+      "atMs": 11505.399999999994,
+      "id": 19,
+      "type": "checkpoint",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 18,
+      "action": "sent",
+      "atMs": 11505.49999999997,
+      "id": 19,
+      "type": "continue",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 18,
+      "action": "received",
+      "atMs": 11506.699999999983,
+      "id": 19,
+      "type": "result"
+    },
+    {
+      "worker": 18,
+      "action": "terminate",
+      "atMs": 11508.699999999983,
+      "type": "convert"
+    },
+    {
+      "worker": 19,
+      "action": "created",
+      "atMs": 11823.49999999997,
+      "type": "convert"
+    },
+    {
+      "worker": 19,
+      "action": "sent",
+      "atMs": 11823.600000000006,
+      "id": 20,
+      "type": "convert"
+    },
+    {
+      "worker": 19,
+      "action": "received",
+      "atMs": 11835.600000000006,
+      "id": 20,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 19,
+      "action": "sent",
+      "atMs": 11835.699999999983,
+      "id": 20,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 19,
+      "action": "received",
+      "atMs": 11873.49999999997,
+      "id": 20,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 19,
+      "action": "sent",
+      "atMs": 11873.600000000006,
+      "id": 20,
+      "type": "continue",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 19,
+      "action": "received",
+      "atMs": 12043.399999999994,
+      "id": 20,
+      "type": "checkpoint",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 19,
+      "action": "sent",
+      "atMs": 12043.600000000006,
+      "id": 20,
+      "type": "continue",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 19,
+      "action": "received",
+      "atMs": 12055.100000000006,
+      "id": 20,
+      "type": "checkpoint",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 19,
+      "action": "sent",
+      "atMs": 12055.199999999983,
+      "id": 20,
+      "type": "continue",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 19,
+      "action": "received",
+      "atMs": 12056.99999999997,
+      "id": 20,
+      "type": "result"
+    },
+    {
+      "worker": 19,
+      "action": "terminate",
+      "atMs": 12059.199999999983,
+      "type": "convert"
+    },
+    {
+      "worker": 20,
+      "action": "created",
+      "atMs": 12495.199999999983,
+      "type": "convert"
+    },
+    {
+      "worker": 20,
+      "action": "sent",
+      "atMs": 12495.300000000017,
+      "id": 21,
+      "type": "convert"
+    },
+    {
+      "worker": 20,
+      "action": "received",
+      "atMs": 12506.99999999997,
+      "id": 21,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 20,
+      "action": "sent",
+      "atMs": 12507.100000000006,
+      "id": 21,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 20,
+      "action": "received",
+      "atMs": 12549.399999999994,
+      "id": 21,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 20,
+      "action": "sent",
+      "atMs": 12549.49999999997,
+      "id": 21,
+      "type": "continue",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 20,
+      "action": "received",
+      "atMs": 12729.199999999983,
+      "id": 21,
+      "type": "checkpoint",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 20,
+      "action": "sent",
+      "atMs": 12729.199999999983,
+      "id": 21,
+      "type": "continue",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 20,
+      "action": "received",
+      "atMs": 12740.49999999997,
+      "id": 21,
+      "type": "checkpoint",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 20,
+      "action": "sent",
+      "atMs": 12740.49999999997,
+      "id": 21,
+      "type": "continue",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 20,
+      "action": "received",
+      "atMs": 12741.800000000017,
+      "id": 21,
+      "type": "result"
+    },
+    {
+      "worker": 20,
+      "action": "terminate",
+      "atMs": 12744.199999999983,
+      "type": "convert"
+    },
+    {
+      "worker": 21,
+      "action": "created",
+      "atMs": 13116.99999999997,
+      "type": "convert"
+    },
+    {
+      "worker": 21,
+      "action": "sent",
+      "atMs": 13117.600000000006,
+      "id": 26,
+      "type": "convert"
+    },
+    {
+      "worker": 21,
+      "action": "received",
+      "atMs": 13129.99999999997,
+      "id": 26,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 21,
+      "action": "sent",
+      "atMs": 13130.100000000006,
+      "id": 26,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 21,
+      "action": "received",
+      "atMs": 13171.899999999994,
+      "id": 26,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 21,
+      "action": "sent",
+      "atMs": 13171.899999999994,
+      "id": 26,
+      "type": "continue",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 21,
+      "action": "received",
+      "atMs": 13347.99999999997,
+      "id": 26,
+      "type": "checkpoint",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 21,
+      "action": "sent",
+      "atMs": 13348.100000000006,
+      "id": 26,
+      "type": "continue",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 21,
+      "action": "received",
+      "atMs": 13358.800000000017,
+      "id": 26,
+      "type": "checkpoint",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 21,
+      "action": "sent",
+      "atMs": 13358.899999999994,
+      "id": 26,
+      "type": "continue",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 21,
+      "action": "received",
+      "atMs": 13360.199999999983,
+      "id": 26,
+      "type": "result"
+    },
+    {
+      "worker": 21,
+      "action": "terminate",
+      "atMs": 13362.399999999994,
+      "type": "convert"
+    },
+    {
+      "worker": 22,
+      "action": "created",
+      "atMs": 13663.199999999983,
+      "type": "convert"
+    },
+    {
+      "worker": 22,
+      "action": "sent",
+      "atMs": 13663.399999999994,
+      "id": 28,
+      "type": "convert"
+    },
+    {
+      "worker": 22,
+      "action": "received",
+      "atMs": 13675.300000000017,
+      "id": 28,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 22,
+      "action": "sent",
+      "atMs": 13675.399999999994,
+      "id": 28,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 22,
+      "action": "received",
+      "atMs": 13717.399999999994,
+      "id": 28,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 22,
+      "action": "sent",
+      "atMs": 13717.49999999997,
+      "id": 28,
+      "type": "continue",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 22,
+      "action": "received",
+      "atMs": 13889.699999999983,
+      "id": 28,
+      "type": "checkpoint",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 22,
+      "action": "sent",
+      "atMs": 13889.800000000017,
+      "id": 28,
+      "type": "continue",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 22,
+      "action": "received",
+      "atMs": 13900.99999999997,
+      "id": 28,
+      "type": "checkpoint",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 22,
+      "action": "sent",
+      "atMs": 13901.600000000006,
+      "id": 28,
+      "type": "continue",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 22,
+      "action": "received",
+      "atMs": 13903.800000000017,
+      "id": 28,
+      "type": "result"
+    },
+    {
+      "worker": 22,
+      "action": "terminate",
+      "atMs": 13906.49999999997,
+      "type": "convert"
+    },
+    {
+      "worker": 23,
+      "action": "created",
+      "atMs": 14201.49999999997,
+      "type": "convert"
+    },
+    {
+      "worker": 23,
+      "action": "sent",
+      "atMs": 14201.699999999983,
+      "id": 30,
+      "type": "convert"
+    },
+    {
+      "worker": 23,
+      "action": "received",
+      "atMs": 14212.49999999997,
+      "id": 30,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 23,
+      "action": "sent",
+      "atMs": 14212.600000000006,
+      "id": 30,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 23,
+      "action": "received",
+      "atMs": 14246.399999999994,
+      "id": 30,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 23,
+      "action": "sent",
+      "atMs": 14246.49999999997,
+      "id": 30,
+      "type": "continue",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 23,
+      "action": "received",
+      "atMs": 14480.300000000017,
+      "id": 30,
+      "type": "checkpoint",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 23,
+      "action": "sent",
+      "atMs": 14480.399999999994,
+      "id": 30,
+      "type": "continue",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 23,
+      "action": "received",
+      "atMs": 14487.600000000006,
+      "id": 30,
+      "type": "checkpoint",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 23,
+      "action": "sent",
+      "atMs": 14487.699999999983,
+      "id": 30,
+      "type": "continue",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 23,
+      "action": "received",
+      "atMs": 14489.100000000006,
+      "id": 30,
+      "type": "result"
+    },
+    {
+      "worker": 23,
+      "action": "terminate",
+      "atMs": 14491.49999999997,
+      "type": "convert"
+    },
+    {
+      "worker": 24,
+      "action": "created",
+      "atMs": 14803.199999999983,
+      "type": "convert"
+    },
+    {
+      "worker": 24,
+      "action": "sent",
+      "atMs": 14803.300000000017,
+      "id": 32,
+      "type": "convert"
+    },
+    {
+      "worker": 24,
+      "action": "received",
+      "atMs": 14814.199999999983,
+      "id": 32,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 24,
+      "action": "sent",
+      "atMs": 14814.199999999983,
+      "id": 32,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 24,
+      "action": "received",
+      "atMs": 14843.99999999997,
+      "id": 32,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 24,
+      "action": "sent",
+      "atMs": 14844.100000000006,
+      "id": 32,
+      "type": "continue",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 24,
+      "action": "received",
+      "atMs": 14990.800000000017,
+      "id": 32,
+      "type": "checkpoint",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 24,
+      "action": "sent",
+      "atMs": 14990.800000000017,
+      "id": 32,
+      "type": "continue",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 24,
+      "action": "received",
+      "atMs": 14999.600000000006,
+      "id": 32,
+      "type": "checkpoint",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 24,
+      "action": "sent",
+      "atMs": 14999.699999999983,
+      "id": 32,
+      "type": "continue",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 24,
+      "action": "received",
+      "atMs": 15001.300000000017,
+      "id": 32,
+      "type": "result"
+    },
+    {
+      "worker": 24,
+      "action": "terminate",
+      "atMs": 15004.49999999997,
+      "type": "convert"
+    },
+    {
+      "worker": 25,
+      "action": "created",
+      "atMs": 15286.899999999994,
+      "type": "convert"
+    },
+    {
+      "worker": 25,
+      "action": "sent",
+      "atMs": 15287.100000000006,
+      "id": 34,
+      "type": "convert"
+    },
+    {
+      "worker": 25,
+      "action": "received",
+      "atMs": 15298.699999999983,
+      "id": 34,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 25,
+      "action": "sent",
+      "atMs": 15298.800000000017,
+      "id": 34,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 25,
+      "action": "received",
+      "atMs": 15332.100000000006,
+      "id": 34,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 25,
+      "action": "sent",
+      "atMs": 15332.300000000017,
+      "id": 34,
+      "type": "continue",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 25,
+      "action": "received",
+      "atMs": 15471.49999999997,
+      "id": 34,
+      "type": "checkpoint",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 25,
+      "action": "sent",
+      "atMs": 15471.600000000006,
+      "id": 34,
+      "type": "continue",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 25,
+      "action": "received",
+      "atMs": 15479.699999999983,
+      "id": 34,
+      "type": "checkpoint",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 25,
+      "action": "sent",
+      "atMs": 15479.800000000017,
+      "id": 34,
+      "type": "continue",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 25,
+      "action": "received",
+      "atMs": 15482.699999999983,
+      "id": 34,
+      "type": "result"
+    },
+    {
+      "worker": 25,
+      "action": "terminate",
+      "atMs": 15486.49999999997,
+      "type": "convert"
+    },
+    {
+      "worker": 26,
+      "action": "created",
+      "atMs": 15849.800000000017,
+      "type": "convert"
+    },
+    {
+      "worker": 26,
+      "action": "sent",
+      "atMs": 15849.99999999997,
+      "id": 36,
+      "type": "convert"
+    },
+    {
+      "worker": 26,
+      "action": "received",
+      "atMs": 15862.699999999983,
+      "id": 36,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 26,
+      "action": "sent",
+      "atMs": 15862.800000000017,
+      "id": 36,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 26,
+      "action": "received",
+      "atMs": 15901.199999999983,
+      "id": 36,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 26,
+      "action": "sent",
+      "atMs": 15901.399999999994,
+      "id": 36,
+      "type": "continue",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 26,
+      "action": "received",
+      "atMs": 16021.899999999994,
+      "id": 36,
+      "type": "checkpoint",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 26,
+      "action": "sent",
+      "atMs": 16021.99999999997,
+      "id": 36,
+      "type": "continue",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 26,
+      "action": "received",
+      "atMs": 16029.49999999997,
+      "id": 36,
+      "type": "checkpoint",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 26,
+      "action": "sent",
+      "atMs": 16029.600000000006,
+      "id": 36,
+      "type": "continue",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 26,
+      "action": "received",
+      "atMs": 16032.399999999994,
+      "id": 36,
+      "type": "result"
+    },
+    {
+      "worker": 26,
+      "action": "terminate",
+      "atMs": 16034.300000000017,
+      "type": "convert"
+    },
+    {
+      "worker": 27,
+      "action": "created",
+      "atMs": 16329.899999999994,
+      "type": "convert"
+    },
+    {
+      "worker": 27,
+      "action": "sent",
+      "atMs": 16330.100000000006,
+      "id": 37,
+      "type": "convert"
+    },
+    {
+      "worker": 27,
+      "action": "received",
+      "atMs": 16342.100000000006,
+      "id": 37,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 27,
+      "action": "sent",
+      "atMs": 16342.199999999983,
+      "id": 37,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 27,
+      "action": "received",
+      "atMs": 16371.199999999983,
+      "id": 37,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 27,
+      "action": "sent",
+      "atMs": 16371.399999999994,
+      "id": 37,
+      "type": "continue",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 27,
+      "action": "received",
+      "atMs": 16445.99999999997,
+      "id": 37,
+      "type": "checkpoint",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 27,
+      "action": "sent",
+      "atMs": 16446.100000000006,
+      "id": 37,
+      "type": "continue",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 27,
+      "action": "received",
+      "atMs": 16454.49999999997,
+      "id": 37,
+      "type": "checkpoint",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 27,
+      "action": "sent",
+      "atMs": 16454.600000000006,
+      "id": 37,
+      "type": "continue",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 27,
+      "action": "received",
+      "atMs": 16456.199999999983,
+      "id": 37,
+      "type": "result"
+    },
+    {
+      "worker": 27,
+      "action": "terminate",
+      "atMs": 16457.600000000006,
+      "type": "convert"
+    },
+    {
+      "worker": 28,
+      "action": "created",
+      "atMs": 16801.699999999983,
+      "type": "convert"
+    },
+    {
+      "worker": 28,
+      "action": "sent",
+      "atMs": 16801.899999999994,
+      "id": 38,
+      "type": "convert"
+    },
+    {
+      "worker": 28,
+      "action": "received",
+      "atMs": 16812.899999999994,
+      "id": 38,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 28,
+      "action": "sent",
+      "atMs": 16812.99999999997,
+      "id": 38,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 28,
+      "action": "received",
+      "atMs": 16847.49999999997,
+      "id": 38,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 28,
+      "action": "sent",
+      "atMs": 16847.49999999997,
+      "id": 38,
+      "type": "continue",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 28,
+      "action": "received",
+      "atMs": 16960.99999999997,
+      "id": 38,
+      "type": "checkpoint",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 28,
+      "action": "sent",
+      "atMs": 16961.100000000006,
+      "id": 38,
+      "type": "continue",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 28,
+      "action": "received",
+      "atMs": 16969.399999999994,
+      "id": 38,
+      "type": "checkpoint",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 28,
+      "action": "sent",
+      "atMs": 16969.49999999997,
+      "id": 38,
+      "type": "continue",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 28,
+      "action": "received",
+      "atMs": 16970.899999999994,
+      "id": 38,
+      "type": "result"
+    },
+    {
+      "worker": 28,
+      "action": "terminate",
+      "atMs": 16972.800000000017,
+      "type": "convert"
+    },
+    {
+      "worker": 29,
+      "action": "created",
+      "atMs": 17262.800000000017,
+      "type": "convert"
+    },
+    {
+      "worker": 29,
+      "action": "sent",
+      "atMs": 17262.99999999997,
+      "id": 39,
+      "type": "convert"
+    },
+    {
+      "worker": 29,
+      "action": "received",
+      "atMs": 17274.100000000006,
+      "id": 39,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 29,
+      "action": "sent",
+      "atMs": 17274.300000000017,
+      "id": 39,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 29,
+      "action": "received",
+      "atMs": 17304.699999999983,
+      "id": 39,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 29,
+      "action": "sent",
+      "atMs": 17304.899999999994,
+      "id": 39,
+      "type": "continue",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 29,
+      "action": "received",
+      "atMs": 17428.100000000006,
+      "id": 39,
+      "type": "checkpoint",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 29,
+      "action": "sent",
+      "atMs": 17428.100000000006,
+      "id": 39,
+      "type": "continue",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 29,
+      "action": "received",
+      "atMs": 17434.899999999994,
+      "id": 39,
+      "type": "checkpoint",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 29,
+      "action": "sent",
+      "atMs": 17434.99999999997,
+      "id": 39,
+      "type": "continue",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 29,
+      "action": "received",
+      "atMs": 17437.600000000006,
+      "id": 39,
+      "type": "result"
+    },
+    {
+      "worker": 29,
+      "action": "received",
+      "atMs": 17439.49999999997,
+      "id": 39,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 5
+    },
+    {
+      "worker": 29,
+      "action": "sent",
+      "atMs": 17439.49999999997,
+      "id": 39,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 5
+    },
+    {
+      "worker": 29,
+      "action": "received",
+      "atMs": 17470.800000000017,
+      "id": 39,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 6
+    },
+    {
+      "worker": 29,
+      "action": "sent",
+      "atMs": 17470.800000000017,
+      "id": 39,
+      "type": "continue",
+      "phase": "fit",
+      "token": 6
+    },
+    {
+      "worker": 29,
+      "action": "received",
+      "atMs": 17595.100000000006,
+      "id": 39,
+      "type": "checkpoint",
+      "phase": "render",
+      "token": 7
+    },
+    {
+      "worker": 29,
+      "action": "sent",
+      "atMs": 17595.199999999983,
+      "id": 39,
+      "type": "continue",
+      "phase": "render",
+      "token": 7
+    },
+    {
+      "worker": 29,
+      "action": "received",
+      "atMs": 17600.699999999983,
+      "id": 39,
+      "type": "checkpoint",
+      "phase": "complete",
+      "token": 8
+    },
+    {
+      "worker": 29,
+      "action": "sent",
+      "atMs": 17600.800000000017,
+      "id": 39,
+      "type": "continue",
+      "phase": "complete",
+      "token": 8
+    },
+    {
+      "worker": 29,
+      "action": "received",
+      "atMs": 17601.800000000017,
+      "id": 39,
+      "type": "result"
+    },
+    {
+      "worker": 29,
+      "action": "terminate",
+      "atMs": 17602.699999999983,
+      "type": "convert"
+    },
+    {
+      "worker": 30,
+      "action": "created",
+      "atMs": 17954.99999999997,
+      "type": "convert"
+    },
+    {
+      "worker": 30,
+      "action": "sent",
+      "atMs": 17955.199999999983,
+      "id": 42,
+      "type": "convert"
+    },
+    {
+      "worker": 30,
+      "action": "received",
+      "atMs": 17966.199999999983,
+      "id": 42,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 30,
+      "action": "sent",
+      "atMs": 17966.199999999983,
+      "id": 42,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 30,
+      "action": "received",
+      "atMs": 18001.899999999994,
+      "id": 42,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 30,
+      "action": "sent",
+      "atMs": 18001.99999999997,
+      "id": 42,
+      "type": "continue",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 30,
+      "action": "received",
+      "atMs": 18126.699999999983,
+      "id": 42,
+      "type": "checkpoint",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 30,
+      "action": "sent",
+      "atMs": 18126.699999999983,
+      "id": 42,
+      "type": "continue",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 30,
+      "action": "received",
+      "atMs": 18135.600000000006,
+      "id": 42,
+      "type": "checkpoint",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 30,
+      "action": "sent",
+      "atMs": 18135.699999999983,
+      "id": 42,
+      "type": "continue",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 30,
+      "action": "received",
+      "atMs": 18137.199999999983,
+      "id": 42,
+      "type": "result"
+    },
+    {
+      "worker": 30,
+      "action": "terminate",
+      "atMs": 18139.199999999983,
+      "type": "convert"
+    },
+    {
+      "worker": 31,
+      "action": "created",
+      "atMs": 18498.800000000017,
+      "type": "convert"
+    },
+    {
+      "worker": 31,
+      "action": "sent",
+      "atMs": 18498.899999999994,
+      "id": 45,
+      "type": "convert"
+    },
+    {
+      "worker": 31,
+      "action": "received",
+      "atMs": 18510.49999999997,
+      "id": 45,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 31,
+      "action": "sent",
+      "atMs": 18510.600000000006,
+      "id": 45,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 31,
+      "action": "received",
+      "atMs": 18541.49999999997,
+      "id": 45,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 31,
+      "action": "sent",
+      "atMs": 18541.600000000006,
+      "id": 45,
+      "type": "continue",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 31,
+      "action": "received",
+      "atMs": 18664.800000000017,
+      "id": 45,
+      "type": "checkpoint",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 31,
+      "action": "sent",
+      "atMs": 18664.99999999997,
+      "id": 45,
+      "type": "continue",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 31,
+      "action": "received",
+      "atMs": 18673.300000000017,
+      "id": 45,
+      "type": "checkpoint",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 31,
+      "action": "sent",
+      "atMs": 18673.399999999994,
+      "id": 45,
+      "type": "continue",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 31,
+      "action": "received",
+      "atMs": 18674.99999999997,
+      "id": 45,
+      "type": "result"
+    },
+    {
+      "worker": 31,
+      "action": "terminate",
+      "atMs": 18676.699999999983,
+      "type": "convert"
+    },
+    {
+      "worker": 32,
+      "action": "created",
+      "atMs": 18997.899999999994,
+      "type": "convert"
+    },
+    {
+      "worker": 32,
+      "action": "sent",
+      "atMs": 18998.100000000006,
+      "id": 47,
+      "type": "convert"
+    },
+    {
+      "worker": 32,
+      "action": "received",
+      "atMs": 19009.99999999997,
+      "id": 47,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 32,
+      "action": "sent",
+      "atMs": 19010.100000000006,
+      "id": 47,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 32,
+      "action": "received",
+      "atMs": 19675.49999999997,
+      "id": 47,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 32,
+      "action": "sent",
+      "atMs": 19675.600000000006,
+      "id": 47,
+      "type": "continue",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 32,
+      "action": "terminate",
+      "atMs": 19686.800000000017,
+      "type": "convert"
+    },
+    {
+      "worker": 33,
+      "action": "created",
+      "atMs": 20396.100000000006,
+      "type": "convert"
+    },
+    {
+      "worker": 33,
+      "action": "sent",
+      "atMs": 20396.199999999983,
+      "id": 50,
+      "type": "convert"
+    },
+    {
+      "worker": 33,
+      "action": "received",
+      "atMs": 20412.49999999997,
+      "id": 50,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 33,
+      "action": "sent",
+      "atMs": 20412.699999999983,
+      "id": 50,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 33,
+      "action": "received",
+      "atMs": 20457.600000000006,
+      "id": 50,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 33,
+      "action": "sent",
+      "atMs": 20457.800000000017,
+      "id": 50,
+      "type": "continue",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 33,
+      "action": "received",
+      "atMs": 20618.300000000017,
+      "id": 50,
+      "type": "checkpoint",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 33,
+      "action": "sent",
+      "atMs": 20618.49999999997,
+      "id": 50,
+      "type": "continue",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 33,
+      "action": "received",
+      "atMs": 20630.49999999997,
+      "id": 50,
+      "type": "checkpoint",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 33,
+      "action": "sent",
+      "atMs": 20630.600000000006,
+      "id": 50,
+      "type": "continue",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 33,
+      "action": "received",
+      "atMs": 20633.300000000017,
+      "id": 50,
+      "type": "result"
+    },
+    {
+      "worker": 33,
+      "action": "terminate",
+      "atMs": 20636.600000000006,
+      "type": "convert"
+    },
+    {
+      "worker": 34,
+      "action": "created",
+      "atMs": 20932.300000000017,
+      "type": "convert"
+    },
+    {
+      "worker": 34,
+      "action": "sent",
+      "atMs": 20932.49999999997,
+      "id": 52,
+      "type": "convert"
+    },
+    {
+      "worker": 34,
+      "action": "received",
+      "atMs": 20944.199999999983,
+      "id": 52,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 34,
+      "action": "sent",
+      "atMs": 20944.199999999983,
+      "id": 52,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 34,
+      "action": "received",
+      "atMs": 21607.300000000017,
+      "id": 52,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 34,
+      "action": "sent",
+      "atMs": 21607.600000000006,
+      "id": 52,
+      "type": "abort",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 34,
+      "action": "received",
+      "atMs": 21609.699999999983,
+      "id": 52,
+      "type": "retired"
+    },
+    {
+      "worker": 34,
+      "action": "terminate",
+      "atMs": 21609.699999999983,
+      "type": "convert"
+    },
+    {
+      "worker": 35,
+      "action": "created",
+      "atMs": 21895.49999999997,
+      "type": "convert"
+    },
+    {
+      "worker": 35,
+      "action": "sent",
+      "atMs": 21895.800000000017,
+      "id": 54,
+      "type": "convert"
+    },
+    {
+      "worker": 35,
+      "action": "received",
+      "atMs": 21907.300000000017,
+      "id": 54,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 35,
+      "action": "sent",
+      "atMs": 21907.399999999994,
+      "id": 54,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 35,
+      "action": "received",
+      "atMs": 22571.600000000006,
+      "id": 54,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 35,
+      "action": "sent",
+      "atMs": 22571.800000000017,
+      "id": 54,
+      "type": "abort",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 35,
+      "action": "received",
+      "atMs": 22573.99999999997,
+      "id": 54,
+      "type": "retired"
+    },
+    {
+      "worker": 35,
+      "action": "terminate",
+      "atMs": 22573.99999999997,
+      "type": "convert"
+    },
+    {
+      "worker": 36,
+      "action": "created",
+      "atMs": 22861.100000000006,
+      "type": "convert"
+    },
+    {
+      "worker": 36,
+      "action": "sent",
+      "atMs": 22861.199999999983,
+      "id": 56,
+      "type": "convert"
+    },
+    {
+      "worker": 36,
+      "action": "received",
+      "atMs": 22872.699999999983,
+      "id": 56,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 36,
+      "action": "sent",
+      "atMs": 22872.899999999994,
+      "id": 56,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 36,
+      "action": "received",
+      "atMs": 23538.199999999983,
+      "id": 56,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 36,
+      "action": "sent",
+      "atMs": 23538.399999999994,
+      "id": 56,
+      "type": "abort",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 36,
+      "action": "received",
+      "atMs": 23540.300000000017,
+      "id": 56,
+      "type": "retired"
+    },
+    {
+      "worker": 36,
+      "action": "terminate",
+      "atMs": 23540.399999999994,
+      "type": "convert"
+    },
+    {
+      "worker": 37,
+      "action": "created",
+      "atMs": 23827.300000000017,
+      "type": "convert"
+    },
+    {
+      "worker": 37,
+      "action": "sent",
+      "atMs": 23827.399999999994,
+      "id": 58,
+      "type": "convert"
+    },
+    {
+      "worker": 37,
+      "action": "received",
+      "atMs": 23838.699999999983,
+      "id": 58,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 37,
+      "action": "sent",
+      "atMs": 23838.699999999983,
+      "id": 58,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 37,
+      "action": "received",
+      "atMs": 24502.100000000006,
+      "id": 58,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 37,
+      "action": "sent",
+      "atMs": 24502.199999999983,
+      "id": 58,
+      "type": "abort",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 37,
+      "action": "received",
+      "atMs": 24504.100000000006,
+      "id": 58,
+      "type": "retired"
+    },
+    {
+      "worker": 37,
+      "action": "terminate",
+      "atMs": 24504.199999999983,
+      "type": "convert"
+    },
+    {
+      "worker": 38,
+      "action": "created",
+      "atMs": 24793.699999999983,
+      "type": "convert"
+    },
+    {
+      "worker": 38,
+      "action": "sent",
+      "atMs": 24793.899999999994,
+      "id": 60,
+      "type": "convert"
+    },
+    {
+      "worker": 38,
+      "action": "received",
+      "atMs": 24804.699999999983,
+      "id": 60,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 38,
+      "action": "sent",
+      "atMs": 24804.899999999994,
+      "id": 60,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 38,
+      "action": "received",
+      "atMs": 25462.399999999994,
+      "id": 60,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 38,
+      "action": "sent",
+      "atMs": 25462.600000000006,
+      "id": 60,
+      "type": "abort",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 38,
+      "action": "received",
+      "atMs": 25464.49999999997,
+      "id": 60,
+      "type": "retired"
+    },
+    {
+      "worker": 38,
+      "action": "terminate",
+      "atMs": 25464.49999999997,
+      "type": "convert"
+    },
+    {
+      "worker": 39,
+      "action": "created",
+      "atMs": 25744.399999999994,
+      "type": "convert"
+    },
+    {
+      "worker": 39,
+      "action": "sent",
+      "atMs": 25744.49999999997,
+      "id": 62,
+      "type": "convert"
+    },
+    {
+      "worker": 39,
+      "action": "received",
+      "atMs": 25757.600000000006,
+      "id": 62,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 39,
+      "action": "sent",
+      "atMs": 25757.600000000006,
+      "id": 62,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 39,
+      "action": "received",
+      "atMs": 26409.899999999994,
+      "id": 62,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 39,
+      "action": "sent",
+      "atMs": 26409.99999999997,
+      "id": 62,
+      "type": "abort",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 39,
+      "action": "received",
+      "atMs": 26411.800000000017,
+      "id": 62,
+      "type": "retired"
+    },
+    {
+      "worker": 39,
+      "action": "terminate",
+      "atMs": 26411.800000000017,
+      "type": "convert"
+    },
+    {
+      "worker": 40,
+      "action": "created",
+      "atMs": 26693.399999999994,
+      "type": "convert"
+    },
+    {
+      "worker": 40,
+      "action": "sent",
+      "atMs": 26693.600000000006,
+      "id": 64,
+      "type": "convert"
+    },
+    {
+      "worker": 40,
+      "action": "received",
+      "atMs": 26704.699999999983,
+      "id": 64,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 40,
+      "action": "sent",
+      "atMs": 26704.800000000017,
+      "id": 64,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 40,
+      "action": "received",
+      "atMs": 27349.600000000006,
+      "id": 64,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 40,
+      "action": "sent",
+      "atMs": 27349.800000000017,
+      "id": 64,
+      "type": "abort",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 40,
+      "action": "received",
+      "atMs": 27351.49999999997,
+      "id": 64,
+      "type": "retired"
+    },
+    {
+      "worker": 40,
+      "action": "terminate",
+      "atMs": 27351.49999999997,
+      "type": "convert"
+    },
+    {
+      "worker": 41,
+      "action": "created",
+      "atMs": 27643.699999999983,
+      "type": "convert"
+    },
+    {
+      "worker": 41,
+      "action": "sent",
+      "atMs": 27643.699999999983,
+      "id": 66,
+      "type": "convert"
+    },
+    {
+      "worker": 41,
+      "action": "received",
+      "atMs": 27654.99999999997,
+      "id": 66,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 41,
+      "action": "sent",
+      "atMs": 27654.99999999997,
+      "id": 66,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 41,
+      "action": "received",
+      "atMs": 28296.49999999997,
+      "id": 66,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 41,
+      "action": "sent",
+      "atMs": 28296.600000000006,
+      "id": 66,
+      "type": "abort",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 41,
+      "action": "received",
+      "atMs": 28298.199999999983,
+      "id": 66,
+      "type": "retired"
+    },
+    {
+      "worker": 41,
+      "action": "terminate",
+      "atMs": 28298.199999999983,
+      "type": "convert"
+    },
+    {
+      "worker": 42,
+      "action": "created",
+      "atMs": 28578.199999999983,
+      "type": "convert"
+    },
+    {
+      "worker": 42,
+      "action": "sent",
+      "atMs": 28578.300000000017,
+      "id": 68,
+      "type": "convert"
+    },
+    {
+      "worker": 42,
+      "action": "received",
+      "atMs": 28589.399999999994,
+      "id": 68,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 42,
+      "action": "sent",
+      "atMs": 28589.49999999997,
+      "id": 68,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 42,
+      "action": "received",
+      "atMs": 29248.399999999994,
+      "id": 68,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 42,
+      "action": "sent",
+      "atMs": 29248.600000000006,
+      "id": 68,
+      "type": "abort",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 42,
+      "action": "received",
+      "atMs": 29250.300000000017,
+      "id": 68,
+      "type": "retired"
+    },
+    {
+      "worker": 42,
+      "action": "terminate",
+      "atMs": 29250.399999999994,
+      "type": "convert"
+    },
+    {
+      "worker": 43,
+      "action": "created",
+      "atMs": 29526.600000000006,
+      "type": "convert"
+    },
+    {
+      "worker": 43,
+      "action": "sent",
+      "atMs": 29526.699999999983,
+      "id": 70,
+      "type": "convert"
+    },
+    {
+      "worker": 43,
+      "action": "received",
+      "atMs": 29537.699999999983,
+      "id": 70,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 43,
+      "action": "sent",
+      "atMs": 29537.800000000017,
+      "id": 70,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 43,
+      "action": "received",
+      "atMs": 30181.300000000017,
+      "id": 70,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 43,
+      "action": "sent",
+      "atMs": 30181.49999999997,
+      "id": 70,
+      "type": "abort",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 43,
+      "action": "received",
+      "atMs": 30183.300000000017,
+      "id": 70,
+      "type": "retired"
+    },
+    {
+      "worker": 43,
+      "action": "terminate",
+      "atMs": 30183.300000000017,
+      "type": "convert"
+    },
+    {
+      "worker": 44,
+      "action": "created",
+      "atMs": 30459.99999999997,
+      "type": "convert"
+    },
+    {
+      "worker": 44,
+      "action": "sent",
+      "atMs": 30459.99999999997,
+      "id": 72,
+      "type": "convert"
+    },
+    {
+      "worker": 44,
+      "action": "received",
+      "atMs": 30470.899999999994,
+      "id": 72,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 44,
+      "action": "sent",
+      "atMs": 30470.99999999997,
+      "id": 72,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 44,
+      "action": "received",
+      "atMs": 31118.899999999994,
+      "id": 72,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 44,
+      "action": "sent",
+      "atMs": 31119.100000000006,
+      "id": 72,
+      "type": "abort",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 44,
+      "action": "received",
+      "atMs": 31120.600000000006,
+      "id": 72,
+      "type": "retired"
+    },
+    {
+      "worker": 44,
+      "action": "terminate",
+      "atMs": 31120.699999999983,
+      "type": "convert"
+    },
+    {
+      "worker": 45,
+      "action": "created",
+      "atMs": 31410.699999999983,
+      "type": "convert"
+    },
+    {
+      "worker": 45,
+      "action": "sent",
+      "atMs": 31410.899999999994,
+      "id": 74,
+      "type": "convert"
+    },
+    {
+      "worker": 45,
+      "action": "received",
+      "atMs": 31421.49999999997,
+      "id": 74,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 45,
+      "action": "sent",
+      "atMs": 31421.49999999997,
+      "id": 74,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 45,
+      "action": "received",
+      "atMs": 32063.800000000017,
+      "id": 74,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 45,
+      "action": "sent",
+      "atMs": 32063.899999999994,
+      "id": 74,
+      "type": "abort",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 45,
+      "action": "received",
+      "atMs": 32065.600000000006,
+      "id": 74,
+      "type": "retired"
+    },
+    {
+      "worker": 45,
+      "action": "terminate",
+      "atMs": 32065.699999999983,
+      "type": "convert"
+    },
+    {
+      "worker": 46,
+      "action": "created",
+      "atMs": 32348.699999999983,
+      "type": "convert"
+    },
+    {
+      "worker": 46,
+      "action": "sent",
+      "atMs": 32348.899999999994,
+      "id": 77,
+      "type": "convert"
+    },
+    {
+      "worker": 46,
+      "action": "received",
+      "atMs": 32360.100000000006,
+      "id": 77,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 46,
+      "action": "sent",
+      "atMs": 32360.100000000006,
+      "id": 77,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 46,
+      "action": "received",
+      "atMs": 32390.399999999994,
+      "id": 77,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 46,
+      "action": "sent",
+      "atMs": 32390.49999999997,
+      "id": 77,
+      "type": "continue",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 46,
+      "action": "received",
+      "atMs": 32507.100000000006,
+      "id": 77,
+      "type": "checkpoint",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 46,
+      "action": "sent",
+      "atMs": 32507.100000000006,
+      "id": 77,
+      "type": "continue",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 46,
+      "action": "received",
+      "atMs": 32516.300000000017,
+      "id": 77,
+      "type": "checkpoint",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 46,
+      "action": "sent",
+      "atMs": 32516.399999999994,
+      "id": 77,
+      "type": "continue",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 46,
+      "action": "received",
+      "atMs": 32517.899999999994,
+      "id": 77,
+      "type": "result"
+    },
+    {
+      "worker": 46,
+      "action": "terminate",
+      "atMs": 32519.399999999994,
+      "type": "convert"
+    },
+    {
+      "worker": 47,
+      "action": "created",
+      "atMs": 32819.49999999997,
+      "type": "convert"
+    },
+    {
+      "worker": 47,
+      "action": "sent",
+      "atMs": 32819.69999999998,
+      "id": 81,
+      "type": "convert"
+    },
+    {
+      "worker": 47,
+      "action": "received",
+      "atMs": 32829.80000000002,
+      "id": 81,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 47,
+      "action": "sent",
+      "atMs": 32829.99999999997,
+      "id": 81,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 47,
+      "action": "received",
+      "atMs": 32862.80000000002,
+      "id": 81,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 47,
+      "action": "sent",
+      "atMs": 32862.899999999994,
+      "id": 81,
+      "type": "continue",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 47,
+      "action": "received",
+      "atMs": 33000.99999999997,
+      "id": 81,
+      "type": "checkpoint",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 47,
+      "action": "sent",
+      "atMs": 33001.100000000006,
+      "id": 81,
+      "type": "continue",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 47,
+      "action": "received",
+      "atMs": 33007.99999999997,
+      "id": 81,
+      "type": "checkpoint",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 47,
+      "action": "sent",
+      "atMs": 33008.100000000006,
+      "id": 81,
+      "type": "continue",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 47,
+      "action": "received",
+      "atMs": 33009.30000000002,
+      "id": 81,
+      "type": "result"
+    },
+    {
+      "worker": 47,
+      "action": "terminate",
+      "atMs": 33011.30000000002,
+      "type": "convert"
+    },
+    {
+      "worker": 48,
+      "action": "created",
+      "atMs": 33327.899999999994,
+      "type": "convert"
+    },
+    {
+      "worker": 48,
+      "action": "sent",
+      "atMs": 33327.99999999997,
+      "id": 82,
+      "type": "convert"
+    },
+    {
+      "worker": 48,
+      "action": "received",
+      "atMs": 33338.49999999997,
+      "id": 82,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 48,
+      "action": "sent",
+      "atMs": 33338.600000000006,
+      "id": 82,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 48,
+      "action": "received",
+      "atMs": 33368.100000000006,
+      "id": 82,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 48,
+      "action": "sent",
+      "atMs": 33368.100000000006,
+      "id": 82,
+      "type": "continue",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 48,
+      "action": "received",
+      "atMs": 33492.399999999994,
+      "id": 82,
+      "type": "checkpoint",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 48,
+      "action": "sent",
+      "atMs": 33492.49999999997,
+      "id": 82,
+      "type": "continue",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 48,
+      "action": "received",
+      "atMs": 33500.19999999998,
+      "id": 82,
+      "type": "checkpoint",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 48,
+      "action": "sent",
+      "atMs": 33500.30000000002,
+      "id": 82,
+      "type": "continue",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 48,
+      "action": "received",
+      "atMs": 33501.80000000002,
+      "id": 82,
+      "type": "result"
+    },
+    {
+      "worker": 48,
+      "action": "terminate",
+      "atMs": 33503.49999999997,
+      "type": "convert"
+    },
+    {
+      "worker": 49,
+      "action": "created",
+      "atMs": 33795.100000000006,
+      "type": "convert"
+    },
+    {
+      "worker": 49,
+      "action": "sent",
+      "atMs": 33795.100000000006,
+      "id": 83,
+      "type": "convert"
+    },
+    {
+      "worker": 49,
+      "action": "received",
+      "atMs": 33806.899999999994,
+      "id": 83,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 49,
+      "action": "sent",
+      "atMs": 33806.899999999994,
+      "id": 83,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 49,
+      "action": "received",
+      "atMs": 33837.80000000002,
+      "id": 83,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 49,
+      "action": "sent",
+      "atMs": 33837.899999999994,
+      "id": 83,
+      "type": "continue",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 49,
+      "action": "received",
+      "atMs": 33961.399999999994,
+      "id": 83,
+      "type": "checkpoint",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 49,
+      "action": "sent",
+      "atMs": 33961.49999999997,
+      "id": 83,
+      "type": "continue",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 49,
+      "action": "received",
+      "atMs": 33970.100000000006,
+      "id": 83,
+      "type": "checkpoint",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 49,
+      "action": "sent",
+      "atMs": 33970.19999999998,
+      "id": 83,
+      "type": "continue",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 49,
+      "action": "received",
+      "atMs": 33971.399999999994,
+      "id": 83,
+      "type": "result"
+    },
+    {
+      "worker": 49,
+      "action": "terminate",
+      "atMs": 33973.30000000002,
+      "type": "convert"
+    },
+    {
+      "worker": 50,
+      "action": "created",
+      "atMs": 34310.30000000002,
+      "type": "convert"
+    },
+    {
+      "worker": 50,
+      "action": "sent",
+      "atMs": 34310.399999999994,
+      "id": 84,
+      "type": "convert"
+    },
+    {
+      "worker": 50,
+      "action": "received",
+      "atMs": 34320.899999999994,
+      "id": 84,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 50,
+      "action": "sent",
+      "atMs": 34320.99999999997,
+      "id": 84,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 50,
+      "action": "received",
+      "atMs": 34351.19999999998,
+      "id": 84,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 50,
+      "action": "sent",
+      "atMs": 34351.19999999998,
+      "id": 84,
+      "type": "continue",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 50,
+      "action": "received",
+      "atMs": 34488.49999999997,
+      "id": 84,
+      "type": "checkpoint",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 50,
+      "action": "sent",
+      "atMs": 34488.600000000006,
+      "id": 84,
+      "type": "continue",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 50,
+      "action": "received",
+      "atMs": 34496.30000000002,
+      "id": 84,
+      "type": "checkpoint",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 50,
+      "action": "sent",
+      "atMs": 34496.600000000006,
+      "id": 84,
+      "type": "continue",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 50,
+      "action": "received",
+      "atMs": 34498.899999999994,
+      "id": 84,
+      "type": "result"
+    },
+    {
+      "worker": 50,
+      "action": "terminate",
+      "atMs": 34501.100000000006,
+      "type": "convert"
+    },
+    {
+      "worker": 51,
+      "action": "created",
+      "atMs": 35145.99999999997,
+      "type": "convert"
+    },
+    {
+      "worker": 51,
+      "action": "sent",
+      "atMs": 35146.100000000006,
+      "id": 85,
+      "type": "convert"
+    },
+    {
+      "worker": 51,
+      "action": "received",
+      "atMs": 35157.19999999998,
+      "id": 85,
+      "type": "checkpoint",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 51,
+      "action": "sent",
+      "atMs": 35157.19999999998,
+      "id": 85,
+      "type": "continue",
+      "phase": "prepare",
+      "token": 1
+    },
+    {
+      "worker": 51,
+      "action": "received",
+      "atMs": 35190.19999999998,
+      "id": 85,
+      "type": "checkpoint",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 51,
+      "action": "sent",
+      "atMs": 35190.30000000002,
+      "id": 85,
+      "type": "continue",
+      "phase": "fit",
+      "token": 2
+    },
+    {
+      "worker": 51,
+      "action": "received",
+      "atMs": 35271.399999999994,
+      "id": 85,
+      "type": "checkpoint",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 51,
+      "action": "sent",
+      "atMs": 35271.399999999994,
+      "id": 85,
+      "type": "continue",
+      "phase": "render",
+      "token": 3
+    },
+    {
+      "worker": 51,
+      "action": "received",
+      "atMs": 35275.100000000006,
+      "id": 85,
+      "type": "checkpoint",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 51,
+      "action": "sent",
+      "atMs": 35275.19999999998,
+      "id": 85,
+      "type": "continue",
+      "phase": "complete",
+      "token": 4
+    },
+    {
+      "worker": 51,
+      "action": "received",
+      "atMs": 35276.399999999994,
+      "id": 85,
+      "type": "result"
+    },
+    {
+      "worker": 51,
+      "action": "terminate",
+      "atMs": 35277.600000000006,
+      "type": "convert"
+    }
+  ],
+  "launch_protection": {
+    "proxy": {
+      "server": "http://127.0.0.1:9",
+      "bypass": ""
+    },
+    "browser_service_networking_disabled": true
+  },
+  "version": "140.0.7339.16",
+  "status": "PASS"
+}
