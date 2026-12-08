@@ -1,0 +1,25 @@
+{
+  "sourceCommit": "f86f87e23e2302e4d605432528ef7dff426b5bf6",
+  "sourceTree": "2e6fc789433fad94a75296e1e90dc34cefafc586",
+  "capturedUTC": "2026-12-08T18:00:04.751889+00:00",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.43",
+  "workflowStatusBeforeGallery": "local",
+  "githubRunId": "48124506596",
+  "sourceSHA256": {
+    "src/app.js": "7376dadc0b1528ac31a9e0928b5bc25cdfc0769dec533735ef9586e961dbac78",
+    "src/core.js": "e8902de17cc38c73253a14e9b8910d4a130c25369e368ee8908de368acde4910",
+    "src/index.html": "48f86b7de21010fddab187e1dacb598cdba62ff8f803c3ca4fd662845281026e",
+    "src/structure.js": "50d2c16d5c3abe4b2241d611f779e7ac6d0b6def9532c61d4d7c246f7b45a479",
+    "src/styles.css": "5ca97c0fa7f1d3ae99c8c28a597593a606ef490978aaf7c82452dcc7294176ca",
+    "src/synthesis.js": "69192ae7fb29d83ad1004b5d9b3bb0c10e4fe5d0abc55476ce3d19d8644d49f0",
+    "src/worker.js": "b2c29a1047d34d84d65435dd0eac536fabb65734341eedd9e7038337d37fdefd",
+    "scripts/build.mjs": "6690500778b7e3e72ec1d40ebba09b5ab8785a686940d28c0cab3b29632f2ac9",
+    "png2ansi.schema.json": "b7b3d548b499328225c57588df3d5ab97f125266d3b262c52968507793fdbbf0",
+    "png2ansi-web.schema.json": "08175b6349c539e883fac20c720f41de1358ee8946df11faea68384bd11f4ea9",
+    "PNG2ANSI-web.html": "63077b55079e11ea1d11bc5d350d6411c76d221fc1368b1161eb638f9e8775b1"
+  },
+  "browserReports": {},
+  "browserInteractionReport": null,
+  "selectedGalleryBrowser": null,
+  "qualificationBoundary": "Experimental / Draft / HOLD. Metrics and a passing optimizer do not establish universal artistic improvement; visual review is recorded separately."
+}
