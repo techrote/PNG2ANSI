@@ -14,7 +14,7 @@ function harness({convert,memory=1024,maxMemory=10000000}={}){
   const api={configFrom:c=>structuredClone(c),legacyConfig:c=>{const result=structuredClone(c);result.schema_version=2;delete result.synthesis;return result;},
     workloadUnits:c=>c.schema_version===3?80:40,validateMemory:()=>memory,MAX_MEMORY_BYTES:maxMemory,
     convert:async(image,config,codes,progress,policy)=>{calls.push({image,config,codes,policy});if(convert)return convert(image,config,codes,progress,policy);progress(.5);return output();}};
-  const self={postMessage(message,transfers=[]){messages.push({message,transfers});}};
+  const self={postMessage(message,transfers=[]){messages.push({message,transfers,sourceClosed:calls.at(-1)?.image?.closed});}};
   const context=vm.createContext({self,PNG2ANSI:api,ArrayBuffer,Uint8Array,Uint16Array,Blob,performance});
   vm.runInContext(source,context,{filename:"worker.js"});
   return{calls,messages,run:data=>self.onmessage({data})};
@@ -89,4 +89,25 @@ test("graphics and fitting phases wait for an exact main-thread acknowledgement"
   await pending;assert.deepEqual(entered,["prepare","fit","render","complete"]);
   assert.equal(h.calls.length,1);assert.equal(image.closed,1);
   assert.equal(h.messages.filter(x=>x.message.type==="result").length,1);
+});
+
+test("abort at a safe checkpoint unwinds conversion and closes source before retirement acknowledgement",async()=>{
+  const trace=[],image=bitmap(),h=harness({convert:async(_image,_config,_codes,_progress,policy)=>{
+    try{
+      await policy.checkpoint("prepare");trace.push("native phase completed");
+      await policy.checkpoint("fit");trace.push("fit must not run");return output();
+    }finally{trace.push("convert unwound");}
+  }});
+  const pending=h.run(request(image));await Promise.resolve();
+  const prepare=h.messages.find(x=>x.message.type==="checkpoint").message;
+  await h.run({type:"continue",id:1,phase:"prepare",token:prepare.token});
+  for(let i=0;i<8&&!h.messages.some(x=>x.message.phase==="fit");i++)await Promise.resolve();
+  const fit=h.messages.find(x=>x.message.phase==="fit").message;
+  await h.run({type:"abort",id:2,phase:"fit",token:fit.token});
+  assert.equal(image.closed,0,"a mismatched abort must not cancel current work");
+  await h.run({type:"abort",id:1,phase:"fit",token:fit.token});await pending;
+  assert.deepEqual(trace,["native phase completed","convert unwound"]);
+  assert.equal(image.closed,1);
+  const retired=h.messages.filter(x=>x.message.type==="retired");assert.equal(retired.length,1);assert.equal(retired[0].sourceClosed,1);
+  assert.equal(h.messages.filter(x=>x.message.type==="result"||x.message.type==="error").length,0);
 });

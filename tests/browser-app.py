@@ -26,6 +26,19 @@ from playwright.sync_api import sync_playwright
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts" / "qualification"))
 from offline_browser import launch_options
 
+WORKER_TRACE = r"""() => {
+  const NativeWorker=globalThis.Worker;let serial=0;
+  const trace=(worker,action,data={})=>console.debug('PNG2ANSI_WORKER_TRACE '+JSON.stringify({worker,action,atMs:performance.now(),id:data?.id,type:data?.type||'convert',phase:data?.phase,token:data?.token}));
+  globalThis.Worker=class extends NativeWorker{
+    constructor(...args){
+      super(...args);this.__qualificationSerial=++serial;trace(this.__qualificationSerial,'created');
+      this.addEventListener('message',event=>{if(['checkpoint','retired','error','result'].includes(event.data?.type))trace(this.__qualificationSerial,'received',event.data);});
+    }
+    postMessage(data,...rest){trace(this.__qualificationSerial,'sent',data);return super.postMessage(data,...rest);}
+    terminate(){trace(this.__qualificationSerial,'terminate');return super.terminate();}
+  };
+}"""
+
 
 def digest(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
@@ -129,7 +142,8 @@ def current_cells(page, baseline=False):
 
 def run_browser(playwright, name: str, executable: str | None, artifact: Path, output: Path) -> dict:
     output.mkdir(parents=True, exist_ok=True)
-    report = {"browser": name, "artifact_sha256": digest(artifact.read_bytes()), "cases": [], "network_requests": [], "page_errors": []}
+    (output / "worker-events.jsonl").write_text("")
+    report = {"browser": name, "artifact_sha256": digest(artifact.read_bytes()), "cases": [], "network_requests": [], "page_errors": [], "worker_events": []}
     page = None
     browser = None
 
@@ -162,9 +176,17 @@ def run_browser(playwright, name: str, executable: str | None, artifact: Path, o
             report["version"] = browser.version
             context = browser.new_context(viewport={"width": 1600, "height": 1100}, accept_downloads=True)
             context.set_offline(True)
+            context.add_init_script(f"({WORKER_TRACE})();")
             page = context.new_page()
             page.on("request", lambda request: report["network_requests"].append(request.url) if request.url.startswith(("http:", "https:")) else None)
             page.on("pageerror", lambda error: report["page_errors"].append(str(error)))
+            def record_worker_event(message):
+                if message.text.startswith("PNG2ANSI_WORKER_TRACE "):
+                    event = json.loads(message.text.split(" ", 1)[1])
+                    report["worker_events"].append(event)
+                    with (output / "worker-events.jsonl").open("a") as stream:
+                        stream.write(json.dumps(event) + "\n")
+            page.on("console", record_worker_event)
             page.goto(artifact.as_uri())
             wait_condition(page, "Boolean(window.__PNG2ANSI_TEST__)")
             assert page.evaluate("window.__PNG2ANSI_TEST__.offline") is True
@@ -236,6 +258,32 @@ def run_browser(playwright, name: str, executable: str | None, artifact: Path, o
             assert not clipped, f"Numeric value clipped by spinner gutter: {clipped}"
             page.locator("#run-conversion").click()
             wait_ready(page)
+
+        with case("font boundary diagnosis follows actual masks and explicit geometry choices") as entry:
+            page.locator(".diagnostics-panel").evaluate("element=>element.open=true")
+            before = page.evaluate("window.__PNG2ANSI_TEST__.config")
+            assert before["canvas"]["font_size"] == 14
+            raster = page.evaluate("window.__PNG2ANSI_TEST__.result.diagnostics.fontRaster")
+            entry["font14"] = raster
+            assert raster["bottom"] == 0
+            assert page.locator("#font-raster-notice").is_visible()
+            assert "bottom" in page.locator("#font-raster-notice").text_content()
+            assert page.locator("label[for='field-style']").text_content() == "Legacy comparison style"
+            assert page.evaluate("window.__PNG2ANSI_TEST__.config") == before, "A diagnostic must not change the profile"
+            font_size_input = page.locator('input[type="number"][data-path="canvas.font_size"]')
+            font_size_input.fill("16")
+            font_size_input.press("Enter")
+            wait_ready(page)
+            raster = page.evaluate("window.__PNG2ANSI_TEST__.result.diagnostics.fontRaster")
+            entry["font16"] = raster
+            assert all(raster[face] > 0 for face in ("left", "right", "top", "bottom"))
+            assert page.locator("#font-raster-notice").count() == 0
+            page.screenshot(path=str(output / "font16-geometry.png"), full_page=True)
+            font_size_input.fill("14")
+            font_size_input.press("Enter")
+            wait_ready(page)
+            assert page.locator("#font-raster-notice").is_visible()
+            page.locator(".diagnostics-panel").evaluate("element=>element.open=false")
 
         with case("all synthesis modes run through the real worker") as entry:
             modes = page.locator("#field-synthesis-mode option").evaluate_all("options=>options.map(o=>o.value)")
@@ -422,6 +470,7 @@ def run_browser(playwright, name: str, executable: str | None, artifact: Path, o
             upload_profile(page, heavy)
             entry["retirements"] = []
             before_completed = page.evaluate("window.__PNG2ANSI_TEST__.workerStats.completed")
+            before_retired = page.evaluate("window.__PNG2ANSI_TEST__.workerStats.retired")
             for iteration in range(12):
                 if iteration:
                     page.locator("#run-conversion").click()
@@ -437,6 +486,7 @@ def run_browser(playwright, name: str, executable: str | None, artifact: Path, o
                 wait_condition(page, "window.__PNG2ANSI_TEST__.workerStats.active===0", timeout=60000, polling=10)
                 entry["retirements"].append({"iteration": iteration, "milliseconds": round((time.perf_counter()-start)*1000, 2)})
                 assert page.evaluate("window.__PNG2ANSI_TEST__.workerStats.completed") == before_completed
+                assert page.evaluate("window.__PNG2ANSI_TEST__.workerStats.retired") == before_retired + iteration + 1
             stats = page.evaluate("window.__PNG2ANSI_TEST__.workerStats")
             assert stats["maxActive"] == 1 and stats["created"] == stats["terminated"]
             entry["worker_stats"] = stats
@@ -488,6 +538,7 @@ def run_browser(playwright, name: str, executable: str | None, artifact: Path, o
             profile = json.loads(download(page, "#download-config", output / "restored-v2.profile.json"))
             assert profile["schema_version"] == 2 and "synthesis" not in profile
             assert page.locator("#compare-legacy").is_disabled()
+            assert page.locator("label[for='field-style']").text_content() == "Style"
 
         with case("no application network requests or unhandled script errors"):
             assert not report["network_requests"], report["network_requests"]

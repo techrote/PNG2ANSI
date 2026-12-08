@@ -104,7 +104,7 @@
  stage=config.derez.enabled?config.derez.width*config.derez.height:p,
  rendered=c.columns*c.rows*c.cell_width*c.cell_height;
  // Scalar pixel touches, filters and glyph sampling; not a wall-clock promise.
- return stage*(config.nl_filter.enabled?48:12)+p*8+rendered*4+glyphCount*(c.cell_width*c.cell_height*4+c.sample_width*c.sample_height*6);
+ return stage*(config.nl_filter.enabled?48:12)+p*8+rendered*4+glyphCount*(c.cell_width*c.cell_height*4+c.sample_width*c.sample_height*6+2*(c.cell_width+c.cell_height)+12);
 }
 
   function memoryEstimate(config,glyphCount){
@@ -183,6 +183,16 @@
   }
   function maskCacheKey(codes,c) { return `${codes.join(",")}|${c.cell_width}x${c.cell_height}|${c.sample_width}x${c.sample_height}|${c.font_size}`; }
   const maskCache=new Map();
+  function maskBoundarySupport(masks,c){
+    const result={glyphCount:masks.hi.length,left:0,right:0,top:0,bottom:0,cellWidth:c.cell_width,cellHeight:c.cell_height,fontSize:c.font_size};
+    for(const mask of masks.hi){
+      let left=false,right=false,top=false,bottom=false;
+      for(let x=0;x<c.cell_width;x++){top=top||mask[x]>0;bottom=bottom||mask[(c.cell_height-1)*c.cell_width+x]>0;}
+      for(let y=0;y<c.cell_height;y++){left=left||mask[y*c.cell_width]>0;right=right||mask[y*c.cell_width+c.cell_width-1]>0;}
+      result.left+=Number(left);result.right+=Number(right);result.top+=Number(top);result.bottom+=Number(bottom);
+    }
+    return result;
+  }
   async function glyphMasks(codes, canvas) {
     if(!codes||!Number.isInteger(codes.length)||codes.length<1||codes.length>224||Array.from(codes).some(code=>!Number.isInteger(code)||code<32||code>255))throw new Error("Vocabulary must contain 1–224 printable CP437 byte codes (32–255)");
     const key=maskCacheKey(codes,canvas); if(maskCache.has(key)) return maskCache.get(key);
@@ -317,12 +327,13 @@
   ctx.putImageData(image,0,0);
   inspection={edge:await edgeCanvas.convertToBlob({type:"image/png"}),sampleWidth:source.width,sampleHeight:source.height,salience:raw.salience,regionIndex:raw.regionIndex,changes:raw.changes};
  }
+ const diagnostics=result.diagnostics?{...result.diagnostics,fontRaster:maskBoundarySupport(masks,config.canvas)}:null;
  if(workPolicy.checkpoint)await workPolicy.checkpoint("complete");
  const end=now();
- return{ansi,png,width:canvas.width,height:canvas.height,glyphCount:masks.codes.length,workUnits,memoryBytes,cells,diagnostics:result.diagnostics||null,inspection,
+ return{ansi,png,width:canvas.width,height:canvas.height,glyphCount:masks.codes.length,workUnits,memoryBytes,cells,diagnostics,inspection,
  timing:{masksMs:maskEnd-start,preprocessMs:prepareEnd-maskEnd,fitMs:fitEnd-prepareEnd,exportMs:end-fitEnd,totalMs:end-start}};
 }
 
-  scope.PNG2ANSI={DEFAULTS,LIMITS,PALETTE,CP437,GLYPH_SHORTLIST,MAX_WORK_UNITS,MAX_MEMORY_BYTES,MAX_SOURCE_PIXELS,SYNTHESIS_DEFAULTS,SYNTHESIS_LIMITS,SYNTHESIS_MODES,clone,configFrom,migrateConfig,mergeConfig,validateConfig,experimentalConfig,legacyConfig,workloadUnits,validateWorkload,memoryEstimate,validateMemory,nlFilterPixels,vocabularies,referenceVocabulary,referenceStatistics,glyphStrip,ansiBytes,glyphMasks,preprocess,preview,photoFit,industrialFit,convert};
+  scope.PNG2ANSI={DEFAULTS,LIMITS,PALETTE,CP437,GLYPH_SHORTLIST,MAX_WORK_UNITS,MAX_MEMORY_BYTES,MAX_SOURCE_PIXELS,SYNTHESIS_DEFAULTS,SYNTHESIS_LIMITS,SYNTHESIS_MODES,clone,configFrom,migrateConfig,mergeConfig,validateConfig,experimentalConfig,legacyConfig,workloadUnits,validateWorkload,memoryEstimate,validateMemory,nlFilterPixels,vocabularies,referenceVocabulary,referenceStatistics,glyphStrip,ansiBytes,glyphMasks,maskBoundarySupport,preprocess,preview,photoFit,industrialFit,convert};
 })(globalThis);
 

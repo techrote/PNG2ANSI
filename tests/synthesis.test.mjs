@@ -13,10 +13,16 @@ for(const name of ["structure","synthesis"])vm.runInContext(await readFile(new U
   function run(src,m,c,extra={}){return api.fit(src,m,c,null,{palette,...extra});}
   function render(result,m,c){const out=new Uint8ClampedArray(c.canvas.columns*4*c.canvas.rows*8*4),width=c.canvas.columns*4;for(let cell=0;cell<result.chosen.length;cell++){const mask=m.hi[result.chosen[cell]],f=palette[result.fg[cell]],b=palette[result.bg[cell]];for(let y=0;y<8;y++)for(let x=0;x<4;x++){const p=((Math.floor(cell/c.canvas.columns)*8+y)*width+(cell%c.canvas.columns)*4+x)*4;for(let k=0;k<3;k++)out[p+k]=Math.round(b[k]+mask[y*4+x]*(f[k]-b[k]));out[p+3]=255;}}return out;}
   function fixture(c){return source(c,(x,y)=>{const line=x%17===0||y%23===0||Math.abs(y-(x*.7+8))<1.8,light=(Math.floor(x/12)+Math.floor(y/10))%3,noise=((x*19+y*31)%11)-5;return line?[220,224,194]:[24+light*27+noise,39+light*33+noise,65+light*18+noise];});}
+  function sampledMasks(){
+    const shapes=[()=>0,()=>1,(x,y)=>y===14?1:0,(x,y)=>y===3+(x%3)?1:0,(x,y)=>x%2===0&&y%2===0?1:0,(x,y)=>(x+y)%2,(x,y)=>x%2===0&&y%2===0?0:1,(x,y)=>y<8?1:0,(x,y)=>x<4?1:0,(x,y)=>((x>=1&&x<=2&&y>=2&&y<14)||((y===2||y===3||y===7||y===8)&&x>=1&&x<=6))?1:0,(x,y)=>((x>=4&&x<=5&&y>=5&&y<14)||(y>=12&&y<14&&x>=1&&x<=5)||(y===2&&x>=4&&x<=5))?1:0];
+    const hi=shapes.map(fn=>Float32Array.from({length:128},(_,i)=>fn(i%8,Math.floor(i/8)))),low=hi.map(mask=>Float32Array.from({length:32},(_,i)=>{const x=i%4*2,y=Math.floor(i/4)*2;return(mask[y*8+x]+mask[y*8+x+1]+mask[(y+1)*8+x]+mask[(y+1)*8+x+1])/4;}));
+    return{codes:[32,219,95,126,176,177,178,223,221,70,106],hi,low};
+  }
+  function averageCell(result,m,cell){const mask=m.hi[result.chosen[cell]],coverage=mask.reduce((sum,v)=>sum+v,0)/mask.length;return palette[result.bg[cell]].map((v,k)=>v+coverage*(palette[result.fg[cell]][k]-v));}
   const key=result=>[...result.chosen,...result.fg,...result.bg].join(",");
-  test("complete default synthesis budget leaves headroom below 125M; deeper work is charged",()=>{
+  test("default synthesis budget reserves pipeline headroom below 125M; deeper work is charged",()=>{
     const c=config();Object.assign(c.canvas,{columns:80,rows:40,cell_width:8,cell_height:16});const d=api.estimate(c,224);
-    assert.ok(d.workUnits<112000000);assert.ok(d.memoryBytes>0);assert.equal(d.workUnits,Object.values(d.breakdown).reduce((a,b)=>a+b,0));
+    assert.ok(d.workUnits<116000000);assert.ok(d.memoryBytes>0);assert.equal(d.workUnits,Object.values(d.breakdown).reduce((a,b)=>a+b,0));
     for(const change of [{passes:6},{candidates:12},{palette_size:16},{detail:2}])assert.ok(api.estimate({...c,synthesis:{...c.synthesis,...change}},224).workUnits>d.workUnits);
     const huge={...c,canvas:{...c.canvas,columns:512,rows:512,sample_width:16,sample_height:32}};assert.ok(api.estimate(huge,224).memoryBytes>256*1024*1024);assert.throws(()=>run({},masks(),huge),/independent memory bound/);
   });
@@ -112,5 +118,28 @@ for(const name of ["structure","synthesis"])vm.runInContext(await readFile(new U
     const line=run(source(c,(x)=>x===17?palette[14]:[23,26,32]),m,c);
     assert.ok([...line.fg].some(v=>v===6||v===14),"A real saturated line must still gain a regional colour");
     assert.ok(line.diagnostics.regionPalettes.every(p=>p.length<=8));
+  });
+  test("native mask variance suppresses unsupported thin-mark texture in quiet regions",()=>{
+    const c=config({abstraction:.3}),m=sampledMasks();Object.assign(c.canvas,{cell_width:8,cell_height:16});
+    const src=source(c,(x)=>x<4?[118,118,118]:[38,38,38]),r=run(src,m,c);let count=0;
+    for(let cell=0;cell<128;cell++)if(cell%16>=3){const code=m.codes[r.chosen[cell]];if((code===95||code===126)&&r.fg[cell]!==r.bg[cell])count++;}
+    assert.equal(count,0,"A flat dark field must not be encoded as bright repeated underscores or tildes");
+    assert.ok([...r.fg].some((v,i)=>v!==r.bg[i]),"The real bright source boundary remains represented");
+  });
+  test("mixture-aware regional support and tonal anchors preserve muted real hues",()=>{
+    const c=config({mode:"organic",palette_size:8}),m=sampledMasks();Object.assign(c.canvas,{cell_width:8,cell_height:16});
+    for(const rgb of [[92,135,93],[190,128,99],[25,55,51]]){
+      const r=run(source(c,()=>rgb),m,c),mean=[0,0,0];for(let cell=0;cell<128;cell++){const v=averageCell(r,m,cell);for(let k=0;k<3;k++)mean[k]+=v[k]/128;}
+      if(rgb[1]>rgb[0]&&Math.abs(rgb[1]-rgb[2])<10)assert.ok(mean[1]>mean[0]+15&&mean[2]>mean[0]+15,`Dark teal became a neutral cloud: ${mean}`);
+      else if(rgb[1]>rgb[0])assert.ok(mean[1]>mean[0]+15&&mean[1]>mean[2]+15,`Green volume lost its hue: ${mean}`);
+      else assert.ok(mean[0]>mean[1]+20&&mean[0]>mean[2]+20&&mean[1]>=mean[2]-12,`Warm volume lost its hue: ${mean}`);
+      assert.ok(r.diagnostics.regionPalettes.every(p=>p.length<=8));
+    }
+  });
+  test("distributed tone anchors distinguish stationary shades from letter-shaped masks",()=>{
+    const c=config({mode:"organic"}),m=sampledMasks();Object.assign(c.canvas,{cell_width:8,cell_height:16});
+    const r=run(source(c,()=>[25,55,51]),m,c);
+    assert.ok(r.diagnostics.toneAnchors.includes(176));assert.ok(r.diagnostics.toneAnchors.includes(177));
+    assert.ok(!r.diagnostics.toneAnchors.includes(70)&&!r.diagnostics.toneAnchors.includes(106),"F/j geometry must not acquire the tonal variance exemption");
   });
 })({api:box.PNG2ANSISynthesis,assert,test});

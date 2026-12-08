@@ -29,6 +29,7 @@
   function estimate(config,glyphCount) {
     const s=settings(config),c=config.canvas,C=c.columns*c.rows,N=c.sample_width*c.sample_height,P=C*N,G=glyphCount,K=s.candidates,Q=Math.min(SHORTLIST,G);
     if(!Number.isInteger(G)||G<1||G>224)throw new Error("Glyph count must be between 1 and 224");
+    const colourSynthesis=!["mechanical-ink","architecture"].includes(s.mode);
     const NC=Math.ceil(c.sample_width/2)*Math.ceil(c.sample_height/2),CQ=Math.min(COARSE_SHORTLIST,G),regions=Math.ceil(c.columns/s.region_size)*Math.ceil(c.rows/s.region_size);
     const structure=scope.PNG2ANSIStructure?.estimate?.(config,G)||{workUnits:P*120+C*400+G*(c.cell_width*c.cell_height*44+N*6+384),memoryBytes:P*48+C*448+G*266+regions*16+4096};
     const fullQuota=G<=COARSE_SHORTLIST?C:Math.floor(C*Math.min(.5,s.detail*.25));
@@ -39,18 +40,19 @@
     const search=G<=COARSE_SHORTLIST?C*fullPerCell:C*coarsePerCell+fullQuota*Math.max(0,fullPerCell-coarsePerCell);
     const work={
       structure:structure.workUnits,
-      target:P*12+C*6*(c.sample_width+c.sample_height+8),
-      palette:P*16*3+regions*(16*16*(s.palette_size+1)+4*20),
+      target:P*16+C*6*(c.sample_width+c.sample_height+8),
+      palette:P*16*3+P*3+C*16*3+regions*((colourSynthesis?16*92*22:0)+16*16*(s.palette_size+4)+4*20),
+      nativeDetail:G*(c.cell_width*c.cell_height*8+104),
       multiscale:P*6+G*N*2+C*Math.ceil(Math.log2(Math.max(2,C))),
       search,
-      candidates:C*Q*(s.palette_size*6+4*12+K*3),
+      candidates:C*Q*(s.palette_size*15+2*12+4*52+K*3),
       boundaries:C*K*EDGE_VALUES*3,
       refinement:C*K*4*s.passes*30,
       objective:C*2*(s.passes+1)*30
     };
     // Float arrays, JS region palettes and sort indices are included conservatively.
     // The caller additionally budgets decoded input, masks, preprocessing and export.
-    const memoryBytes=Math.ceil(structure.memoryBytes+P*12+C*(EDGE_VALUES*4+24+NC*12+24+K*(2+1+1+8+EDGE_VALUES*4+3*4+4))+regions*448+G*(N*4+NC*4+128)+131072);
+    const memoryBytes=Math.ceil(structure.memoryBytes+P*12+C*(EDGE_VALUES*4+24+NC*12+24+K*(2+1+1+8+EDGE_VALUES*4+3*4+4))+regions*1120+G*(N*4+NC*4+128)+131072);
     return {workUnits:Math.ceil(Object.values(work).reduce((a,b)=>a+b,0)),memoryBytes,breakdown:work};
   }
   function paletteVectors(palette) {
@@ -101,17 +103,42 @@
     return{pixels:target,threshold:cut};
   }
   function regionPalettes(target,analysis,config,s,palette) {
-    const c=config.canvas,rw=Math.ceil(c.columns/s.region_size),rh=Math.ceil(c.rows/s.region_size),R=rw*rh,hist=new Float64Array(R*16),index=new Uint32Array(c.columns*c.rows),means=new Float64Array(R*3),samples=new Uint32Array(R);
+    const c=config.canvas,rw=Math.ceil(c.columns/s.region_size),rh=Math.ceil(c.rows/s.region_size),R=rw*rh,hist=new Float64Array(R*16),centroids=new Float64Array(R*16*3),index=new Uint32Array(c.columns*c.rows),means=new Float64Array(R*3),samples=new Uint32Array(R);
     for(let y=0;y<c.rows;y++)for(let x=0;x<c.columns;x++)index[y*c.columns+x]=Math.floor(y/s.region_size)*rw+Math.floor(x/s.region_size);
     const W=c.columns*c.sample_width;
     for(let y=0;y<c.rows*c.sample_height;y++)for(let x=0;x<W;x++){
       const cell=Math.floor(y/c.sample_height)*c.columns+Math.floor(x/c.sample_width),region=index[cell],at=(y*W+x)*3;
       const r=target[at],g=target[at+1],b=target[at+2];let best=Infinity,id=0;
       for(let k=0;k<16;k++){const col=palette[k],e=CHANNEL[0]*(r-col[0])**2+CHANNEL[1]*(g-col[1])**2+CHANNEL[2]*(b-col[2])**2;if(e<best){best=e;id=k;}}
-      hist[region*16+id]+=1+.75*analysis.salience[cell];means[region*3]+=r;means[region*3+1]+=g;means[region*3+2]+=b;samples[region]++;
+      const weight=1+.75*analysis.salience[cell],bin=region*16+id;hist[bin]+=weight;centroids[bin*3]+=weight*r;centroids[bin*3+1]+=weight*g;centroids[bin*3+2]+=weight*b;means[region*3]+=r;means[region*3+1]+=g;means[region*3+2]+=b;samples[region]++;
     }
     for(let r=0;r<R;r++)for(let k=0;k<3;k++)means[r*3+k]/=Math.max(1,samples[r]);
-    const blended=new Float64Array(hist),matrix=palette.map(a=>palette.map(b=>distance(a,b))),palettes=[];
+    // A dark green or warm brown can quantize to gray at every pixel even though
+    // a legal two-colour mixture retains its hue. Preserve the actual centroid
+    // behind each nearest-colour bin and use bounded segment fits as palette support.
+    // Neutral bins keep their flat support: no complementary-colour noise is seeded.
+    const ink=["mechanical-ink","architecture"].includes(s.mode),mixtureHist=new Float64Array(hist),toneBackgrounds=new Int8Array(R*16);toneBackgrounds.fill(-1);
+    for(let bin=0;bin<R*16;bin++)if(hist[bin]>0&&!ink){
+      const mean=[centroids[bin*3]/hist[bin],centroids[bin*3+1]/hist[bin],centroids[bin*3+2]/hist[bin]],lum=luma(...mean),chroma=mean.map(v=>v-lum);
+      let power=0;for(let k=0;k<3;k++){power+=CHANNEL[k]*chroma[k]*chroma[k];centroids[bin*3+k]=mean[k];}
+      const support=clamp((power-.00015)/.0015);if(support===0)continue;
+      let flat=Infinity;for(const colour of palette)flat=Math.min(flat,distance(mean,colour));
+      let best=flat,bestFg=-1,bestBg=-1,bestAlpha=0;
+      for(let bg=0;bg<8;bg++)for(let fg=bg+1;fg<16;fg++){
+        const b=palette[bg],f=palette[fg],delta=f.map((v,k)=>v-b[k]);let norm=0,projection=0;
+        for(let k=0;k<3;k++){norm+=CHANNEL[k]*delta[k]*delta[k];projection+=CHANNEL[k]*(mean[k]-b[k])*delta[k];}
+        const alpha=clamp(projection/Math.max(norm,1e-12));let error=0,axis=0,colourPower=0;const deltaLum=luma(...delta);
+        for(let k=0;k<3;k++){error+=CHANNEL[k]*(mean[k]-b[k]-alpha*delta[k])**2;const dc=delta[k]-deltaLum;axis+=CHANNEL[k]*dc*chroma[k];colourPower+=CHANNEL[k]*dc*dc;}
+        const offAxis=Math.max(0,colourPower-axis*axis/Math.max(power,1e-12));
+        error+=.025*alpha*(1-alpha)*offAxis;
+        if(error<best-1e-12){best=error;bestFg=fg;bestBg=bg;bestAlpha=alpha;}
+      }
+      if(bestFg<0||flat-best<1e-6)continue;
+      toneBackgrounds[bin]=bestBg;
+      const amount=hist[bin]*support*clamp((flat-best)/Math.max(flat,1e-12)),base=Math.floor(bin/16)*16;
+      mixtureHist[bin]-=amount;mixtureHist[base+bestFg]+=amount*bestAlpha;mixtureHist[base+bestBg]+=amount*(1-bestAlpha);
+    }
+    const blended=new Float64Array(mixtureHist),matrix=palette.map(a=>palette.map(b=>distance(a,b))),palettes=[];
     // Adjacent regions with similar source colours share a small amount of histogram
     // support; unlike a fixed tile palette, this avoids gratuitous seams in flat fields.
     for(let region=0;region<R;region++){
@@ -119,10 +146,9 @@
       if(x)neighbours.push(region-1);if(x+1<rw)neighbours.push(region+1);if(y)neighbours.push(region-rw);if(y+1<rh)neighbours.push(region+rw);
       for(const other of neighbours){let diff=0;for(let k=0;k<3;k++)diff+=CHANNEL[k]*(means[region*3+k]-means[other*3+k])**2;
         const influence=.18*s.coherence/(1+diff*80)*samples[region]/Math.max(1,samples[other]);
-        for(let p=0;p<16;p++)blended[region*16+p]+=influence*hist[other*16+p];
+        for(let p=0;p<16;p++)blended[region*16+p]+=influence*mixtureHist[other*16+p];
       }
     }
-    const ink=["mechanical-ink","architecture"].includes(s.mode);
     for(let region=0;region<R;region++){
       const allowed=[],remaining=new Float64Array(16);let first=0,best=Infinity;
       if(!ink)for(let k=0;k<8;k++){let error=0;for(let p=0;p<16;p++)error+=blended[region*16+p]*matrix[p][k];if(error<best){best=error;first=k;}}
@@ -133,7 +159,7 @@
       }
       allowed.sort((a,b)=>a-b);palettes.push(allowed);
     }
-    return{palettes,index,columns:rw,rows:rh};
+    return{palettes,index,columns:rw,rows:rh,toneBackgrounds,centroids,support:hist};
   }
   function targetFeatures(target,config) {
     const c=config.canvas,W=c.columns*c.sample_width,C=c.columns*c.rows,means=new Float32Array(C*3),edges=new Float32Array(C*EDGE_VALUES);
@@ -206,13 +232,38 @@
     unary.fill(Infinity);
     const lowMean=descriptors.mean||descriptors.coverage,energy=descriptors.energy||descriptors.squareSum,prior=new Float32Array(G),weights=context.referenceWeights;
     if(weights&&weights.length===G){let total=0;for(const w of weights){if(!Number.isFinite(w)||w<0)throw new Error("Reference weights must be finite non-negative counts");total+=w;}if(!Number.isFinite(total))throw new Error("Reference weight sum must be finite");if(total>0)for(let g=0;g<G;g++)prior[g]=-s.reference_bias*.0012*Math.log1p(weights[g]*G/total);}
+    const hiVariance=new Float32Array(G),fineMark=new Float32Array(G),broadTone=new Uint8Array(G),distributedTone=new Uint8Array(G),toneUniformity=new Float32Array(G),physicalScale=Math.sqrt(c.cell_width*c.cell_height/128);
+    for(let g=0;g<G;g++){
+      if(descriptors.hiVariance)hiVariance[g]=descriptors.hiVariance[g];
+      else{let square=0;for(const v of masks.hi[g])square+=v*v;hiVariance[g]=Math.max(0,square/masks.hi[g].length-descriptors.hiCoverage[g]**2);}
+      const compactness=Math.min(descriptors.hiCoverage[g],1-descriptors.hiCoverage[g])/Math.max(descriptors.complexity[g],1e-9)/physicalScale;
+      fineMark[g]=clamp(1-compactness/.6);
+      let minX=c.cell_width,minY=c.cell_height,maxX=-1,maxY=-1;const bins=new Float64Array(8),binCounts=new Uint32Array(8);
+      for(let y=0;y<c.cell_height;y++)for(let x=0;x<c.cell_width;x++){
+        const v=masks.hi[g][y*c.cell_width+x],bin=Math.floor(x*2/c.cell_width)+2*Math.floor(y*4/c.cell_height);bins[bin]+=v;binCounts[bin]++;
+        if(v>.3){minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y);}
+      }
+      let coarseVariance=0;for(let bin=0;bin<8;bin++)if(binCounts[bin])coarseVariance+=binCounts[bin]*(bins[bin]/binCounts[bin]-descriptors.hiCoverage[g])**2/(c.cell_width*c.cell_height);
+      toneUniformity[g]=coarseVariance/Math.max(hiVariance[g],1e-12);
+      const boxWidth=maxX-minX+1,boxHeight=maxY-minY+1,fill=descriptors.hiCoverage[g]*c.cell_width*c.cell_height/Math.max(1,boxWidth*boxHeight);
+      broadTone[g]=lowMean[g]>.18&&lowMean[g]<.85&&fill>.8&&(boxWidth>=c.cell_width*.85||boxHeight>=c.cell_height*.85)?1:0;
+      distributedTone[g]=lowMean[g]>.12&&lowMean[g]<.88&&toneUniformity[g]<.08&&descriptors.coherence[g]<.35?1:0;
+    }
+    const noiseGain=8*s.abstraction*(1-s.texture)*model.noise,chromaGain=3*(s.abstraction+.35*s.coherence)*(1-s.texture)*model.region,meanHueGain=(3*s.structure+3*s.coherence)*model.region;
     let evaluatedCandidates=0,pairEvaluations=0,sampleDotProducts=0,dense=0,empty=0,horizontal=0,vertical=0;
     for(let g=1;g<G;g++){
       if(lowMean[g]>lowMean[dense]||(lowMean[g]===lowMean[dense]&&masks.codes[g]<masks.codes[dense]))dense=g;if(lowMean[g]<lowMean[empty]||(lowMean[g]===lowMean[empty]&&masks.codes[g]<masks.codes[empty]))empty=g;
       const h=descriptors.orientation[g*2]*descriptors.coherence[g],oldH=descriptors.orientation[horizontal*2]*descriptors.coherence[horizontal];if(h>oldH||(h===oldH&&masks.codes[g]<masks.codes[horizontal]))horizontal=g;
       const v=-descriptors.orientation[g*2]*descriptors.coherence[g],oldV=-descriptors.orientation[vertical*2]*descriptors.coherence[vertical];if(v>oldV||(v===oldV&&masks.codes[g]<masks.codes[vertical]))vertical=g;
     }
-    const anchors=[...new Set([empty,dense,horizontal,vertical])],qmax=Math.min(SHORTLIST,G),dot=new Float64Array(G*3),seedFg=new Float64Array(G*3),seedBg=new Float64Array(G*3),shapePenalty=new Float64Array(G),coarseScores=new Float64Array(G),sample=new Float32Array(N*3),basePhoto=model.target==="photo"?1.3:1;
+    // Broad filled masks and distributed halftone masks get separate coverage
+    // anchors; ordinary letters must not become the tonal vocabulary by a tie.
+    const toneAnchors=[...new Set([broadTone,distributedTone].flatMap(family=>[.25,.5,.75].map(coverage=>{
+      let best=-1,score=Infinity;
+      for(let g=0;g<G;g++)if(family[g]){const alias=family===distributedTone?.25*toneUniformity[g]:0,e=(lowMean[g]-coverage)**2+.0002*descriptors.complexity[g]+alias;if(e<score||(e===score&&(best<0||masks.codes[g]<masks.codes[best]))){score=e;best=g;}}
+      return best;
+    }).filter(g=>g>=0)))];
+    const anchors=[...new Set([empty,dense,horizontal,vertical,...toneAnchors])],qmax=Math.min(SHORTLIST,G),dot=new Float64Array(G*3),seedFg=new Float64Array(G*3),seedBg=new Float64Array(G*3),shapePenalty=new Float64Array(G),coarseScores=new Float64Array(G),sample=new Float32Array(N*3),basePhoto=model.target==="photo"?1.3:1;
     const poolInsert=(cell,g,fi,bi,score)=>{
       const off=cell*K,used=count[cell];
       for(let i=0;i<used;i++)if(glyph[off+i]===g&&foreground[off+i]===fi&&background[off+i]===bi)return;
@@ -225,8 +276,12 @@
       glyph[off+at]=g;foreground[off+at]=fi;background[off+at]=bi;unary[off+at]=score;count[cell]=next;
     };
     for(let cell=0;cell<C;cell++){
-      const cx=cell%c.columns,cy=Math.floor(cell/c.columns),sum=[0,0,0];let sumSquare=0;
-      for(let y=0;y<c.sample_height;y++)for(let x=0;x<c.sample_width;x++){const at=((cy*c.sample_height+y)*source.width+cx*c.sample_width+x)*3,q=(y*c.sample_width+x)*3;for(let k=0;k<3;k++){const v=target.pixels[at+k];sample[q+k]=v;sum[k]+=v;sumSquare+=v*v*CHANNEL[k];}}
+      const cx=cell%c.columns,cy=Math.floor(cell/c.columns),sum=[0,0,0];let sumSquare=0,sumChromaSquare=0;
+      for(let y=0;y<c.sample_height;y++)for(let x=0;x<c.sample_width;x++){const at=((cy*c.sample_height+y)*source.width+cx*c.sample_width+x)*3,q=(y*c.sample_width+x)*3;for(let k=0;k<3;k++){const v=target.pixels[at+k];sample[q+k]=v;sum[k]+=v;sumSquare+=v*v*CHANNEL[k];}const lum=luma(sample[q],sample[q+1],sample[q+2]);for(let k=0;k<3;k++)sumChromaSquare+=CHANNEL[k]*(sample[q+k]-lum)**2;}
+      const meanLum=luma(sum[0]/N,sum[1]/N,sum[2]/N);let meanSquare=0,meanChromaSquare=0;
+      for(let k=0;k<3;k++){meanSquare+=CHANNEL[k]*(sum[k]/N)**2;meanChromaSquare+=CHANNEL[k]*(sum[k]/N-meanLum)**2;}
+      const meanChroma=sum.map(v=>v/N-meanLum),chromaSupport=clamp(meanChromaSquare/.01);
+      const detailAllowance=1+2*s.texture+s.detail,allowedVariance=Math.max(0,sumSquare/N-meanSquare)*detailAllowance,allowedChroma=Math.max(0,sumChromaSquare/N-meanChromaSquare)*detailAllowance;
       const shortlist=[],sal=analysis.salience[cell],sourceCoherence=analysis.coherence[cell],ox=analysis.orientation[cell*2],oy=analysis.orientation[cell*2+1],activity=clamp(analysis.texture[cell]*s.detail*3+sal*s.detail);
       const shapeCost=g=>{
         const mismatch=clamp((1-(ox*descriptors.orientation[g*2]+oy*descriptors.orientation[g*2+1]))*.5);
@@ -260,11 +315,35 @@
       }
       for(const anchor of anchors)if(!shortlist.some(pair=>pair[0]===anchor)){let replace=shortlist.length-1;while(replace>=0&&anchors.includes(shortlist[replace][0]))replace--;if(replace>=0)shortlist[replace]=[anchor,Infinity];}
       const allowed=regions.palettes[regions.index[cell]],bgs=["ink","linework"].includes(model.target)?[0]:allowed.filter(i=>i<8);
+      let toneBackground=-1,binError=Infinity;
+      for(let bin=regions.index[cell]*16;bin<regions.index[cell]*16+16;bin++)if(regions.support[bin]>0){let error=0;for(let k=0;k<3;k++)error+=CHANNEL[k]*(sum[k]/N-regions.centroids[bin*3+k])**2;if(error<binError){binError=error;toneBackground=regions.toneBackgrounds[bin];}}
       for(const [g] of shortlist){
-        const at=g*3,fgs=nearestTwo(seedFg[at],seedFg[at+1],seedFg[at+2],allowed,palette),backs=nearestTwo(seedBg[at],seedBg[at+1],seedBg[at+2],bgs,palette),mu=lowMean[g];
-        for(const fi of fgs)for(const bi of backs){let error=sumSquare;const f=palette[fi],b=palette[bi];
+        const at=g*3,backs=nearestTwo(seedBg[at],seedBg[at+1],seedBg[at+2],bgs,palette),mu=lowMean[g];
+        if(toneBackground>=0&&bgs.includes(toneBackground)&&!backs.includes(toneBackground))backs[backs.length-1]=toneBackground;
+        for(const bi of backs){
+          const b=palette[bi],conditional=b.map((v,k)=>clamp(v+(dot[at+k]-v*mu*N)/Math.max(energy[g],1e-12))),tone=b.map((v,k)=>clamp((sum[k]/N-(1-mu)*v)/Math.max(mu,1e-12)));
+          const tones=nearestTwo(...tone,allowed,palette),fgs=toneAnchors.includes(g)?tones:nearestTwo(...conditional,allowed,palette);
+          if(!fgs.includes(tones[0]))fgs[fgs.length-1]=tones[0];
+          for(const fi of fgs){let error=sumSquare;const f=palette[fi];
           for(let k=0;k<3;k++){const delta=f[k]-b[k];error+=CHANNEL[k]*(N*b[k]*b[k]+2*b[k]*delta*mu*N+delta*delta*energy[g]-2*b[k]*sum[k]-2*delta*dot[at+k]);}
-          const contrast=Math.sqrt(distance(f,b));poolInsert(cell,g,fi,bi,Math.max(0,error)/N*basePhoto+shapePenalty[g]*contrast*contrast);evaluatedCandidates++;
+          const colourDistance=distance(f,b),lumDelta=luma(...f)-luma(...b);let chromaDistance=0,chromaProjection=0;
+          for(let k=0;k<3;k++){const chroma=f[k]-b[k]-lumDelta;chromaDistance+=CHANNEL[k]*chroma*chroma;chromaProjection+=CHANNEL[k]*chroma*meanChroma[k];}
+          // Legal colour mixtures along a real source hue remain available. Neutral
+          // cells have no strong chroma axis and receive no arbitrary hue exemption.
+          const offAxisChroma=Math.max(0,chromaDistance-chromaSupport*chromaProjection*chromaProjection/Math.max(meanChromaSquare,1e-12));
+          // Native variance catches high-frequency texture hidden by sample-grid averaging.
+          // Compactness exempts broad block shading; source variance permits genuine detail.
+          const renderedMeanLum=luma(...b)+mu*lumDelta;let meanHueError=0,meanError=0;
+          for(let k=0;k<3;k++){const mean=b[k]+mu*(f[k]-b[k]),chroma=mean-renderedMeanLum;meanHueError+=CHANNEL[k]*(chroma-meanChroma[k])**2;meanError+=CHANNEL[k]*(mean-sum[k]/N)**2;}
+          const hueEvidence=clamp((meanChromaSquare-meanHueError)/(meanChromaSquare+.001));
+          const mixtureAllowance=1-.85*hueEvidence;
+          const toneAllowance=distributedTone[g]&&toneAnchors.includes(g)?clamp(hueEvidence*(.5+5*s.texture)):0;
+          const nativeVariance=hiVariance[g]+(descriptors.variance[g]-hiVariance[g])*toneAllowance;
+          const nativePenalty=mixtureAllowance*(noiseGain*fineMark[g]*Math.max(0,nativeVariance*colourDistance-allowedVariance)+chromaGain*Math.max(0,nativeVariance*offAxisChroma-allowedChroma));
+          const toneWeight=toneAnchors.includes(g)?clamp(3*s.abstraction*hueEvidence*(1-clamp((sumSquare/N-meanSquare)/.01)),0,.8):0;
+          const reconstruction=Math.max(0,error)/N*(1-toneWeight)+meanError*toneWeight;
+          poolInsert(cell,g,fi,bi,reconstruction*basePhoto+shapePenalty[g]*colourDistance+nativePenalty+meanHueGain*meanHueError);evaluatedCandidates++;
+          }
         }
       }
       for(let slot=0;slot<count[cell];slot++){
@@ -303,7 +382,7 @@
     const chosen=new Uint16Array(C),fg=new Uint8Array(C),bg=new Uint8Array(C);let actualCandidates=0;
     for(let cell=0;cell<C;cell++){const at=cell*K+selected[cell];chosen[cell]=glyph[at];fg[cell]=foreground[at];bg[cell]=background[at];actualCandidates+=count[cell];}
     progress?.(1);
-    const result={chosen,fg,bg,diagnostics:{mode:s.mode,energy:energyTrace,initialEnergy:energyTrace[0],finalEnergy:energyTrace.at(-1),changed,passesCompleted:changed.length,candidatesPerCell:K,storedCandidates:actualCandidates,fullSearchCells:scale.fullSearchCells,fullSearchQuota:scale.fullSearchQuota,evaluatedCandidates,pairEvaluations,sampleDotProducts,workUnits:bound.workUnits,memoryBytes:bound.memoryBytes,regionPalettes:regions.palettes,regionColumns:regions.columns,regionRows:regions.rows,silhouetteThreshold:model.target==="silhouette"?target.threshold:null,elapsedMs:now()-started}};
+    const result={chosen,fg,bg,diagnostics:{mode:s.mode,toneAnchors:toneAnchors.map(g=>masks.codes[g]),energy:energyTrace,initialEnergy:energyTrace[0],finalEnergy:energyTrace.at(-1),changed,passesCompleted:changed.length,candidatesPerCell:K,storedCandidates:actualCandidates,fullSearchCells:scale.fullSearchCells,fullSearchQuota:scale.fullSearchQuota,evaluatedCandidates,pairEvaluations,sampleDotProducts,workUnits:bound.workUnits,memoryBytes:bound.memoryBytes,regionPalettes:regions.palettes,regionColumns:regions.columns,regionRows:regions.rows,silhouetteThreshold:model.target==="silhouette"?target.threshold:null,elapsedMs:now()-started}};
     if(context.inspect)result.inspection={edge:analysis.edge,salience:analysis.salience,regionIndex:regions.index,changes,sampleWidth:source.width,sampleHeight:source.height};
     return result;
   }

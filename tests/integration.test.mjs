@@ -54,6 +54,13 @@ test("reference statistics preserve legacy union ordering and honest counts",()=
  assert.equal(stats.counts[65],3);assert.equal(stats.counts[66],3);
  assert.equal(stats.counts[27],undefined);assert.equal(stats.codes[0],32);
 });
+test("font-edge diagnostics measure actual raster occupancy rather than character names",()=>{
+ const c={cell_width:4,cell_height:4,font_size:4},blank=new Float32Array(16),vertical=new Float32Array(16),horizontal=new Float32Array(16);
+ for(let y=0;y<4;y++)vertical[y*4+1]=.5;
+ for(let x=0;x<4;x++)horizontal[4+x]=.25;
+ assert.deepEqual(plain(api.maskBoundarySupport({hi:[blank,vertical,horizontal]},c)),{glyphCount:3,left:1,right:1,top:1,bottom:1,cellWidth:4,cellHeight:4,fontSize:4});
+ vertical[13]=0;assert.equal(api.maskBoundarySupport({hi:[blank,vertical,horizontal]},c).bottom,0);
+});
 test("legacy arithmetic and ANSI identities match frozen original core fixtures",async()=>{
  const fixture=JSON.parse(await readFile(new URL("fixtures/legacy-fit-identities.json",import.meta.url),"utf8"));
  for(const item of fixture.cases){

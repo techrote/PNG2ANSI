@@ -137,6 +137,11 @@ test("work and memory bounds scale with actual raster, glyph, and region sizes",
   const larger = config({ columns: 160, rows: 80, cell_width: 8, cell_height: 16, sample_width: 4, sample_height: 8 });
   const large = api.estimate(larger, 224);
   assert.ok(large.workUnits > e.workUnits * 3); assert.ok(large.memoryBytes > e.memoryBytes * 3);
+  const measured = api.analyseStructure(source(() => 80), config());
+  const buffers = new Set(Object.values(measured).filter(ArrayBuffer.isView).map(a => a.buffer));
+  const returnedBytes = Array.from(buffers).reduce((sum, buffer) => sum + buffer.byteLength, 0);
+  const scratchBytes = measured.width * measured.height * 4 + measured.regionColumns * measured.regionRows * 4 + 128 * 4 + api.BINS * 4;
+  assert.equal(api.estimate(config()).analysisBytes, returnedBytes + scratchBytes);
   const excessive = config({ columns: 512, rows: 512, sample_width: 16, sample_height: 32 });
   // A fake array advertises length only; rejection occurs before allocating or
   // reading it, not after a memory-hungry raster has already been created.

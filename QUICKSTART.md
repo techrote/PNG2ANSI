@@ -7,6 +7,15 @@ the workload estimate remains safe. Keep the 4×8 sample grid initially. The
 full CP437 vocabulary gives maximum shape accuracy; `box-block` is cleaner,
 while the industrial vocabularies produce a deliberately mechanical texture.
 
+For connected block and box-drawing forms at 8×16 pixels per cell, explicitly
+try **Font size 16** in Advanced parameters. Actual raster inspection found
+that the bundled font at the preserved default size 14 leaves a blank bottom
+row; size 15 does too. Size 16 gives vertical line glyphs ink on both row
+edges and makes the full block solid. The application reports missing edge
+support in its diagnostics. This is a font/cell choice, not a setting that
+neighbour optimisation can invent. Existing profiles and defaults keep their
+original font size. Use the same size for a matched legacy comparison.
+
 The engine starts in **Legacy**, preserving existing profiles and conversion
 behaviour. Choose **Structural synthesis** when you want regional colour
 restraint, connected glyph boundaries and deliberate abstraction. This is an

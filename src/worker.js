@@ -2,12 +2,13 @@
 "use strict";
 let latest=0,checkpointToken=0;
 const checkpoints=new Map();
+class CancelledConversion extends Error{}
 
 // Acknowledgements let the UI terminate pure fitting immediately while allowing
 // native FontFace/Canvas work to reach a safe boundary before a worker is retired.
 function checkpoint(id,phase){
-  return new Promise(resolve=>{
-    const token=++checkpointToken;checkpoints.set(token,{id,phase,resolve});
+  return new Promise((resolve,reject)=>{
+    const token=++checkpointToken;checkpoints.set(token,{id,phase,resolve,reject});
     self.postMessage({id,type:"checkpoint",phase,token});
   });
 }
@@ -25,9 +26,12 @@ async function resultMessage(result,metadata){
     cells:result.cells,diagnostics:result.diagnostics,timing:result.timing,memoryBytes:result.memoryBytes,inspection};
 }
 self.onmessage=async event=>{
-  if(event.data.type==="continue"){
+  if(event.data.type==="continue"||event.data.type==="abort"){
     const {id,token,phase}=event.data,pending=checkpoints.get(token);
-    if(pending&&pending.id===id&&pending.phase===phase){checkpoints.delete(token);pending.resolve();}
+    if(pending&&pending.id===id&&pending.phase===phase){
+      checkpoints.delete(token);
+      if(event.data.type==="abort")pending.reject(new CancelledConversion("Cancelled at a safe graphics boundary"));else pending.resolve();
+    }
     return;
   }
   const {id,bitmap,config,codes,maxWorkUnits,overrideWorkLimit,compareLegacy,referenceCounts}=event.data;latest=Math.max(latest,id);
@@ -68,6 +72,10 @@ self.onmessage=async event=>{
       if(id!==latest)return;
       closeBitmap();self.postMessage(baselineMessage,[...transferableBuffers(baselineMessage)]);baseline=null;baselineMessage=null;
     }
-  }catch(error){closeBitmap();if(id===latest)self.postMessage({id,type:"error",message:error?.message||String(error)});}
+  }catch(error){
+    closeBitmap();
+    if(error instanceof CancelledConversion)self.postMessage({id,type:"retired"});
+    else if(id===latest)self.postMessage({id,type:"error",message:error?.message||String(error)});
+  }
   finally{closeBitmap();}
 };

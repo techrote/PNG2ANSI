@@ -1,0 +1,48 @@
+{
+  "runtime": "v24.22.3",
+  "irSHA256": "4f1ffd203d8cf5c969065ecd7582f664f3ea3d5b62dd73cf7f09f63ca81cc76f",
+  "synthesisSHA256": "9c8c22ee307bc0b278281e5a91a72e185a90dea6df65e93cad304b362c56718f",
+  "ansiSHA256": "4db2ee1808b2dcdefd5af603fa59045bfb83015a2ef07f561f98e034fb1ea452",
+  "rgbSHA256": "c5948c2e17ff3199774eb5276bc72c2e299ab2056f505e37c6e29474b61b42f2",
+  "fitMs": 6612.067743,
+  "estimate": {
+    "workUnits": 98988416,
+    "memoryBytes": 14609500,
+    "breakdown": {
+      "structure": 14953512,
+      "sharedPorts": 2252800,
+      "target": 2022400,
+      "palette": 5148832,
+      "nativeDetail": 30520,
+      "multiscale": 666752,
+      "search": 61024000,
+      "candidates": 9932800,
+      "boundaries": 2764800,
+      "refinement": 0,
+      "objective": 192000
+    }
+  },
+  "diagnostics": {
+    "mode": "architecture",
+    "energy": [
+      184.53547604261206
+    ],
+    "initialEnergy": 184.53547604261206,
+    "finalEnergy": 184.53547604261206,
+    "changed": [],
+    "passesCompleted": 0,
+    "candidatesPerCell": 6,
+    "storedCandidates": 19200,
+    "fullSearchCells": 800,
+    "fullSearchQuota": 800,
+    "evaluatedCandidates": 102400,
+    "pairEvaluations": 6280,
+    "sampleDotProducts": 35825184,
+    "workUnits": 98988416,
+    "memoryBytes": 14609500,
+    "regionColumns": 14,
+    "regionRows": 7,
+    "silhouetteThreshold": null,
+    "elapsedMs": 6610.654536
+  }
+}

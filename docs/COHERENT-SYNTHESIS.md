@@ -99,23 +99,25 @@ budgets decoding, preprocessing, raster masks, preview and export. Regional
 JavaScript arrays and sorting indices are included conservatively.
 
 With the recovered structure/core implementations, default 80×40 / 4×8 /
-224-mask synthesis was evaluated in the available V8 runtime at 98,459,720
-units; the complete parent-pipeline estimate was 105,990,216. The unchanged
+224-mask synthesis with mixture-aware colour selection uses 115,996,232
+units; the complete current parent-pipeline default estimate, including the
+enabled nonlinear filter, is 123,540,168. Ink modes omit the volume-only
+mixture-centroid search and use 112,822,600 synthesis units; their complete
+default estimate is 120,366,536. These figures were evaluated under Node
+against the current parent core. The unchanged
 default ceiling remains 125,000,000. These are deterministic estimates,
 not measured latency or peak process memory.
 
 ## Qualification evidence and limits
 
-Ten tests executed against the recovered modules in the available V8 runtime.
-After executor recovery, twelve synthesis tests passed in Node, including
-additional ink-amplitude and isoluminant-colour regressions: exact legal-cell reconstruction, bright-flat coverage,
-reference restrictions, palette budgets, deterministic repetition,
-nonincreasing optimisation energy, distinct mode outputs, reference-count
-validation, malformed input rejection, bounded multiscale work, tiny-grid
-cost and memory guards. The same tests are supplied as ordinary Node tests
-for repository CI. Browser and native-artwork qualification belongs to the
-parent campaign; these pure-JavaScript tests do not establish font-rasterizer
-parity or universal aesthetic improvement.
+The current synthesis suite contains eighteen Node tests covering exact legal-cell
+reconstruction, flat tones, reference restrictions, regional palette caps,
+deterministic repetition, nonincreasing optimisation energy, distinct modes,
+invalid inputs, bounded candidate work, memory guards, isoluminant structure,
+ink amplitude, vocabulary permutation, boundary integration, native fine-mark
+suppression and muted-hue preservation. Browser/font qualification is provided
+by the parent campaign; pure-JavaScript tests do not establish rasterizer parity
+or universal aesthetic improvement.
 
 A ten-seed comparison against identical full-resolution per-glyph search
 used 96 self-authored raster masks and 1,280 total cells, alternating exact
@@ -127,8 +129,8 @@ images; the approximation must still be reviewed on actual artwork.
 Reproduce the candidate comparison with `node tests/synthesis-candidates.benchmark.mjs`.
 The report records hashes of both source modules. The research harness changes
 only coarse-candidate selection in an in-memory reference copy, never the
-production source or its safety policy. The recovered implementation was also
-rerun under Node; its 1,280 compared cells and work ratio matched the V8 run.
+production source or its safety policy. The committed JSON report identifies the exact structure and synthesis source
+hashes used for this comparison; rerun it whenever those sources change.
 
 ## Adversarial follow-up corrections
 
@@ -147,7 +149,73 @@ fit preserved all cells with zero reconstruction error. The default 4×8 sample
 grid uses mathematically equivalent bins. The additional integration work is
 included in the estimate rather than hidden.
 
-All fourteen synthesis tests passed in the available V8 runtime after these
-corrections, and each new regression also passed under Node. The previous
-twelve-test complete Node suite had passed before these two focused changes.
-Repository CI should rerun the full current suite for admission.
+
+
+## Native texture and mixture-aware tone correction
+
+Actual Firefox masks showed that sampling can hide substantial visible native
+texture: underscore and tilde native variance exceeded sample-grid variance by
+roughly 2.2 and 2.3 times in the original font14/cell8×16 configuration. A
+source-variance allowance now suppresses unsupported native fine marks. Glyph
+compactness and actual mask geometry keep broad block shading available. This
+is an objective change controlled by abstraction, texture and detail, not an
+extra image blur.
+
+The first correction exposed a separate colour failure: nearest-flat-colour
+histograms classified muted green leaves and warm brown petals as gray, so a
+strict region palette could remove every useful colour mixture. Each region
+now retains the actual RGB centroid behind at most sixteen histogram bins.
+A bounded set of 92 legal foreground/background line segments adds mixture
+support when it reduces error for a genuine chromatic centroid. Neutral bins
+retain flat support. Palette size is a cap and selection stops at zero gain.
+Ink and architecture omit this volume-only mixture search.
+
+Candidate fitting now retains both shape-conditioned and mean-coverage colour
+choices. One background representative comes from the supported mixture when
+needed. Broad filled masks and distributed halftone masks receive separate
+raster-derived coverage anchors; no CP437 byte is hard-coded as a preferred
+shape. The four-colour-pair budget per shortlisted glyph is unchanged. Broad
+tonality may use a low-frequency mean objective when it demonstrably preserves
+source hue. Native chroma penalties are strongest for unsupported colour
+variation and relax along a real source hue. This avoids making desaturation
+the easiest way to suppress character noise.
+
+Actual IR replay is provided by `tests/synthesis-ir-replay.mjs`. It consumes an
+exported browser source/mask packet, computes cells in Node, and emits matching
+ANSI, PNG, profile and diagnostics. The renderer uses the exact packed native
+masks. The effective profile is validated through core; only synthesis settings
+may change because the raster and masks were already captured. Complete core
+workload and memory limits are enforced before unpacking mask arrays. Reports
+record all three module hashes and the original capture HTML hash. At the
+palette-cap checkpoint its ANSI bytes and decoded PNG RGB pixels
+matched the actual Firefox conversion exactly. It is an algorithm experiment
+harness, not a claim of independent browser rasterization parity.
+
+The comparative campaign observed quieter machinery openings, restored warm
+machine inserts, green foliage and warm petals, and more coherent blue/teal
+landscape planes. The same experiments also expose limits: muted areas can
+still collapse to a single gray, deliberate halftone can flatten fine forms,
+and saturated classic colours can exaggerate skin hues. Faint background
+seams may disappear under default abstraction. Final browser/gallery evidence
+must be reviewed with these tradeoffs; lower pixel error is not an artistic
+quality guarantee. Explicit font16 profiles improve vertical connectivity for
+the supplied font, while default/legacy font14 settings remain unchanged.
+
+
+Distributed-tone selection also checks actual low-frequency stationarity over
+eight native-mask subregions and orientation anisotropy. Coverage alone can
+mistake an F or j-shaped mask for a quarter-tone shade. The stationarity cost
+keeps such shapes from receiving the intentional-tone exemption. Diagnostics
+expose the selected tone-anchor bytes for inspection.
+
+For a distributed shade that reduces the source mean-hue error, the native
+variance allowance can use its lower sample-grid variance in proportion to
+the texture control. Ordinary line/text masks retain the full native penalty.
+A real dark-teal fern background therefore becomes coherent sparse cyan
+stipple instead of an artificial gray cloud. The same mechanism can restore
+blue-gray stipple in a machinery background that a stricter objective made
+black. This is an explicit volume/texture tradeoff; mechanical-ink retains its
+separate sparse black-background target, and a lower texture setting makes
+volume output quieter. Fine leaflets can still merge into broad groups at
+80×40 cells. Three separate replay tests verify core-setting rejection,
+capture-geometry refusal and complete-pipeline workload enforcement.

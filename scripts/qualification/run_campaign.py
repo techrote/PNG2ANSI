@@ -112,7 +112,10 @@ def metrics(source, preview, cells, c, masks=None):
 
 
 def common_profile():
-    return dict(schema_version=2,canvas=dict(columns=80,rows=40),
+    # Explicit geometry shared by original legacy and new synthesis. The
+    # application's preserved legacy default remains font14. Actual font16
+    # masks have real bottom ports and a solid full block in8x16 cells.
+    return dict(schema_version=2,canvas=dict(columns=80,rows=40,font_size=16),
                 image=dict(brightness=1,contrast=1,saturation=1,gamma=1,sharpness=1),nl_filter=dict(enabled=False))
 
 
@@ -185,6 +188,7 @@ def main():
                             notes=['Latency is measured inside the actual browser, from convert call through PNG creation, includes font/masks on first use.',
                                    'RSS is peak summed child-process RSS sampled every 50ms including browser services. Shared pages can be double counted; not a per-algorithm allocation measurement.',
                                    'Metrics compare output to source resized to preview dimensions; no metric is an artistic score.',
+                                   'Curated matched profiles explicitly use font16 in8x16 cells. Application defaults remain font14; both original and current comparisons use the same explicit font geometry.',
                                    'The collection mixes controlled procedural illustrations, an existing repository image and one public-domain portrait photograph; it does not establish broad photographic generalization.'])
                 temporary=args.output/'report.json.tmp';temporary.write_text(json.dumps(report,indent=2)+'\n');temporary.replace(args.output/'report.json')
         browser.close()

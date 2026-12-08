@@ -95,9 +95,12 @@ added by the complete conversion estimator. Its conservative work expression is:
 
 P is sample pixels, C is cells, and G is actual glyph count. These are algorithmic
 work units, not a wall-time promise. The source allocation bound is 48P + 448C +
-16×regions + 512 bytes. Descriptor allocation is G×270 + 3×cell_width×cell_height
-bytes. The module refuses analysis above an independent 256 MiB bound before
-allocating arrays. Work-limit override cannot bypass this bound.
+16×regions + 528 bytes, including the edge histogram and four-bin scratch.
+Descriptor allocation is G×270 + 3×cell_width×cell_height bytes. These are typed
+array payload bounds; JavaScript object overhead and process RSS belong to the
+complete application's memory accounting. The module refuses analysis payloads
+above an independent 256 MiB bound before allocating arrays. Work-limit override
+cannot bypass this bound.
 
 `node tests/structure.test.mjs` exercises shape orientation, actual raster
 rather than code identity, connectivity/holes, face continuation, complements,

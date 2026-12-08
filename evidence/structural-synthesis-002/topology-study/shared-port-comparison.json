@@ -1,0 +1,176 @@
+{
+  "records": {
+    "arcade-font16-original-passes0": {
+      "rgbRMSE": 78.19654496439398,
+      "meanDeltaE76": 33.52051307733615,
+      "directionalRetention": 0.386577513437949,
+      "sourceRelativeSeamMAE": 17.68889918785311,
+      "isolatedGlyphFraction": 0.243125,
+      "glyphEntropyBits": 3.242486147482114,
+      "glyphCount": 145,
+      "paletteConcentration4": 1.0,
+      "spatialResidualSecondDifference": 32.6333182873299,
+      "sourceEdgeCrossingPairs": 2147,
+      "sourceEdgeVerticalSeamPairs": 1380,
+      "sourceEdgeHorizontalSeamPairs": 767,
+      "sourceEdgeContinuitySupport": 0.49919161776581306,
+      "sourceEdgeIndependentEndpointSupport": 0.5428834649424915,
+      "sourceEdgeDisconnectedSupportGap": 0.043691847176678414,
+      "sourceEdgeSupportedPairFraction": 0.4653004191895668,
+      "sourceEdgeTolerancePixels": 2,
+      "sourceEdgeContrastThreshold": 8.0,
+      "energy": [
+        89.30714621380848
+      ],
+      "estimate": {
+        "workUnits": 96735616,
+        "memoryBytes": 13175900,
+        "breakdown": {
+          "structure": 14953512,
+          "target": 2022400,
+          "palette": 5148832,
+          "nativeDetail": 30520,
+          "multiscale": 666752,
+          "search": 61024000,
+          "candidates": 9932800,
+          "boundaries": 2764800,
+          "refinement": 0,
+          "objective": 192000
+        }
+      },
+      "synthesisSHA256": "8450d21e57d0c609cd0c73facfe3d4d312c5fd09fefb809298a0aea53d0b30c2",
+      "ansiSHA256": "40b08f61cdc218ff250a8d5f8249360964ec6d97b577beb4e6d572ad5d76242e"
+    },
+    "arcade-font16-original-passes2": {
+      "rgbRMSE": 78.11589252122785,
+      "meanDeltaE76": 33.50327650933032,
+      "directionalRetention": 0.3853525950600306,
+      "sourceRelativeSeamMAE": 16.54590836864407,
+      "isolatedGlyphFraction": 0.234375,
+      "glyphEntropyBits": 3.1679247807632414,
+      "glyphCount": 149,
+      "paletteConcentration4": 1.0,
+      "spatialResidualSecondDifference": 32.540217483939216,
+      "sourceEdgeCrossingPairs": 2147,
+      "sourceEdgeVerticalSeamPairs": 1380,
+      "sourceEdgeHorizontalSeamPairs": 767,
+      "sourceEdgeContinuitySupport": 0.49679505708443045,
+      "sourceEdgeIndependentEndpointSupport": 0.5361101269777508,
+      "sourceEdgeDisconnectedSupportGap": 0.039315069893320384,
+      "sourceEdgeSupportedPairFraction": 0.4666977177456917,
+      "sourceEdgeTolerancePixels": 2,
+      "sourceEdgeContrastThreshold": 8.0,
+      "energy": [
+        89.30714621380848,
+        85.8864593920999,
+        85.78563976767676
+      ],
+      "estimate": {
+        "workUnits": 101727616,
+        "memoryBytes": 13175900,
+        "breakdown": {
+          "structure": 14953512,
+          "target": 2022400,
+          "palette": 5148832,
+          "nativeDetail": 30520,
+          "multiscale": 666752,
+          "search": 61024000,
+          "candidates": 9932800,
+          "boundaries": 2764800,
+          "refinement": 4608000,
+          "objective": 576000
+        }
+      },
+      "synthesisSHA256": "8450d21e57d0c609cd0c73facfe3d4d312c5fd09fefb809298a0aea53d0b30c2",
+      "ansiSHA256": "cdeb41d5a4762ad849670f5638dfdbccb5cfec9707bf66c0d5e2824e543b9c60"
+    },
+    "arcade-font16-shared-port-passes0": {
+      "rgbRMSE": 78.19654496439398,
+      "meanDeltaE76": 33.52051307733615,
+      "directionalRetention": 0.386577513437949,
+      "sourceRelativeSeamMAE": 17.68889918785311,
+      "isolatedGlyphFraction": 0.243125,
+      "glyphEntropyBits": 3.242486147482114,
+      "glyphCount": 145,
+      "paletteConcentration4": 1.0,
+      "spatialResidualSecondDifference": 32.6333182873299,
+      "sourceEdgeCrossingPairs": 2147,
+      "sourceEdgeVerticalSeamPairs": 1380,
+      "sourceEdgeHorizontalSeamPairs": 767,
+      "sourceEdgeContinuitySupport": 0.49919161776581306,
+      "sourceEdgeIndependentEndpointSupport": 0.5428834649424915,
+      "sourceEdgeDisconnectedSupportGap": 0.043691847176678414,
+      "sourceEdgeSupportedPairFraction": 0.4653004191895668,
+      "sourceEdgeTolerancePixels": 2,
+      "sourceEdgeContrastThreshold": 8.0,
+      "energy": [
+        100.91557275258661
+      ],
+      "estimate": {
+        "workUnits": 98988416,
+        "memoryBytes": 14609500,
+        "breakdown": {
+          "structure": 14953512,
+          "sharedPorts": 2252800,
+          "target": 2022400,
+          "palette": 5148832,
+          "nativeDetail": 30520,
+          "multiscale": 666752,
+          "search": 61024000,
+          "candidates": 9932800,
+          "boundaries": 2764800,
+          "refinement": 0,
+          "objective": 192000
+        }
+      },
+      "synthesisSHA256": "9c8c22ee307bc0b278281e5a91a72e185a90dea6df65e93cad304b362c56718f",
+      "ansiSHA256": "40b08f61cdc218ff250a8d5f8249360964ec6d97b577beb4e6d572ad5d76242e"
+    },
+    "arcade-font16-shared-port-passes2": {
+      "rgbRMSE": 77.95312768820567,
+      "meanDeltaE76": 33.4576799296354,
+      "directionalRetention": 0.3846794723540482,
+      "sourceRelativeSeamMAE": 16.877952860169493,
+      "isolatedGlyphFraction": 0.2315625,
+      "glyphEntropyBits": 3.156628431904484,
+      "glyphCount": 147,
+      "paletteConcentration4": 1.0,
+      "spatialResidualSecondDifference": 33.27019458106655,
+      "sourceEdgeCrossingPairs": 2147,
+      "sourceEdgeVerticalSeamPairs": 1380,
+      "sourceEdgeHorizontalSeamPairs": 767,
+      "sourceEdgeContinuitySupport": 0.5147008065795365,
+      "sourceEdgeIndependentEndpointSupport": 0.5531833077454267,
+      "sourceEdgeDisconnectedSupportGap": 0.03848250116589017,
+      "sourceEdgeSupportedPairFraction": 0.49324639031206335,
+      "sourceEdgeTolerancePixels": 2,
+      "sourceEdgeContrastThreshold": 8.0,
+      "energy": [
+        100.91557275258661,
+        96.30560909706323,
+        96.1345570666066
+      ],
+      "estimate": {
+        "workUnits": 106642816,
+        "memoryBytes": 14609500,
+        "breakdown": {
+          "structure": 14953512,
+          "sharedPorts": 4915200,
+          "target": 2022400,
+          "palette": 5148832,
+          "nativeDetail": 30520,
+          "multiscale": 666752,
+          "search": 61024000,
+          "candidates": 9932800,
+          "boundaries": 2764800,
+          "refinement": 4608000,
+          "objective": 576000
+        }
+      },
+      "synthesisSHA256": "9c8c22ee307bc0b278281e5a91a72e185a90dea6df65e93cad304b362c56718f",
+      "ansiSHA256": "1d5009d02cc200ab94a7348990c0a37fcea9a5492784540ded99c59e919b784e"
+    }
+  },
+  "changedCells": 418,
+  "initialIdentity": true
+}

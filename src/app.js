@@ -5,7 +5,7 @@ const $ = selector => document.querySelector(selector);
 let worker=null,workerState=null,pendingRun=null,decodingRun=null,config=PNG2ANSI.configFrom(),sourceFile=null,sourceUrl=null,refs=[],job=0,timer=0,lastResult=null,lastBaseline=null,maxWorkUnits=PNG2ANSI.MAX_WORK_UNITS,forcedJob=0;
 let activePlan=null,sourceRequest=0,profileRequest=0,referenceRequest=0,settingsVersion=0,sourceLoading=false,sourceSize=null,referenceInfo=null,pendingProfileReads=0;
 let savedSynthesis=PNG2ANSI.SYNTHESIS_DEFAULTS?PNG2ANSI.clone(PNG2ANSI.SYNTHESIS_DEFAULTS):null;
-const workerStats={created:0,terminated:0,active:0,maxActive:0,started:0,completed:0,cancelled:0,results:0,staleIgnored:0,retiring:0,deferredCancellations:0,phase:"idle"};
+const workerStats={created:0,terminated:0,active:0,maxActive:0,started:0,completed:0,cancelled:0,results:0,staleIgnored:0,retiring:0,retired:0,deferredCancellations:0,phase:"idle"};
 const MAX_FILE_BYTES=64*1024*1024,MAX_REFERENCE_BYTES=32*1024*1024,MAX_SOURCE_PIXELS=16777216,MAX_SOURCE_SIDE=32768;
 const basic=[
   {path:"style",label:"Style",type:"select",options:["photographic","industrial"]},
@@ -163,7 +163,10 @@ function updateGuidance(){
   $("#nl-guidance").textContent=config.nl_filter.enabled?`${mode}, radius ${config.nl_filter.radius}, alpha ${config.nl_filter.alpha}. ${guidance}`:`NL Filter off. ${guidance}`;
   $("#profile-boundary").textContent=isExperimental()?"Schema v3 · experimental web synthesis. pyANSI accepts v1/v2 only. Switching to legacy exports a v2 profile.":"Schema v2 · legacy conversion and portable pyANSI profile.";
   $("#synthesis-guidance").textContent=isExperimental()?`${modeDescriptions[config.synthesis.mode]||""} ${refs.length?"Imported reference frequencies are available.":"Reference frequency bias is inactive until an ANSI reference is added."}`:"";
-  const styleField=$("#field-style");if(styleField)styleField.title=isExperimental()?"Legacy baseline style used when comparison is enabled. New synthesis is controlled separately.":"Legacy photographic or industrial fitting.";
+  const styleField=$("#field-style");if(styleField){
+    styleField.title=isExperimental()?"Legacy baseline style used when comparison is enabled. New synthesis is controlled separately.":"Legacy photographic or industrial fitting.";
+    if(styleField.labels?.[0])styleField.labels[0].textContent=isExperimental()?"Legacy comparison style":"Style";
+  }
   $("#legacy-title").textContent=`Legacy ${config.style}`;
 }
 function setStatus(text,kind=""){$("#status").textContent=text;$("#status-dot").className=`status-dot ${kind}`;}
@@ -175,6 +178,7 @@ function finishWorker(state=workerState){
 }
 function stopWorker(){
   if(!workerState)return;
+  if(workerState.awaitingRetirement)return;
   // Firefox can crash if a worker is terminated inside native font or canvas
   // work. Fitting is still interrupted immediately; a native phase retires at
   // the next acknowledged boundary, with every stale result suppressed.
@@ -201,7 +205,7 @@ function makeWorker(id){
   if(worker)throw new Error("A previous conversion is still releasing its graphics resources");
   const url=URL.createObjectURL(new Blob([WORKER_SOURCE],{type:"text/javascript"}));let instance;
   try{instance=new Worker(url);}finally{URL.revokeObjectURL(url);}
-  const state={instance,id,phase:"paused",retiring:false};worker=instance;workerState=state;
+  const state={instance,id,phase:"paused",retiring:false,awaitingRetirement:false};worker=instance;workerState=state;
   workerStats.created++;workerStats.active++;workerStats.phase="paused";workerStats.maxActive=Math.max(workerStats.maxActive,workerStats.active);publishWorkerHealth();
   instance.onmessage=event=>handleWorkerMessage(event,state);
   instance.onerror=event=>{if(state!==workerState)return;finishWorker(state);if(id!==job)return;activePlan=null;setBusy(false);setStatus(`Conversion worker stopped: ${event.message||"unknown error"}`,"error");$("#progress").style.width="0";};
@@ -242,11 +246,19 @@ function handleWorkerMessage(event,state=workerState){
   if(!state||state!==workerState||message.id!==state.id){workerStats.staleIgnored++;publishWorkerHealth();return;}
   if(message.type==="checkpoint"){
     if(!["prepare","fit","render","complete"].includes(message.phase)||!Number.isSafeInteger(message.token))return;
-    if(state.retiring||message.id!==job){workerStats.staleIgnored++;finishWorker(state);return;}
+    if(state.retiring||message.id!==job){
+      workerStats.staleIgnored++;state.retiring=true;state.awaitingRetirement=true;state.phase="retiring";workerStats.retiring=1;workerStats.phase="retiring";publishWorkerHealth();
+      // Let convert unwind and close its transferred bitmap before termination.
+      state.instance.postMessage({id:message.id,type:"abort",phase:message.phase,token:message.token});return;
+    }
     // Set the phase before acknowledging: the worker cannot enter native work
     // before this message, and cannot cross a later boundary without another.
     state.phase=message.phase;workerStats.phase=message.phase;publishWorkerHealth();
     state.instance.postMessage({id:message.id,type:"continue",phase:message.phase,token:message.token});return;
+  }
+  if(message.type==="retired"){
+    if(!state.awaitingRetirement){workerStats.staleIgnored++;publishWorkerHealth();return;}
+    workerStats.retired++;finishWorker(state);return;
   }
   if(message.id!==job||state.retiring){
     workerStats.staleIgnored++;
@@ -323,6 +335,13 @@ function renderDiagnostics(){
   if(!diag){$("#diagnostics-summary").textContent="Legacy fitting · no neighbourhood refinement diagnostics.";return;}
   const energy=Array.isArray(diag.energy)?diag.energy:[],changed=Array.isArray(diag.changed)?diag.changed:[];
   $("#diagnostics-summary").textContent=`${diag.mode||config.synthesis?.mode||"Synthesis"} · ${diag.passesCompleted??changed.length} refinement passes · ${diag.candidatesPerCell??config.synthesis?.candidates??"?"} candidates/cell`;
+  const raster=diag.fontRaster,emptyFaces=raster?["left","right","top","bottom"].filter(face=>raster[face]===0):[];
+  if(emptyFaces.length){
+    const notice=document.createElement("p");notice.id="font-raster-notice";notice.dataset.emptyEdges=emptyFaces.join(",");
+    notice.textContent=`No glyph ink reaches the ${emptyFaces.join(", ")} cell ${emptyFaces.length===1?"edge":"edges"} with this font and vocabulary. Foreground strokes cannot join there. Try another font size, cell geometry or vocabulary.`;
+    if(raster.cellWidth===8&&raster.cellHeight===16&&[14,15].includes(raster.fontSize)&&currentCodes().includes(219))notice.textContent+=" For this bundled font in 8×16 cells, try Font size 16 and a matched legacy comparison.";
+    host.append(notice);
+  }
   if(energy.length){
     const title=document.createElement("p");title.textContent="Refinement objective is internal to this mode; a lower value alone does not establish artistic quality.";host.append(title);
     const table=document.createElement("table");table.innerHTML="<thead><tr><th>Stage</th><th>Objective</th><th>Cells changed</th></tr></thead>";

@@ -12,7 +12,7 @@ function harness(phase){
   const context=vm.createContext({queueMicrotask,$:()=>host,send:message=>sent.push(message),start:(id,override)=>started.push({id,override}),terminated});
   vm.runInContext(`
     let job=1,worker,workerState,pendingRun=null,decodingRun=null,activePlan=null;
-    const workerStats={created:1,terminated:0,active:1,maxActive:1,retiring:0,deferredCancellations:0,phase:${JSON.stringify(phase)},staleIgnored:0};
+    const workerStats={created:1,terminated:0,active:1,maxActive:1,retiring:0,retired:0,deferredCancellations:0,phase:${JSON.stringify(phase)},staleIgnored:0};
     worker={terminate(){terminated.push(job);},postMessage(message){send({...message,observedPhase:workerStats.phase});}};
     workerState={id:1,instance:worker,phase:${JSON.stringify(phase)},retiring:false};
     function convert(id,override){start(id,override);}
@@ -35,9 +35,14 @@ for(const phase of ["prepare","render"]){
     h.api.queue(3);h.api.queue(4);assert.equal(h.started.length,0);
     h.api.receive({id:1,type:"progress",value:.9});assert.equal(h.started.length,0);
     h.api.receive({id:1,type:"checkpoint",phase:phase==="prepare"?"fit":"complete",token:2});
+    assert.equal(h.terminated.length,0,"native cancellation must wait for ownership cleanup acknowledgement");
+    assert.equal(h.sent.length,1);assert.equal(h.sent[0].type,"abort");
+    h.api.cancel();h.api.queue(6);
+    assert.equal(h.terminated.length,0,"later cancellation must not bypass the pending cleanup");
+    h.api.receive({id:1,type:"retired"});
     await Promise.resolve();
-    assert.equal(h.terminated.length,1);assert.equal(h.sent.length,0,"retired native work must never enter another phase");
-    assert.deepEqual(h.started,[{id:4,override:false}]);assert.equal(h.api.stats().active,0);
+    assert.equal(h.terminated.length,1);assert.equal(h.sent.length,1,"retired native work must never enter another phase");
+    assert.deepEqual(h.started,[{id:6,override:false}]);assert.equal(h.api.stats().active,0);assert.equal(h.api.stats().retired,1);
   });
 }
 

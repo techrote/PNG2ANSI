@@ -157,6 +157,13 @@ colour error, direction, seams, glyph distribution, palette concentration,
 spatial residuals, latency, process RSS and the explicit work estimate. They
 are diagnostics, not a composite artistic score.
 
+The final curated campaign explicitly uses font size 16 in 8×16 cells for
+**both** original legacy and experimental fits. Native-mask inspection showed
+that the unchanged default size 14 leaves a blank bottom row, while size 16
+supports vertical joins and solid full blocks. Earlier qualification at
+default size 14 is retained separately. No existing profile or application
+default is reinterpreted by this study.
+
 ```sh
 python -m pip install -r scripts/qualification/requirements.txt
 python -m playwright install chromium firefox

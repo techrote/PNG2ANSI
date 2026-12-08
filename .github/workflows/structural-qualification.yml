@@ -35,6 +35,7 @@ jobs:
           python -m playwright install --with-deps chromium firefox
       - name: Recreate procedural sources and original standalone
         run: |
+          python tests/artwork_metrics_test.py
           python scripts/qualification/generate_fixtures.py
           git show 67ae97295ab9a9ab32fdee5410c2371e4b21ce87:PNG2ANSI-web.html > /tmp/PNG2ANSI-baseline.html
       - name: Exercise offline authoring in both real browsers
@@ -61,17 +62,23 @@ jobs:
         run: |
           python scripts/qualification/run_campaign.py --output evidence/structural-synthesis-002/firefox --browser firefox --repeat 2
           python scripts/qualification/compare_legacy.py evidence/structural-synthesis-002/baseline-firefox evidence/structural-synthesis-002/firefox
+      - name: Measure the production computational envelope in both browsers
+        id: envelope
+        continue-on-error: true
+        run: python scripts/qualification/run_envelope.py --html PNG2ANSI-web.html --output evidence/structural-synthesis-002/envelope --browser both
       - name: Require all independent qualification stages
         if: always()
         env:
-          OUTCOMES: ${{ steps.interaction.outcome }} ${{ steps.baseline_chromium.outcome }} ${{ steps.campaign_chromium.outcome }} ${{ steps.baseline_firefox.outcome }} ${{ steps.campaign_firefox.outcome }}
+          OUTCOMES: ${{ steps.interaction.outcome }} ${{ steps.baseline_chromium.outcome }} ${{ steps.campaign_chromium.outcome }} ${{ steps.baseline_firefox.outcome }} ${{ steps.campaign_firefox.outcome }} ${{ steps.envelope.outcome }}
         run: |
           for outcome in $OUTCOMES; do
             if [ "$outcome" != success ]; then exit 1; fi
           done
       - name: Build gallery and source identity manifest
         if: always()
-        run: python scripts/qualification/build_gallery.py --workflow-status '${{ job.status }}'
+        run: |
+          python scripts/qualification/summarize_campaign.py
+          python scripts/qualification/build_gallery.py --workflow-status '${{ job.status }}'
       - name: Upload reviewable evaluator and evidence
         if: always()
         uses: actions/upload-artifact@v4

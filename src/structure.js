@@ -38,7 +38,7 @@
     // 111 cell floats, one region index, region RGB sums/counts; descriptors
     // have 65 floats + three uint16 fields per glyph, plus one flood-fill queue.
     // Count aliases only once. Inputs and caller-owned masks are not included.
-    const analysisBytes = 48 * g.pixels + 448 * g.cells + 16 * regions + 512;
+    const analysisBytes = 48 * g.pixels + 448 * g.cells + 16 * regions + 128 * 4 + BINS * 4;
     const descriptorBytes = glyphCount * (66 * 4 + 3 * 2) + g.cw * g.ch * 3;
     const analysisWork = g.pixels * 120 + g.cells * (16 * (g.sw + g.sh) + 200) + regions * 20;
     const descriptorWork = glyphCount * (g.cw * g.ch * 46 + g.sw * g.sh * 6 + 384);
