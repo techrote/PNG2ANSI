@@ -27,11 +27,13 @@ test("ordinary numeric parameters remain alongside explicit experimental control
  assert.match(app,/PNG2ANSI\.validateConfig\(candidate\)/);assert.match(app,/schema_version===3/);
 });
 test("worker protocol retains termination, job fencing and sum-budgeted comparison",()=>{
- assert.match(app,/worker\.terminate\(\)/);assert.match(app,/if\(message\.id!==job\)/);
- assert.match(app,/timer=setTimeout\(\(\)=>convert\(id,override\),240\)/);
+ assert.match(app,/state\.instance\.terminate\(\)/);assert.match(app,/message\.id!==job/);
+ assert.match(app,/pendingRun=\{id,override\};startQueuedConversion\(\);\},240\)/);
+ assert.match(app,/workerState\.phase==="prepare"\|\|workerState\.phase==="render"/);
+ assert.match(worker,/checkpoint:phase=>checkpoint\(id,phase\)/);
  assert.match(worker,/if\(id!==latest\)return/);assert.match(worker,/primaryUnits\+legacyUnits/);
  assert.match(worker,/totalUnits>maxWorkUnits/);assert.match(worker,/validateMemory/);
- assert.match(worker,/finally\{bitmap\?\.close\(\);\}/);
+ assert.match(worker,/finally\{closeBitmap\(\);\}/);
  for(const field of ["sourceRequest","profileRequest","referenceCounts"])assert.ok(app.includes(field));
  assert.match(worker,/referenceCounts/);
 });

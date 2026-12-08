@@ -39,7 +39,7 @@
     const search=G<=COARSE_SHORTLIST?C*fullPerCell:C*coarsePerCell+fullQuota*Math.max(0,fullPerCell-coarsePerCell);
     const work={
       structure:structure.workUnits,
-      target:P*12+C*EDGE_VALUES*2,
+      target:P*12+C*6*(c.sample_width+c.sample_height+8),
       palette:P*16*3+regions*(16*16*(s.palette_size+1)+4*20),
       multiscale:P*6+G*N*2+C*Math.ceil(Math.log2(Math.max(2,C))),
       search,
@@ -129,7 +129,7 @@
       allowed.push(first);for(let p=0;p<16;p++)remaining[p]=matrix[p][first];
       while(allowed.length<s.palette_size){let next=-1,gain=-1;
         for(let k=0;k<16;k++){if(allowed.includes(k))continue;let reduction=0;for(let p=0;p<16;p++)reduction+=blended[region*16+p]*Math.max(0,remaining[p]-matrix[p][k]);if(reduction>gain){gain=reduction;next=k;}}
-        if(next<0)break;allowed.push(next);for(let p=0;p<16;p++)remaining[p]=Math.min(remaining[p],matrix[p][next]);
+        if(next<0||gain<=1e-12)break;allowed.push(next);for(let p=0;p<16;p++)remaining[p]=Math.min(remaining[p],matrix[p][next]);
       }
       allowed.sort((a,b)=>a-b);palettes.push(allowed);
     }
@@ -137,17 +137,22 @@
   }
   function targetFeatures(target,config) {
     const c=config.canvas,W=c.columns*c.sample_width,C=c.columns*c.rows,means=new Float32Array(C*3),edges=new Float32Array(C*EDGE_VALUES);
-    const read=(cx,cy,x,y,k)=>{
-      const xx=clamp(x,0,c.sample_width-1),yy=clamp(y,0,c.sample_height-1),x0=Math.floor(xx),y0=Math.floor(yy),x1=Math.min(x0+1,c.sample_width-1),y1=Math.min(y0+1,c.sample_height-1),fx=xx-x0,fy=yy-y0;
-      const a=target[((cy*c.sample_height+y0)*W+cx*c.sample_width+x0)*3+k],b=target[((cy*c.sample_height+y0)*W+cx*c.sample_width+x1)*3+k],d=target[((cy*c.sample_height+y1)*W+cx*c.sample_width+x0)*3+k],e=target[((cy*c.sample_height+y1)*W+cx*c.sample_width+x1)*3+k];
-      return(a*(1-fx)+b*fx)*(1-fy)+(d*(1-fx)+e*fx)*fy;
+    // Same fractional face-bin integration as the glyph descriptors. Sampling
+    // only bin centres aliases thin border patterns when samples exceed four.
+    const read=(cx,cy,side,bin,k)=>{
+      const length=side<2?c.sample_height:c.sample_width,start=bin*length/4,end=(bin+1)*length/4;let total=0;
+      for(let i=Math.floor(start);i<Math.ceil(end);i++){
+        const weight=Math.min(end,i+1)-Math.max(start,i),x=side===0?0:side===1?c.sample_width-1:i,y=side===2?0:side===3?c.sample_height-1:i;
+        total+=target[((cy*c.sample_height+y)*W+cx*c.sample_width+x)*3+k]*weight;
+      }
+      return total/(end-start);
     };
     for(let cell=0;cell<C;cell++){
       const cx=cell%c.columns,cy=Math.floor(cell/c.columns),N=c.sample_width*c.sample_height;
       for(let y=0;y<c.sample_height;y++)for(let x=0;x<c.sample_width;x++){const at=((cy*c.sample_height+y)*W+cx*c.sample_width+x)*3;for(let k=0;k<3;k++)means[cell*3+k]+=target[at+k]/N;}
       for(let bin=0;bin<4;bin++)for(let k=0;k<3;k++){
-        const y=(bin+.5)*c.sample_height/4-.5,x=(bin+.5)*c.sample_width/4-.5,at=cell*EDGE_VALUES+bin*3+k;
-        edges[at]=read(cx,cy,0,y,k);edges[at+12]=read(cx,cy,c.sample_width-1,y,k);edges[at+24]=read(cx,cy,x,0,k);edges[at+36]=read(cx,cy,x,c.sample_height-1,k);
+        const at=cell*EDGE_VALUES+bin*3+k;
+        edges[at]=read(cx,cy,0,bin,k);edges[at+12]=read(cx,cy,1,bin,k);edges[at+24]=read(cx,cy,2,bin,k);edges[at+36]=read(cx,cy,3,bin,k);
       }
     }
     return{means,edges};
@@ -203,9 +208,9 @@
     if(weights&&weights.length===G){let total=0;for(const w of weights){if(!Number.isFinite(w)||w<0)throw new Error("Reference weights must be finite non-negative counts");total+=w;}if(!Number.isFinite(total))throw new Error("Reference weight sum must be finite");if(total>0)for(let g=0;g<G;g++)prior[g]=-s.reference_bias*.0012*Math.log1p(weights[g]*G/total);}
     let evaluatedCandidates=0,pairEvaluations=0,sampleDotProducts=0,dense=0,empty=0,horizontal=0,vertical=0;
     for(let g=1;g<G;g++){
-      if(lowMean[g]>lowMean[dense])dense=g;if(lowMean[g]<lowMean[empty])empty=g;
-      if(descriptors.orientation[g*2]*descriptors.coherence[g]>descriptors.orientation[horizontal*2]*descriptors.coherence[horizontal])horizontal=g;
-      if(-descriptors.orientation[g*2]*descriptors.coherence[g]>-descriptors.orientation[vertical*2]*descriptors.coherence[vertical])vertical=g;
+      if(lowMean[g]>lowMean[dense]||(lowMean[g]===lowMean[dense]&&masks.codes[g]<masks.codes[dense]))dense=g;if(lowMean[g]<lowMean[empty]||(lowMean[g]===lowMean[empty]&&masks.codes[g]<masks.codes[empty]))empty=g;
+      const h=descriptors.orientation[g*2]*descriptors.coherence[g],oldH=descriptors.orientation[horizontal*2]*descriptors.coherence[horizontal];if(h>oldH||(h===oldH&&masks.codes[g]<masks.codes[horizontal]))horizontal=g;
+      const v=-descriptors.orientation[g*2]*descriptors.coherence[g],oldV=-descriptors.orientation[vertical*2]*descriptors.coherence[vertical];if(v>oldV||(v===oldV&&masks.codes[g]<masks.codes[vertical]))vertical=g;
     }
     const anchors=[...new Set([empty,dense,horizontal,vertical])],qmax=Math.min(SHORTLIST,G),dot=new Float64Array(G*3),seedFg=new Float64Array(G*3),seedBg=new Float64Array(G*3),shapePenalty=new Float64Array(G),coarseScores=new Float64Array(G),sample=new Float32Array(N*3),basePhoto=model.target==="photo"?1.3:1;
     const poolInsert=(cell,g,fi,bi,score)=>{

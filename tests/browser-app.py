@@ -23,6 +23,9 @@ from pathlib import Path
 from PIL import Image
 from playwright.sync_api import sync_playwright
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts" / "qualification"))
+from offline_browser import launch_options
+
 
 def digest(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
@@ -153,10 +156,9 @@ def run_browser(playwright, name: str, executable: str | None, artifact: Path, o
 
     try:
         with case("real browser launch and network-disabled file loading") as entry:
-            options = {"headless": True}
-            if executable:
-                options["executable_path"] = executable
+            options = launch_options(name, executable)
             browser = getattr(playwright, name).launch(**options)
+            report["launch_protection"] = {"proxy": options.get("proxy"), "browser_service_networking_disabled": True}
             report["version"] = browser.version
             context = browser.new_context(viewport={"width": 1600, "height": 1100}, accept_downloads=True)
             context.set_offline(True)
@@ -224,6 +226,14 @@ def run_browser(playwright, name: str, executable: str | None, artifact: Path, o
             page.locator("#field-synthesis-texture-value").press("Enter")
             assert page.evaluate("window.__PNG2ANSI_TEST__.config.synthesis.texture") == 0.27
             assert page.locator("#field-synthesis-texture-value").input_value() == "0.27"
+            clipped = page.evaluate("""() => {
+              const ctx=document.createElement('canvas').getContext('2d');
+              return [...document.querySelectorAll('input[type=number]')].filter(input=>input.offsetParent!==null).filter(input=>{
+                const style=getComputedStyle(input);ctx.font=style.fontSize+' '+style.fontFamily;
+                return input.getBoundingClientRect().width<ctx.measureText(input.value).width+24;
+              }).map(input=>({id:input.id,value:input.value,width:input.getBoundingClientRect().width}));
+            }""")
+            assert not clipped, f"Numeric value clipped by spinner gutter: {clipped}"
             page.locator("#run-conversion").click()
             wait_ready(page)
 
@@ -330,6 +340,16 @@ def run_browser(playwright, name: str, executable: str | None, artifact: Path, o
                 wait_ready(page)
                 assert page.evaluate("window.__PNG2ANSI_TEST__.sourceName") == f"format.{extension}"
 
+        with case("large JPEG metadata is bounded and dimensions are checked before decoding"):
+            image = Image.new("RGB", (96, 64), (120, 180, 80))
+            buffer = io.BytesIO();image.save(buffer, format="JPEG")
+            plain = buffer.getvalue()
+            padded = plain[:2] + (b"\xff\xe2" + struct.pack(">H", 60002) + b"\x00" * 60000) * 6 + plain[2:]
+            checked = page.evaluate("""async encoded => {const raw=atob(encoded),bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));return inspectImageHeader(new File([bytes],'metadata.jpg'));}""", base64.b64encode(padded).decode())
+            assert (checked["width"], checked["height"]) == (96, 64)
+            page.locator("#source-file").set_input_files({"name": "metadata.jpg", "mimeType": "image/jpeg", "buffer": padded})
+            wait_ready(page)
+
         with case("reference vocabulary restriction and actual frequency metadata"):
             reference = b"\x1b[1;36;40m" + bytes([32, 176, 177, 178, 179, 196, 196, 196, 218, 191, 192, 217]) + b"\x1b[0m"
             page.locator("#reference-files").set_input_files({"name": "shapes.ans", "mimeType": "application/octet-stream", "buffer": reference})
@@ -374,14 +394,14 @@ def run_browser(playwright, name: str, executable: str | None, artifact: Path, o
             upload_profile(page, saved)
             wait_ready(page)
 
-        with case("cancellation stops an active expensive worker and prevents late publication") as entry:
+        with case("cancellation immediately stops expensive fitting and prevents late publication") as entry:
             saved = page.evaluate("window.__PNG2ANSI_TEST__.config")
             heavy = json.loads(json.dumps(saved))
             heavy["canvas"].update(columns=64, rows=32, sample_width=16, sample_height=32)
             heavy["synthesis"].update(passes=6, candidates=12)
             page.locator("#max-work-units").fill("9007199254740991");page.locator("#max-work-units").press("Enter")
             upload_profile(page, heavy)
-            wait_condition(page, "window.__PNG2ANSI_TEST__.workerStats.active===1", polling=5)
+            wait_condition(page, "window.__PNG2ANSI_TEST__.workerStats.phase==='fit'", timeout=60000, polling=5)
             old_completed = page.evaluate("window.__PNG2ANSI_TEST__.workerStats.completed")
             page.locator("#cancel-conversion").evaluate("button=>button.click()")
             assert page.evaluate("window.__PNG2ANSI_TEST__.workerStats.active") == 0
@@ -389,6 +409,37 @@ def run_browser(playwright, name: str, executable: str | None, artifact: Path, o
             page.wait_for_timeout(400)
             assert page.evaluate("window.__PNG2ANSI_TEST__.workerStats.completed") == old_completed
             entry["worker_stats"] = page.evaluate("window.__PNG2ANSI_TEST__.workerStats")
+            page.locator("#max-work-units").fill("125000000");page.locator("#max-work-units").press("Enter")
+            upload_profile(page, saved)
+            wait_ready(page)
+
+        with case("repeated cancellation during native preparation retires safely without overlap") as entry:
+            saved = page.evaluate("window.__PNG2ANSI_TEST__.config")
+            heavy = json.loads(json.dumps(saved))
+            heavy["canvas"].update(columns=64, rows=32, sample_width=16, sample_height=32)
+            heavy["synthesis"].update(passes=6, candidates=12)
+            page.locator("#max-work-units").fill("9007199254740991");page.locator("#max-work-units").press("Enter")
+            upload_profile(page, heavy)
+            entry["retirements"] = []
+            before_completed = page.evaluate("window.__PNG2ANSI_TEST__.workerStats.completed")
+            for iteration in range(12):
+                if iteration:
+                    page.locator("#run-conversion").click()
+                stats = wait_condition(page, """() => {
+                  const api=window.__PNG2ANSI_TEST__;
+                  if(api.workerStats.phase!=='prepare')return null;
+                  document.querySelector('#cancel-conversion').click();return api.workerStats;
+                }""", timeout=60000, polling=5)
+                assert stats["active"] == 1 and stats["retiring"] == 1
+                assert page.locator("#cancel-conversion").is_disabled()
+                assert page.evaluate("window.__PNG2ANSI_TEST__.result") is None
+                start = time.perf_counter()
+                wait_condition(page, "window.__PNG2ANSI_TEST__.workerStats.active===0", timeout=60000, polling=10)
+                entry["retirements"].append({"iteration": iteration, "milliseconds": round((time.perf_counter()-start)*1000, 2)})
+                assert page.evaluate("window.__PNG2ANSI_TEST__.workerStats.completed") == before_completed
+            stats = page.evaluate("window.__PNG2ANSI_TEST__.workerStats")
+            assert stats["maxActive"] == 1 and stats["created"] == stats["terminated"]
+            entry["worker_stats"] = stats
             page.locator("#max-work-units").fill("125000000");page.locator("#max-work-units").press("Enter")
             upload_profile(page, saved)
             wait_ready(page)

@@ -99,8 +99,8 @@ budgets decoding, preprocessing, raster masks, preview and export. Regional
 JavaScript arrays and sorting indices are included conservatively.
 
 With the recovered structure/core implementations, default 80×40 / 4×8 /
-224-mask synthesis was evaluated in the available V8 runtime at 98,382,920
-units; the complete parent-pipeline estimate was 105,913,416. The unchanged
+224-mask synthesis was evaluated in the available V8 runtime at 98,459,720
+units; the complete parent-pipeline estimate was 105,990,216. The unchanged
 default ceiling remains 125,000,000. These are deterministic estimates,
 not measured latency or peak process memory.
 
@@ -129,3 +129,25 @@ The report records hashes of both source modules. The research harness changes
 only coarse-candidate selection in an in-memory reference copy, never the
 production source or its safety policy. The recovered implementation was also
 rerun under Node; its 1,280 compared cells and work ratio matched the V8 run.
+
+## Adversarial follow-up corrections
+
+Geometry-anchor ties now use actual CP437 bytes rather than mask enumeration
+order. Reversing a 96-mask vocabulary without reference weights previously
+changed 14–26 of 128 cells across twelve synthetic probes. The corrected first
+six probes produced zero changed cells; the committed regression checks two
+different synthesis objectives. Explicit reference counts remain the sole
+frequency prior inside the synthesis engine.
+
+Target boundary bins now use the same fractional face integration as glyph
+descriptors. Sampling only bin centres had aliased fine contrast when a bin
+covered more than two source samples. An exact-cell 8×16-sample fixture changed
+56 of 128 cells with the old boundary features (RGB RMSE 53.93); the corrected
+fit preserved all cells with zero reconstruction error. The default 4×8 sample
+grid uses mathematically equivalent bins. The additional integration work is
+included in the estimate rather than hidden.
+
+All fourteen synthesis tests passed in the available V8 runtime after these
+corrections, and each new regression also passed under Node. The previous
+twelve-test complete Node suite had passed before these two focused changes.
+Repository CI should rerun the full current suite for admission.

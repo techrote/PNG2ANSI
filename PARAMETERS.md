@@ -1,9 +1,52 @@
 # PNG2ANSI parameters
 
-Schema version 2 is shared with PNG2ANSI-web. JSON names appear below; CLI
+Schema version 2 is shared with pyANSI. JSON names appear below; pyANSI CLI
 flags replace underscores with hyphens. Configuration precedence is defaults,
 migrated JSON, then CLI. Version 1 profiles are accepted and gain the new
 Derez/NL defaults automatically.
+
+Experimental web synthesis requires explicit `schema_version: 3` and adds the
+`synthesis` object below. Version 1/2 profiles keep their legacy meaning and
+reject experimental settings. pyANSI does not implement version 3. All common
+canvas, vocabulary, Derez and image values retain their meanings; `style`,
+`fit` and `industrial` remain available for matched legacy comparison.
+
+## Experimental synthesis
+
+Choose **Structural synthesis** in the application to expose these controls.
+Each has a direct numeric input; integer settings cannot acquire fractional
+values from imported JSON. Defaults belong to the new explicit engine only.
+
+| Setting | Default | Range / values | Mechanism and visual effect | Cost / interaction |
+| --- | ---: | --- | --- | --- |
+| `synthesis.mode` | `structural` | eight modes below | Changes target construction and objective weights. | Same bounded search framework; not a cosmetic label. |
+| `synthesis.structure` | 0.75 | 0–2 | Weights meaningful shape, contour and directional evidence. | Stronger values can sacrifice tone fidelity for structure. |
+| `synthesis.coherence` | 0.55 | 0–2 | Couples neighbours through source-relative rendered boundaries and colour residuals. | Refinement needs passes above zero; does not force genuine source boundaries flat. |
+| `synthesis.abstraction` | 0.30 | 0–1 | Simplifies low-frequency planes and suppresses excess detail according to the selected mode. | High values deliberately discard source texture. |
+| `synthesis.continuity` | 0.65 | 0–2 | Strengthens directional and boundary agreement across cells. | Actual masks and cell aspect determine compatibility. |
+| `synthesis.palette_size` | 8 | 2–16, integer | Maximum classic colours allowed within a region. | A legal background is included in the budget; different regions may use different colours. |
+| `synthesis.texture` | 0.25 | 0–1 | Controls retention of fine residual texture and discourages unsupported glyph complexity. | Start low for outlines and raise only where the material benefits. |
+| `synthesis.detail` | 1 | 0–2 | Gives salient or subgrid detail more candidate search. | Full-resolution fallback is capped at `floor(cells × min(0.5, detail × 0.25))`. |
+| `synthesis.passes` | 2 | 0–6, integer | Alternating coordinate-descent sweeps over the fixed neighbourhood objective. | Zero exposes independent initial choices; stationary refinement stops early. Every permitted pass is budgeted. |
+| `synthesis.candidates` | 6 | 2–12, integer | Bounded glyph/colour alternatives retained per cell. | Larger pools increase refinement work and memory; global optimum is not guaranteed. |
+| `synthesis.region_size` | 6 | 2–16, integer | Region side length in character cells for palette selection. | Small regions adapt colour locally; large regions encourage broader restraint. |
+| `synthesis.reference_bias` | 0.10 | 0–1 | Weak logarithmic prior from actual local reference glyph counts. | Inert without references; cannot add a glyph outside their vocabulary or copy composition. |
+
+| Mode | Target and objective emphasis |
+| --- | --- |
+| `structural` | Edge-preserving volume with moderate line and neighbour coherence. |
+| `mechanical-ink` | Sparse edge/accent ink on black, with restrained surface texture. |
+| `architecture` | Stronger directional linework with a faint hierarchy of planes. |
+| `bbs-illustration` | Tonal bands, contour accents and regional colour consistency. |
+| `organic` | Smooth volume, soft structural accents and less axial preference. |
+| `silhouette` | Image-derived Otsu threshold, compressed chroma and binary region emphasis. |
+| `restrained-photo` | Gentler simplification and stronger reconstruction weighting. |
+| `geometric` | Quantised planes and cell-scale simplification with strong region objectives. |
+
+Font masks are deduplicated by the established renderer. The synthesis engine
+uses the retained real masks and cannot recover detail absent from them. It
+does not assume box-drawing characters always meet the cell edge. Optimizer
+energy is only comparable between passes of one fixed configuration.
 
 ## Top level and canvas
 
@@ -26,20 +69,32 @@ reduce canvas size, sampling, vocabulary, or photographic candidates.
 
 ## Web-only runtime controls
 
-These controls manage browser execution and are deliberately excluded from the
-versioned JSON profile, so imported and exported profiles remain portable to
-pyANSI.
+These controls manage browser execution and are excluded from both profile
+versions. Legacy version 2 profiles remain portable to pyANSI; experimental
+version 3 profiles require this web implementation.
 
 | Control | Default | Range / values | Effect | Important interactions |
 | --- | ---: | --- | --- | --- |
 | Theme | `cyber-fab` | industrial-chase, magical-forest, spectral-gremlin, cyber-fab, basic-bios | Changes interface colours, grids, borders, and ANSI-art ornament only. | Stored in local browser storage; never changes fitting or output. |
 | Max work units | 125,000,000 | 1–9,007,199,254,740,991 | Sets the automatic conversion safety ceiling. | Stored locally. Lower values reject more configurations; raising it may allow lengthy jobs. |
 | GO / OVERRIDE | off | one-shot button | Starts the current conversion without comparing its estimate to the ceiling. | Deliberately red. It does not disable cancellation or stale-job rejection, and any subsequent edit uses the ceiling normally. |
+| Compare legacy | off | checkbox | Runs the current experimental configuration and its matched legacy configuration sequentially. | Both work estimates are summed before a worker starts; retained result memory is also charged. |
+| Inspection | result | edges, glyph boundaries, cell colours, regional palettes, refinement changes | Explains source structure and selected cells at native or enlarged scale. | Does not change ANSI or PNG exports; refinement changes are cumulative over all completed passes. |
 
 The estimate is deterministic, based on canvas cells, sample grid, glyph count,
-style, and candidate counts. It predicts fitting work rather than wall-clock
-seconds. Override only when the current browser tab can be left busy; extremely
-large conversions may exhaust memory or become temporarily unresponsive.
+style, and candidate counts. The legacy formula is unchanged. The experimental
+formula adds source analysis, target/palette construction, bounded multiscale
+search, refinement, preprocessing and rendering. It predicts scalar work
+rather than wall-clock seconds. Default experimental 80×40 full-vocabulary
+work remains below 125 million units; deeper or combined comparisons can
+exceed it and are blocked until their settings or explicit limit change.
+
+The full pipeline separately rejects managed-allocation estimates above
+512 MiB; analysis and synthesis each impose their own 256 MiB bound. Source
+images are limited to 16,777,216 pixels and source files to 64 MiB. No work
+override bypasses these limits. The allocation estimate includes source,
+mask/cache, preprocessing, candidate and export allowances, but it does not
+claim to measure or cap the browser process's total RSS.
 
 ## Derez and NL Filter
 

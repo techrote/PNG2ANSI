@@ -15,6 +15,7 @@ test("v3 is explicit, v1/v2 remain portable, unknown experimental settings fail"
  assert.throws(()=>api.configFrom({schema_version:3,synthesis:{future_knob:1}}),/unknown configuration key/);
  assert.throws(()=>api.configFrom({schema_version:3,synthesis:{mode:"unimplemented"}}),/mode/);
  assert.throws(()=>api.configFrom(JSON.parse('{"__proto__":{"polluted":true}}')),/unknown configuration key/);
+ for(const bad of ['{"canvas":{"constructor":1}}','{"synthesis":{"toString":1},"schema_version":3}','{"synthesis":{"__proto__":{"polluted":true}},"schema_version":3}'])assert.throws(()=>api.configFrom(JSON.parse(bad)),/unknown configuration key/);
  assert.equal({}.polluted,undefined);
  const experimental=api.experimentalConfig(old);assert.equal(experimental.schema_version,3);
  assert.deepEqual(plain(api.legacyConfig(experimental)),plain(old));

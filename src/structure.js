@@ -39,9 +39,9 @@
     // have 65 floats + three uint16 fields per glyph, plus one flood-fill queue.
     // Count aliases only once. Inputs and caller-owned masks are not included.
     const analysisBytes = 48 * g.pixels + 448 * g.cells + 16 * regions + 512;
-    const descriptorBytes = glyphCount * (65 * 4 + 3 * 2) + g.cw * g.ch * 3;
+    const descriptorBytes = glyphCount * (66 * 4 + 3 * 2) + g.cw * g.ch * 3;
     const analysisWork = g.pixels * 120 + g.cells * (16 * (g.sw + g.sh) + 200) + regions * 20;
-    const descriptorWork = glyphCount * (g.cw * g.ch * 44 + g.sw * g.sh * 6 + 384);
+    const descriptorWork = glyphCount * (g.cw * g.ch * 46 + g.sw * g.sh * 6 + 384);
     return { workUnits: Math.ceil(analysisWork + descriptorWork),
       memoryBytes: Math.ceil(analysisBytes + descriptorBytes), analysisBytes,
       descriptorBytes, analysisWork, descriptorWork };
@@ -123,7 +123,7 @@
     const seenCodes = new Set();
     const f = length => new Float32Array(length);
     const result = { count, bins: BINS, sides: SIDES, codes: Uint16Array.from(masks.codes),
-      coverage: f(count), hiCoverage: f(count), lowSum: f(count), energy: f(count), variance: f(count),
+      coverage: f(count), hiCoverage: f(count), hiVariance: f(count), lowSum: f(count), energy: f(count), variance: f(count),
       complexity: f(count), orientation: f(count * 2), coherence: f(count), direction: f(count * 4),
       edges: f(count * 16), ports: f(count * 16), quadrants: f(count * 4),
       centroid: f(count * 2), moments: f(count * 3), symmetry: f(count * 2),
@@ -142,7 +142,7 @@
       }
       result.lowSum[glyph] = sum; result.coverage[glyph] = sum / n;
       result.energy[glyph] = square; result.variance[glyph] = Math.max(0, square / n - (sum / n) ** 2);
-      let total = 0, mx = 0, my = 0, mxx = 0, mxy = 0, myy = 0;
+      let total = 0, hiSquare = 0, mx = 0, my = 0, mxx = 0, mxy = 0, myy = 0;
       let xx = 0, xy = 0, yy = 0, variation = 0, symX = 0, symY = 0, directionTotal = 0;
       const quadrantWeights = [0, 0, 0, 0];
       for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
@@ -159,7 +159,7 @@
         if (y) variation += Math.abs(value - up);
         symX += Math.abs(value - hi[y * width + width - 1 - x]);
         symY += Math.abs(value - hi[(height - 1 - y) * width + x]);
-        total += value; mx += (x + .5) * value; my += (y + .5) * value;
+        total += value; hiSquare += value * value; mx += (x + .5) * value; my += (y + .5) * value;
         mxx += (x + .5) ** 2 * value; mxy += (x + .5) * (y + .5) * value; myy += (y + .5) ** 2 * value;
         const q = (x + .5 >= width / 2 ? 1 : 0) + (y + .5 >= height / 2 ? 2 : 0);
         result.quadrants[glyph * 4 + q] += value; quadrantWeights[q]++;
@@ -168,6 +168,7 @@
       result.orientation[glyph * 2] = direction[0]; result.orientation[glyph * 2 + 1] = direction[1]; result.coherence[glyph] = direction[2];
       if (directionTotal) for (let i = 0; i < 4; i++) result.direction[glyph * 4 + i] /= directionTotal;
       result.hiCoverage[glyph] = total / hi.length;
+      result.hiVariance[glyph] = Math.max(0, hiSquare / hi.length - (total / hi.length) ** 2);
       const [components, holes] = topology(hi, width, height, visited, queue);
       result.components[glyph] = components; result.holes[glyph] = holes;
       result.complexity[glyph] = clamp(2 * variation / hi.length + Math.max(0, components - 1) * .04 + holes * .015);

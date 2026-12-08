@@ -32,7 +32,7 @@ for(const name of ["structure","synthesis"])vm.runInContext(await readFile(new U
   test("reference vocabulary and regional classic-colour budgets cannot be escaped",()=>{
     const c=config({palette_size:3,passes:3}),all=masks(),subset={codes:[all.codes[5],all.codes[8]],low:[all.low[5],all.low[8]],hi:[all.hi[5],all.hi[8]]},r=run(fixture(c),subset,c,{inspect:true});
     assert.ok([...r.chosen].every(i=>i===0||i===1));assert.ok([...r.fg].every(i=>i<16));assert.ok([...r.bg].every(i=>i<8));
-    for(let cell=0;cell<128;cell++){const allowed=r.diagnostics.regionPalettes[r.inspection.regionIndex[cell]];assert.equal(allowed.length,3);assert.ok(allowed.includes(r.fg[cell]));assert.ok(allowed.includes(r.bg[cell]));}
+    for(let cell=0;cell<128;cell++){const allowed=r.diagnostics.regionPalettes[r.inspection.regionIndex[cell]];assert.ok(allowed.length>=1&&allowed.length<=3);assert.ok(allowed.includes(r.fg[cell]));assert.ok(allowed.includes(r.bg[cell]));}
   });
   test("coordinate descent lowers one fixed objective and reproduces exactly",()=>{
     const c=config({passes:6,coherence:1.7,continuity:1.5,texture:.1}),m=masks(),s=fixture(c),a=run(s,m,c,{inspect:true}),b=run(s,m,c);
@@ -82,5 +82,35 @@ for(const name of ["structure","synthesis"])vm.runInContext(await readFile(new U
     // The only allowed diagonal does not match vertical source bands. A visible
     // chromatic structural mismatch must cost something despite tiny luma contrast.
     assert.ok(weighted.diagnostics.finalEnergy-unweighted.diagnostics.finalEnergy>.01);
+  });
+
+  test("permuting a vocabulary cannot become an unrequested reference-frequency prior",()=>{
+    for(let caseNo=0;caseNo<2;caseNo++){
+      let seed=921+caseNo;const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+      const hi=Array.from({length:96},(_,g)=>Float32Array.from({length:32},(_,i)=>g<12?(i%4<g%4||Math.floor(i/4)%4===Math.floor(g/4)?1:0):random()<.4?1:0)),m={codes:Array.from({length:96},(_,g)=>32+g),hi,low:hi.map(x=>new Float32Array(x))};
+      const order=Array.from({length:96},(_,i)=>95-i),reverse={codes:order.map(i=>m.codes[i]),hi:order.map(i=>m.hi[i]),low:order.map(i=>m.low[i])},c=config({mode:caseNo?"structural":"restrained-photo",abstraction:.1,passes:2});
+      const s=source(c,(x,y)=>{const fg=palette[((Math.floor(x/13)+Math.floor(y/11)+caseNo)%3)*3+1];return fg.map(v=>v*(.2+.8*(x%9<3||y%11<3?1:.1))+random()*15);}),a=run(s,m,c),b=run(s,reverse,c);
+      assert.deepEqual([...a.chosen].map(g=>m.codes[g]),[...b.chosen].map(g=>reverse.codes[g]));
+      assert.deepEqual([...a.fg],[...b.fg]);assert.deepEqual([...a.bg],[...b.bg]);
+    }
+  });
+
+  test("high-resolution boundary bins preserve exact fine contrast across cells",()=>{
+    const hi=Array.from({length:5},(_,g)=>Float32Array.from({length:128},(_,i)=>{const x=i%8,y=Math.floor(i/8);return g===0?0:g===1?1:(x===0||x===7)?g===2?[1,0,0,1][y%4]:g===3?[0,1,1,0][y%4]:1:0;})),m={codes:[32,219,65,66,179],hi,low:hi.map(x=>new Float32Array(x))};
+    const c=config({structure:0,coherence:0,continuity:2,abstraction:0,texture:1,palette_size:16,passes:4,reference_bias:0});
+    Object.assign(c.canvas,{cell_width:8,cell_height:16,sample_width:8,sample_height:16});
+    const s=source(c,(x,y)=>{const g=2+Math.floor(x/8)%2,mask=hi[g][(y%16)*8+x%8];return palette[0].map((v,k)=>v+mask*(palette[15][k]-v));}),result=run(s,m,c);
+    assert.deepEqual([...result.chosen],Array.from({length:128},(_,i)=>2+i%2));
+    assert.ok([...result.fg].every(x=>x===15));assert.ok([...result.bg].every(x=>x===0));
+    assert.ok(result.diagnostics.energy.every(x=>x<1e-10));
+  });
+
+  test("regional palette cap does not invent unsupported hues in quiet dark fields",()=>{
+    const c=config({palette_size:8}),m=masks(),flat=run(source(c,()=>[23,26,32]),m,c);
+    assert.ok(flat.diagnostics.regionPalettes.every(p=>p.length===1&&p[0]===0));
+    assert.ok([...flat.fg].every(v=>v===0)&&[...flat.bg].every(v=>v===0));
+    const line=run(source(c,(x)=>x===17?palette[14]:[23,26,32]),m,c);
+    assert.ok([...line.fg].some(v=>v===6||v===14),"A real saturated line must still gain a regional colour");
+    assert.ok(line.diagnostics.regionPalettes.every(p=>p.length<=8));
   });
 })({api:box.PNG2ANSISynthesis,assert,test});

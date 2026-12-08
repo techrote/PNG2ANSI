@@ -1,6 +1,6 @@
 {
   "environment": "Node v24.22.3, pure JS; no browser rasterizer",
-  "sourceSha256": "fc19037f5ba1341865b9173e0eb72b76db99ba4a7110f3d10782b2fd0ead5787",
+  "sourceSha256": "efb240e5273af1eace2b1ca858b3380b7d660a7ee0848325060b3b3573a3097e",
   "structureSha256": "50d2c16d5c3abe4b2241d611f779e7ac6d0b6def9532c61d4d7c246f7b45a479",
   "reference": "Identical synthesis source with only per-cell coarse-candidate selection bypassed; full-resolution geometry enumeration on every cell. Research comparison; not shipped as an unestimated UI option.",
   "masks": "96 self-authored deterministic raster masks, 4x8; 128 cells/case; ten seeds; alternate exact and small-noise legal-cell rasters",

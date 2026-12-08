@@ -1,6 +1,16 @@
 /*__CORE__*/
 "use strict";
-let latest=0;
+let latest=0,checkpointToken=0;
+const checkpoints=new Map();
+
+// Acknowledgements let the UI terminate pure fitting immediately while allowing
+// native FontFace/Canvas work to reach a safe boundary before a worker is retired.
+function checkpoint(id,phase){
+  return new Promise(resolve=>{
+    const token=++checkpointToken;checkpoints.set(token,{id,phase,resolve});
+    self.postMessage({id,type:"checkpoint",phase,token});
+  });
+}
 
 function transferableBuffers(value,seen=new Set()){
   if(value instanceof ArrayBuffer){seen.add(value);return seen;}
@@ -15,8 +25,14 @@ async function resultMessage(result,metadata){
     cells:result.cells,diagnostics:result.diagnostics,timing:result.timing,memoryBytes:result.memoryBytes,inspection};
 }
 self.onmessage=async event=>{
+  if(event.data.type==="continue"){
+    const {id,token,phase}=event.data,pending=checkpoints.get(token);
+    if(pending&&pending.id===id&&pending.phase===phase){checkpoints.delete(token);pending.resolve();}
+    return;
+  }
   const {id,bitmap,config,codes,maxWorkUnits,overrideWorkLimit,compareLegacy,referenceCounts}=event.data;latest=Math.max(latest,id);
-  const started=performance.now();
+  const started=performance.now();let closed=false;
+  const closeBitmap=()=>{if(!closed){closed=true;bitmap?.close();}};
   try{
     if(id!==latest)return;
     const current=PNG2ANSI.configFrom(config),legacy=compareLegacy&&current.schema_version===3?PNG2ANSI.legacyConfig(current):null;
@@ -28,7 +44,7 @@ self.onmessage=async event=>{
       const retainedBytes=legacy?c.columns*c.rows*(c.cell_width*c.cell_height*8+32):0;
       if(Math.max(primaryMemory,legacyMemory)+retainedBytes>PNG2ANSI.MAX_MEMORY_BYTES)throw new Error("Comparison exceeds the fixed memory bound. Reduce canvas or sample dimensions, or disable comparison.");
     }
-    const workPolicy={maxWorkUnits,overrideWorkLimit};
+    const workPolicy={maxWorkUnits,overrideWorkLimit,checkpoint:phase=>checkpoint(id,phase)};
     if(referenceCounts)workPolicy.referenceCounts=referenceCounts;
     workPolicy.inspect=current.schema_version===3;
     const primaryStart=performance.now();
@@ -39,6 +55,7 @@ self.onmessage=async event=>{
     if(id!==latest)return;
     let message=await resultMessage(result,{id,role:"primary",final:!legacy,elapsedMs:performance.now()-primaryStart,totalElapsedMs:performance.now()-started});
     if(id!==latest)return;
+    if(!legacy)closeBitmap();
     self.postMessage(message,[...transferableBuffers(message)]);result=null;message=null;
     if(legacy){
       const legacyStart=performance.now();
@@ -49,8 +66,8 @@ self.onmessage=async event=>{
       if(id!==latest)return;
       let baselineMessage=await resultMessage(baseline,{id,role:"legacy",final:true,elapsedMs:performance.now()-legacyStart,totalElapsedMs:performance.now()-started});
       if(id!==latest)return;
-      self.postMessage(baselineMessage,[...transferableBuffers(baselineMessage)]);baseline=null;baselineMessage=null;
+      closeBitmap();self.postMessage(baselineMessage,[...transferableBuffers(baselineMessage)]);baseline=null;baselineMessage=null;
     }
-  }catch(error){if(id===latest)self.postMessage({id,type:"error",message:error?.message||String(error)});}
-  finally{bitmap?.close();}
+  }catch(error){closeBitmap();if(id===latest)self.postMessage({id,type:"error",message:error?.message||String(error)});}
+  finally{closeBitmap();}
 };

@@ -69,3 +69,24 @@ test("non-finite or non-integral work ceilings are rejected even on override",as
     assert.equal(h.calls.length,0);assert.equal(image.closed,1);assert.match(h.messages[0].message.message,/positive safe integer/);
   }
 });
+
+test("graphics and fitting phases wait for an exact main-thread acknowledgement",async()=>{
+  const entered=[],image=bitmap(),h=harness({convert:async(_image,_config,_codes,_progress,policy)=>{
+    for(const phase of ["prepare","fit","render","complete"]){await policy.checkpoint(phase);entered.push(phase);}
+    return output();
+  }});
+  const pending=h.run(request(image));
+  for(const phase of ["prepare","fit","render","complete"]){
+    for(let i=0;i<8&&!h.messages.some(x=>x.message.type==="checkpoint"&&x.message.phase===phase);i++)await Promise.resolve();
+    const message=h.messages.find(x=>x.message.type==="checkpoint"&&x.message.phase===phase)?.message;
+    assert.ok(message,`missing ${phase} checkpoint`);assert.ok(!entered.includes(phase));
+    await h.run({type:"continue",id:99,phase,token:message.token});
+    await h.run({type:"continue",id:1,phase,token:message.token+100});
+    await h.run({type:"continue",id:1,phase:"wrong",token:message.token});
+    assert.ok(!entered.includes(phase),"stale or mismatched acknowledgements must not start a phase");
+    await h.run({type:"continue",id:1,phase,token:message.token});
+  }
+  await pending;assert.deepEqual(entered,["prepare","fit","render","complete"]);
+  assert.equal(h.calls.length,1);assert.equal(image.closed,1);
+  assert.equal(h.messages.filter(x=>x.message.type==="result").length,1);
+});

@@ -290,8 +290,10 @@
  if(!bitmap||!Number.isInteger(bitmap.width)||!Number.isInteger(bitmap.height)||bitmap.width<1||bitmap.height<1||bitmap.width*bitmap.height>MAX_SOURCE_PIXELS)throw new Error(`Source image must have positive dimensions and at most ${MAX_SOURCE_PIXELS.toLocaleString("en-US")} pixels`);
  codes=codes||vocabularies()[config.vocabulary];
  const memoryBytes=validateMemory(config,codes.length),now=()=>scope.performance?.now()??Date.now(),start=now();
+ if(workPolicy.checkpoint)await workPolicy.checkpoint("prepare");
  const masks=await glyphMasks(codes,config.canvas),maxWorkUnits=workPolicy.maxWorkUnits??MAX_WORK_UNITS,
  workUnits=workPolicy.overrideWorkLimit?workloadUnits(config,masks.codes.length):validateWorkload(config,masks.codes.length,maxWorkUnits),maskEnd=now(),source=preprocess(bitmap,config),prepareEnd=now();
+ if(workPolicy.checkpoint)await workPolicy.checkpoint("fit");
  let result;
  if(config.schema_version===3){
   let referenceWeights;
@@ -304,7 +306,9 @@
   }
   result=await synthesisModule().fit(source,masks,config,progress,{palette:PALETTE,structure:scope.PNG2ANSIStructure,referenceWeights,inspect:!!workPolicy.inspect});
  }else result=config.style==="industrial"?industrialFit(source,masks,config,progress):photoFit(source,masks,config,progress);
- const fitEnd=now(),ansi=ansiBytes(masks,result,config),canvas=preview(masks,result,config),png=await canvas.convertToBlob({type:"image/png"});
+ const fitEnd=now();
+ if(workPolicy.checkpoint)await workPolicy.checkpoint("render");
+ const ansi=ansiBytes(masks,result,config),canvas=preview(masks,result,config),png=await canvas.convertToBlob({type:"image/png"});
  const cells={chosen:result.chosen,fg:result.fg,bg:result.bg,codes:Uint8Array.from(result.chosen,g=>masks.codes[g])};
  let inspection;
  if(workPolicy.inspect&&result.inspection?.edge){
@@ -313,6 +317,7 @@
   ctx.putImageData(image,0,0);
   inspection={edge:await edgeCanvas.convertToBlob({type:"image/png"}),sampleWidth:source.width,sampleHeight:source.height,salience:raw.salience,regionIndex:raw.regionIndex,changes:raw.changes};
  }
+ if(workPolicy.checkpoint)await workPolicy.checkpoint("complete");
  const end=now();
  return{ansi,png,width:canvas.width,height:canvas.height,glyphCount:masks.codes.length,workUnits,memoryBytes,cells,diagnostics:result.diagnostics||null,inspection,
  timing:{masksMs:maskEnd-start,preprocessMs:prepareEnd-maskEnd,fitMs:fitEnd-prepareEnd,exportMs:end-fitEnd,totalMs:end-start}};

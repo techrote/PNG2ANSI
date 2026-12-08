@@ -20,28 +20,40 @@ import psutil
 from PIL import Image
 from playwright.sync_api import sync_playwright
 from ansi_format import parse_classic, independent_render
+from analyze_artwork import coverage_metrics, edge_continuity_metrics
+from offline_browser import launch_options, OFFLINE_PROXY
 
 ROOT=Path(__file__).resolve().parents[2]
-CONVERT = r"""async ({data,profile,codes,inspect})=>{
+CONVERT = r"""async ({data,profile,codes,inspect,exportIR})=>{
   const raw=atob(data), bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));
   const bitmap=await createImageBitmap(new Blob([bytes],{type:'image/png'}));
   const config=PNG2ANSI.configFrom(profile);
   const useCodes=codes||PNG2ANSI.vocabularies()[config.vocabulary];
   const start=performance.now();
   const result=await PNG2ANSI.convert(bitmap,config,useCodes,null,{inspect});
-  const elapsed=performance.now()-start; bitmap.close();
+  const elapsed=performance.now()-start;
   const encode=bytes=>{let text='';for(let i=0;i<bytes.length;i+=16384)text+=String.fromCharCode(...bytes.subarray(i,i+16384));return btoa(text);};
   // Independent ANSI parser outside the browser validates encoding. These
   // masks are extracted from the actual renderer to independently rasterize
   // parsed cells, checking that export and preview refer to identical cells.
-  let masks=null;
-  if(PNG2ANSI.glyphMasks){const m=await PNG2ANSI.glyphMasks(useCodes,config.canvas);masks={};m.codes.forEach((code,i)=>masks[code]=Array.from(m.hi[i]));}
+  let masks=null,ir=null;
+  if(PNG2ANSI.glyphMasks){
+    const m=await PNG2ANSI.glyphMasks(useCodes,config.canvas),size=config.canvas.cell_width*config.canvas.cell_height;
+    const packed=new Float32Array(m.codes.length*size);m.hi.forEach((v,i)=>packed.set(v,i*size));
+    masks={codes:m.codes,size,endian:new Uint8Array(new Uint16Array([1]).buffer)[0]===1?'little':'big',data:encode(new Uint8Array(packed.buffer))};
+    if(exportIR){
+      const source=PNG2ANSI.preprocess(bitmap,config),lowSize=config.canvas.sample_width*config.canvas.sample_height,low=new Float32Array(m.codes.length*lowSize);
+      m.low.forEach((v,i)=>low.set(v,i*lowSize));
+      ir={formatVersion:1,config,palette:PNG2ANSI.PALETTE,source:{width:source.width,height:source.height,pixelsBase64:encode(source.pixels)},masks:{...masks,lowSize,lowData:encode(new Uint8Array(low.buffer))}};
+    }
+  }
+  bitmap.close();
   const simple=value=>JSON.parse(JSON.stringify(value,(_,v)=>ArrayBuffer.isView(v)?Array.from(v):v));
   return {ansi:encode(result.ansi),png:encode(new Uint8Array(await result.png.arrayBuffer())),
     elapsedMs:elapsed,workUnits:result.workUnits,width:result.width,height:result.height,
     glyphCount:result.glyphCount,memoryBytes:result.memoryBytes||null,
     diagnostics:result.diagnostics?simple(result.diagnostics):null,config,masks,
-    timing:result.timing||null,cells:result.cells?simple(result.cells):null};
+    timing:result.timing||null,cells:result.cells?simple(result.cells):null,ir};
 }"""
 
 
@@ -67,7 +79,7 @@ def srgb_lab(rgb):
     return np.stack((116*f[...,1]-16,500*(f[...,0]-f[...,1]),200*(f[...,1]-f[...,2])),axis=-1)
 
 
-def metrics(source, preview, cells, c):
+def metrics(source, preview, cells, c, masks=None):
     ref=np.asarray(source.resize(preview.size,Image.Resampling.LANCZOS).convert('RGB'),float)
     out=np.asarray(preview.convert('RGB'),float)
     def gradients(a):
@@ -89,11 +101,14 @@ def metrics(source, preview, cells, c):
     residual=means-srcmeans;second=[]
     if cols>2:second.append(np.abs(residual[:,2:]-2*residual[:,1:-1]+residual[:,:-2]).mean())
     if rows>2:second.append(np.abs(residual[2:]-2*residual[1:-1]+residual[:-2]).mean())
-    return dict(rgbRMSE=float(np.sqrt(np.mean((ref-out)**2))),meanDeltaE76=float(np.linalg.norm(srgb_lab(ref)-srgb_lab(out),axis=2).mean()),
+    result=dict(rgbRMSE=float(np.sqrt(np.mean((ref-out)**2))),meanDeltaE76=float(np.linalg.norm(srgb_lab(ref)-srgb_lab(out),axis=2).mean()),
                 directionalRetention=direction,sourceRelativeSeamMAE=float(np.mean(seams)),
                 isolatedGlyphFraction=float((~neighbor_equal).mean()),glyphEntropyBits=float(-(p*np.log2(p)).sum()),
                 glyphCount=int((counts>0).sum()),paletteConcentration4=float(np.sort(colors)[-4:].sum()/colors.sum()),
                 spatialResidualSecondDifference=float(np.mean(second)),glyphHistogram={str(i):int(n) for i,n in enumerate(counts) if n})
+    result.update(edge_continuity_metrics(ref,out,cw,ch))
+    if masks is not None:result.update(coverage_metrics(cells,masks))
+    return result
 
 
 def common_profile():
@@ -116,17 +131,13 @@ def main():
     parser.add_argument('--browser',choices=['chromium','firefox'],default='chromium')
     parser.add_argument('--baseline-only',action='store_true');parser.add_argument('--limit',type=int)
     parser.add_argument('--fixtures',nargs='*');parser.add_argument('--repeat',type=int,default=1)
-    parser.add_argument('--modes',nargs='*');args=parser.parse_args();args.output.mkdir(parents=True,exist_ok=True)
+    parser.add_argument('--modes',nargs='*');parser.add_argument('--export-ir',action='store_true',help='Export actual browser masks and preprocessed source for deterministic offline analysis.');args=parser.parse_args();args.output.mkdir(parents=True,exist_ok=True)
     fixtures=json.loads((ROOT/'tests/fixtures/structural/manifest.json').read_text())['fixtures']
     if args.fixtures:fixtures=[f for f in fixtures if any(s in f['id'] for s in args.fixtures)]
     if args.limit:fixtures=fixtures[:args.limit]
     records=[];attempts=[]
     with sync_playwright() as pw:
-        launch=dict(headless=True)
-        if args.browser=='chromium':
-            launch['args']=['--no-sandbox']
-            if os.environ.get('CHROMIUM'):launch['executable_path']=os.environ['CHROMIUM']
-        elif os.environ.get('FIREFOX'):launch['executable_path']=os.environ['FIREFOX']
+        launch=launch_options(args.browser,os.environ.get(args.browser.upper()))
         browser=getattr(pw,args.browser).launch(**launch);page=browser.new_page(viewport=dict(width=1440,height=1000));page.set_default_timeout(300000)
         page.route('http://**',lambda r:(attempts.append(r.request.url),r.abort()))
         page.route('https://**',lambda r:(attempts.append(r.request.url),r.abort()))
@@ -146,27 +157,36 @@ def main():
                 if args.modes and mode not in args.modes:continue
                 stem=f"{fixture['id']}--{mode}";hashes=[];times=[];peak=0
                 for _ in range(args.repeat):
-                    with RSSMonitor() as monitor:result=page.evaluate(run,dict(data=base64.b64encode(raw).decode(),profile=profile,codes=None,inspect=False))
+                    with RSSMonitor() as monitor:result=page.evaluate(run,dict(data=base64.b64encode(raw).decode(),profile=profile,codes=None,inspect=False,exportIR=args.export_ir))
                     peak=max(peak,monitor.peak);ansi=base64.b64decode(result['ansi']);png=base64.b64decode(result['png']);hashes.append(hashlib.sha256(ansi).hexdigest());times.append(result['elapsedMs'])
                 assert len(set(hashes))==1,f'non-deterministic repeated output: {stem}'
                 config=result['config'];c=config['canvas'];cells=parse_classic(ansi,c['columns'],c['rows']);preview=Image.open(io.BytesIO(png)).convert('RGB')
                 assert preview.size==(c['columns']*c['cell_width'],c['rows']*c['cell_height'])
-                agreement=None
+                agreement=None;mask_bank=None;masks=None
                 if result['masks']:
-                    masks={int(k):v for k,v in result['masks'].items()};expected=independent_render(cells,masks,c['cell_width'],c['cell_height']);assert np.array_equal(expected,np.asarray(preview)),f'preview/export disagreement: {stem}';agreement=True
+                    packed=result['masks'];values=np.frombuffer(base64.b64decode(packed['data']),dtype='<f4' if packed['endian']=='little' else '>f4').reshape(len(packed['codes']),packed['size'])
+                    masks=dict(zip(packed['codes'],values));expected=independent_render(cells,masks,c['cell_width'],c['cell_height']);assert np.array_equal(expected,np.asarray(preview)),f'preview/export disagreement: {stem}';agreement=True
+                    font_hash=hashlib.sha256((ROOT/'assets/DejaVuSansMono.ttf').read_bytes()).hexdigest()
+                    mask_hash=hashlib.sha256(np.asarray(packed['codes'],dtype='u1').tobytes()+values.astype('<f4').tobytes()+json.dumps(c,sort_keys=True).encode()+font_hash.encode()).hexdigest()
+                    mask_bank=f'masks-{mask_hash[:20]}.npz'
+                    if not (args.output/mask_bank).exists():np.savez_compressed(args.output/mask_bank,codes=np.asarray(packed['codes'],dtype=np.uint16),masks=values.reshape(-1,c['cell_height'],c['cell_width']),cell_width=c['cell_width'],cell_height=c['cell_height'],font_size=c['font_size'],fontSHA256=font_hash,maskSHA256=mask_hash)
+                if result.get('ir'):
+                    folder=args.output/'ir';folder.mkdir(exist_ok=True)
+                    result['ir']['htmlSHA256']=hashlib.sha256(args.html.read_bytes()).hexdigest()
+                    (folder/(stem+'.json')).write_text(json.dumps(result['ir'],separators=(',',':'))+'\n')
                 for ext,data in [('ans',ansi),('png',png)]: (args.output/f'{stem}.{ext}').write_bytes(data)
                 (args.output/f'{stem}.json').write_text(json.dumps(config,indent=2)+'\n')
                 rec=dict(id=stem,fixture=fixture['id'],family=fixture['family'],mode=mode,sourceSHA256=fixture['sha256'],ansiSHA256=hashes[0],pngSHA256=hashlib.sha256(png).hexdigest(),
                          elapsedMs=times,peakSummedProcessRSSBytes=peak,workUnits=result['workUnits'],memoryEstimateBytes=result['memoryBytes'],glyphMasks=result['glyphCount'],
-                         formatValid=True,previewExportAgreement=agreement,repeatCount=args.repeat,metrics=metrics(source,preview,cells,c),diagnostics=result['diagnostics'])
+                         formatValid=True,previewExportAgreement=agreement,maskBank=mask_bank,repeatCount=args.repeat,metrics=metrics(source,preview,cells,c,masks),diagnostics=result['diagnostics'])
                 records.append(rec);print(f"{stem}: {times[-1]:.1f}ms, {result['workUnits']/1e6:.2f}M units, {hashes[0][:12]}",flush=True)
                 report=dict(browser=args.browser,browserVersion=browser.version,platform=platform.platform(),python=platform.python_version(),
-                            htmlSHA256=hashlib.sha256(args.html.read_bytes()).hexdigest(),networkAttempts=attempts,records=records,
+                            htmlSHA256=hashlib.sha256(args.html.read_bytes()).hexdigest(),networkAttempts=attempts,browserBackgroundProxy=OFFLINE_PROXY,records=records,
                             notes=['Latency is measured inside the actual browser, from convert call through PNG creation, includes font/masks on first use.',
                                    'RSS is peak summed child-process RSS sampled every 50ms including browser services. Shared pages can be double counted; not a per-algorithm allocation measurement.',
                                    'Metrics compare output to source resized to preview dimensions; no metric is an artistic score.',
-                                   'Fixtures are procedural illustrations; this campaign alone does not establish photographic generalization.'])
-                (args.output/'report.json').write_text(json.dumps(report,indent=2)+'\n')
+                                   'The collection mixes controlled procedural illustrations, an existing repository image and one public-domain portrait photograph; it does not establish broad photographic generalization.'])
+                temporary=args.output/'report.json.tmp';temporary.write_text(json.dumps(report,indent=2)+'\n');temporary.replace(args.output/'report.json')
         browser.close()
     assert not attempts,f'offline violations: {attempts}'
     print(f"Saved {len(records)} conversions and report to {args.output}")

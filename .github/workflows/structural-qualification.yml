@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   browsers-and-artwork:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -38,22 +38,40 @@ jobs:
           python scripts/qualification/generate_fixtures.py
           git show 67ae97295ab9a9ab32fdee5410c2371e4b21ce87:PNG2ANSI-web.html > /tmp/PNG2ANSI-baseline.html
       - name: Exercise offline authoring in both real browsers
+        id: interaction
+        continue-on-error: true
         run: python tests/browser-app.py --artifact PNG2ANSI-web.html --out evidence/structural-synthesis-002/browser --browser both
       - name: Original Chromium identities and measured baseline
+        id: baseline_chromium
+        continue-on-error: true
         run: python scripts/qualification/run_campaign.py --html /tmp/PNG2ANSI-baseline.html --output evidence/structural-synthesis-002/baseline-chromium --browser chromium --baseline-only --repeat 2
       - name: Chromium structural campaign
+        id: campaign_chromium
+        continue-on-error: true
         run: |
           python scripts/qualification/run_campaign.py --output evidence/structural-synthesis-002/chromium --browser chromium --repeat 2
           python scripts/qualification/compare_legacy.py evidence/structural-synthesis-002/baseline-chromium evidence/structural-synthesis-002/chromium
       - name: Original Firefox identities and measured baseline
+        id: baseline_firefox
+        continue-on-error: true
         run: python scripts/qualification/run_campaign.py --html /tmp/PNG2ANSI-baseline.html --output evidence/structural-synthesis-002/baseline-firefox --browser firefox --baseline-only --repeat 2
       - name: Firefox structural campaign
+        id: campaign_firefox
+        continue-on-error: true
         run: |
           python scripts/qualification/run_campaign.py --output evidence/structural-synthesis-002/firefox --browser firefox --repeat 2
           python scripts/qualification/compare_legacy.py evidence/structural-synthesis-002/baseline-firefox evidence/structural-synthesis-002/firefox
+      - name: Require all independent qualification stages
+        if: always()
+        env:
+          OUTCOMES: ${{ steps.interaction.outcome }} ${{ steps.baseline_chromium.outcome }} ${{ steps.campaign_chromium.outcome }} ${{ steps.baseline_firefox.outcome }} ${{ steps.campaign_firefox.outcome }}
+        run: |
+          for outcome in $OUTCOMES; do
+            if [ "$outcome" != success ]; then exit 1; fi
+          done
       - name: Build gallery and source identity manifest
         if: always()
-        run: python scripts/qualification/build_gallery.py
+        run: python scripts/qualification/build_gallery.py --workflow-status '${{ job.status }}'
       - name: Upload reviewable evaluator and evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -64,6 +82,13 @@ jobs:
             png2ansi*.schema.json
             evidence/structural-synthesis-002/
             tests/fixtures/structural/
+            assets/qualification/
+            assets/panel_box_cyberpunk_machinery_6LKC6GX0.png
+            assets/FONT-LICENSE.txt
+            README.md
+            PARAMETERS.md
+            QUICKSTART.md
+            docs/
           retention-days: 30
       - name: Preserve generated evidence on an isolated review branch
         if: always()

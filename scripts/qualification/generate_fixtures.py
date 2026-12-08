@@ -10,7 +10,7 @@ import hashlib
 import json
 import math
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "tests/fixtures/structural"
@@ -288,11 +288,29 @@ def noisy_regions():
     save("12-texture-regions","spatial-frequency separation",im,"Four-color regions with reproducible grain surrounding salient circle and crossbar details.",["structural","geometric"])
 
 
+def existing_sources():
+    # Keep inherited artwork separate from the CC0 procedural illustrations.
+    path=ROOT/'assets/panel_box_cyberpunk_machinery_6LKC6GX0.png'
+    with Image.open(path) as im:
+        manifest.append(dict(id='13-bundled-machinery',family='pictorial machinery',path=str(path.relative_to(ROOT)),sha256=hashlib.sha256(path.read_bytes()).hexdigest(),width=im.width,height=im.height,
+            description='Unchanged machinery image already distributed with PNG2ANSI: dense lighting, cables, housings and metallic texture.',recommended_modes=['mechanical-ink','restrained-photo'],
+            license='Existing repository asset; no new license is assigned by this generator.',origin='PNG2ANSI bundled sample at baseline 67ae97295ab9a9ab32fdee5410c2371e4b21ce87'))
+    source=ROOT/'assets/qualification/grace_hopper.jpg'
+    with Image.open(source) as im:
+        portrait=ImageOps.pad(im.convert('RGB'),(S,S),method=Image.Resampling.LANCZOS,color=(12,12,12))
+    path=OUT/'14-hopper-photo.png';portrait.save(path,optimize=True)
+    manifest.append(dict(id='14-hopper-photo',family='photographic portrait',path=str(path.relative_to(ROOT)),sha256=hashlib.sha256(path.read_bytes()).hexdigest(),width=S,height=S,
+        description='Grace Hopper, official U.S. Navy portrait by James S. Davis, 20 January 1984. Matplotlib sample-data copy, resized proportionally and letterboxed; photograph, not procedural illustration.',
+        recommended_modes=['restrained-photo','bbs-illustration'],license='Public domain, official U.S. Navy photograph; see assets/qualification/SOURCES.md.',origin='Matplotlib sample_data/grace_hopper.jpg',
+        sourceSHA256=hashlib.sha256(source.read_bytes()).hexdigest(),sourceURL='https://commons.wikimedia.org/wiki/File:Grace_Hopper.jpg'))
+
+
 def main():
     OUT.mkdir(parents=True,exist_ok=True)
     for fn in [machine,panel,architecture,urban,landscape,botanical,portrait,silhouette,geometry,abstract,organic,noisy_regions]:fn()
+    existing_sources()
     (OUT/"manifest.json").write_text(json.dumps(dict(version=1,seed=437002,fixtures=manifest),indent=2)+"\n")
-    (OUT/"LICENSE.txt").write_text("The twelve procedural fixture images and their source generator are contributed by the PNG2ANSI project.\nFixture artwork: CC0 1.0 Universal (public-domain dedication). Generator code: repository MIT license.\nThese are authored procedural test illustrations, not photographs or licensed third-party artworks.\n")
+    (OUT/"LICENSE.txt").write_text("Images 01 through 12: self-authored procedural illustrations, CC0 1.0 Universal (public-domain dedication).\nGenerator code: repository MIT license.\n13: existing PNG2ANSI bundled sample, referenced unchanged; not relicensed here.\n14: public-domain official U.S. Navy portrait of Grace Hopper by James S. Davis, resized/letterboxed from the Matplotlib sample-data copy. See assets/qualification/SOURCES.md for provenance.\n")
     print(f"Wrote {len(manifest)} deterministic fixtures to {OUT}")
 
 

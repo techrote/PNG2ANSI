@@ -181,6 +181,38 @@
       ],
       "license": "CC0-1.0",
       "origin": "self-authored deterministic fixture"
+    },
+    {
+      "id": "13-bundled-machinery",
+      "family": "pictorial machinery",
+      "path": "assets/panel_box_cyberpunk_machinery_6LKC6GX0.png",
+      "sha256": "bd4df41a7d5dbc60d6ff97823a4f9593b255f537eeec77506958ebeeb1c159e9",
+      "width": 512,
+      "height": 512,
+      "description": "Unchanged machinery image already distributed with PNG2ANSI: dense lighting, cables, housings and metallic texture.",
+      "recommended_modes": [
+        "mechanical-ink",
+        "restrained-photo"
+      ],
+      "license": "Existing repository asset; no new license is assigned by this generator.",
+      "origin": "PNG2ANSI bundled sample at baseline 67ae97295ab9a9ab32fdee5410c2371e4b21ce87"
+    },
+    {
+      "id": "14-hopper-photo",
+      "family": "photographic portrait",
+      "path": "tests/fixtures/structural/14-hopper-photo.png",
+      "sha256": "1a7dc18e1f32e3b3ccbc6d59990d20a033dfcd1c03efcf324ab072934d286842",
+      "width": 640,
+      "height": 640,
+      "description": "Grace Hopper, official U.S. Navy portrait by James S. Davis, 20 January 1984. Matplotlib sample-data copy, resized proportionally and letterboxed; photograph, not procedural illustration.",
+      "recommended_modes": [
+        "restrained-photo",
+        "bbs-illustration"
+      ],
+      "license": "Public domain, official U.S. Navy photograph; see assets/qualification/SOURCES.md.",
+      "origin": "Matplotlib sample_data/grace_hopper.jpg",
+      "sourceSHA256": "a8ca6d734765703b09728ab47fe59f473d93ae3967fc24c7c0288c3c7adb7130",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:Grace_Hopper.jpg"
     }
   ]
 }

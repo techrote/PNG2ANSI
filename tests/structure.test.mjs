@@ -162,3 +162,19 @@ test("isoluminant colored structure retains direction and boundary salience", ()
   }
   assert.ok(a.boundaryEdge[api.SIDES.right * 4] > .9);
 });
+
+
+test("native raster variance survives coarse flat masks and complements", () => {
+  const c = { ...canvas, sample_width: 1, sample_height: 1 };
+  const checker = Float32Array.from({ length: 64 }, (_, i) => +((i % 8 + Math.floor(i / 8)) % 2 === 0));
+  const antialiased = Float32Array.from(checker, v => .25 + v * .5);
+  const m = { codes: [32, 219, 176, 177], low: [Float32Array.of(0), Float32Array.of(1), Float32Array.of(.5), Float32Array.of(.5)],
+    hi: [new Float32Array(64), new Float32Array(64).fill(1), checker, antialiased] };
+  const d = api.describeGlyphs(m, c);
+  near(d.hiVariance[0], 0); near(d.hiVariance[1], 0);
+  near(d.variance[2], 0); near(d.hiVariance[2], .25);
+  near(d.variance[3], 0); near(d.hiVariance[3], .0625);
+  const inverted = api.describeGlyphs({ codes: m.codes, low: m.low.map(a => Float32Array.from(a, v => 1 - v)), hi: m.hi.map(a => Float32Array.from(a, v => 1 - v)) }, c);
+  for (let g = 0; g < m.codes.length; g++) near(d.hiVariance[g], inverted.hiVariance[g]);
+  assert.equal(api.estimate({ canvas: c }, 4).descriptorBytes, 4 * 270 + 8 * 8 * 3);
+});

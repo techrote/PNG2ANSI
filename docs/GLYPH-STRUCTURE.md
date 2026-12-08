@@ -19,6 +19,7 @@ numeric array fields are `Float32Array`s. For G glyphs:
 | `energy` / `squareSum` | G | Sum of squared fitting occupancy; aliases. |
 | `variance` | G | Mean-centered fitting-mask variance. |
 | `hiCoverage` | G | Mean rendered occupancy. |
+| `hiVariance` | G | Variance of the actual rendered mask, retaining native texture hidden by coarse fitting samples. Complement-invariant; distinct from low-grid `variance`. |
 | `orientation` | G×2 | Tangent `(cos(2θ), sin(2θ))` from the actual rendered-mask gradient tensor. Zero for directionless masks. |
 | `coherence` | G | Tensor anisotropy in [0,1]; zero for uniform or isotropic masks. |
 | `direction` | G×4 | Gradient-weighted tangent histogram: horizontal, vertical, down-right, up-right. |
@@ -90,11 +91,11 @@ font masks, candidate storage, previews, and other caller allocations must be
 added by the complete conversion estimator. Its conservative work expression is:
 
 - source: P×120 + C×(16×(sample_width+sample_height)+200) + regions×20;
-- descriptors: G×(cell_width×cell_height×44 + sample_width×sample_height×6 + 384).
+- descriptors: G×(cell_width×cell_height×46 + sample_width×sample_height×6 + 384).
 
 P is sample pixels, C is cells, and G is actual glyph count. These are algorithmic
 work units, not a wall-time promise. The source allocation bound is 48P + 448C +
-16×regions + 512 bytes. Descriptor allocation is G×266 + 3×cell_width×cell_height
+16×regions + 512 bytes. Descriptor allocation is G×270 + 3×cell_width×cell_height
 bytes. The module refuses analysis above an independent 256 MiB bound before
 allocating arrays. Work-limit override cannot bypass this bound.
 
@@ -102,7 +103,7 @@ allocating arrays. Work-limit override cannot bypass this bound.
 rather than code identity, connectivity/holes, face continuation, complements,
 vocabulary subsets, one-pixel sampling, anisotropic physical sampling, corners,
 junctions, signed color boundaries, determinism, source immutability, invalid
-masks, and rejection before oversized allocations. Artistic usefulness remains
+masks, native/coarse raster variance, complements under antialiasing, and rejection before oversized allocations. Artistic usefulness remains
 a separate gallery/visual qualification obligation.
 
 
@@ -115,3 +116,31 @@ subset consistency at four cell/sample/font geometries. Python Playwright and
 an already installed browser are required; the test performs no downloads.
 Use `--browser chromium --executable /path/to/chrome` for a second engine, or
 `--output result.json` to retain browser-version and per-glyph evidence.
+
+## Measured native texture hidden by fitting samples
+
+The first press gallery exposed repeated underscores and tildes in quiet dark
+regions. The actual Firefox-exported masks confirm that the default 4×8 fitting
+grid substantially understates some glyphs' native 8×16 display variance. At
+font size 14, the measured occupancy variances were:
+
+| CP437 byte | Native variance | Fitting-grid variance | Ratio |
+|---|---:|---:|---:|
+| 95 (underscore) | 0.016801 | 0.007653 | 2.195 |
+| 126 (tilde) | 0.040451 | 0.017354 | 2.331 |
+| 176 (light shade) | 0.069609 | 0.018326 | 3.798 |
+| 177 (medium shade) | 0.102236 | 0.019274 | 5.304 |
+| 220 (lower half block) | 0.219091 | 0.210942 | 1.039 |
+| 223 (upper half block) | 0.212649 | 0.208363 | 1.021 |
+
+These values came from the production browser IR, not hand-authored glyph
+models. The mask-bank SHA-256 is
+`da4d1c2d74489cb9891a71a35915ca27580b7c838f83ccfea707f2ca04939616`,
+and the font SHA-256 is
+`b4a6c3e4faab8773f4ff761d56451646409f29abedd68f05d38c2df667d3c582`.
+Even byte 219's measured native coverage is 0.868811 for this font/geometry;
+the algorithms must not assume that a named full-block glyph fills its cell.
+`hiVariance` gives synthesis an explicit native-texture quantity alongside the
+low-grid fitting variance. The ratios establish the sampling discrepancy;
+whether a texture penalty improves artwork still requires actual conversion
+and visual comparison.

@@ -2,10 +2,10 @@
 const WORKER_SOURCE = /*__WORKER_SOURCE__*/"";
 const SAMPLE_IMAGE_BASE64 = /*__SAMPLE_IMAGE__*/"";
 const $ = selector => document.querySelector(selector);
-let worker=null,config=PNG2ANSI.configFrom(),sourceFile=null,sourceUrl=null,refs=[],job=0,timer=0,lastResult=null,lastBaseline=null,maxWorkUnits=PNG2ANSI.MAX_WORK_UNITS,forcedJob=0;
+let worker=null,workerState=null,pendingRun=null,decodingRun=null,config=PNG2ANSI.configFrom(),sourceFile=null,sourceUrl=null,refs=[],job=0,timer=0,lastResult=null,lastBaseline=null,maxWorkUnits=PNG2ANSI.MAX_WORK_UNITS,forcedJob=0;
 let activePlan=null,sourceRequest=0,profileRequest=0,referenceRequest=0,settingsVersion=0,sourceLoading=false,sourceSize=null,referenceInfo=null,pendingProfileReads=0;
 let savedSynthesis=PNG2ANSI.SYNTHESIS_DEFAULTS?PNG2ANSI.clone(PNG2ANSI.SYNTHESIS_DEFAULTS):null;
-const workerStats={created:0,terminated:0,active:0,maxActive:0,started:0,completed:0,cancelled:0,results:0,staleIgnored:0};
+const workerStats={created:0,terminated:0,active:0,maxActive:0,started:0,completed:0,cancelled:0,results:0,staleIgnored:0,retiring:0,deferredCancellations:0,phase:"idle"};
 const MAX_FILE_BYTES=64*1024*1024,MAX_REFERENCE_BYTES=32*1024*1024,MAX_SOURCE_PIXELS=16777216,MAX_SOURCE_SIDE=32768;
 const basic=[
   {path:"style",label:"Style",type:"select",options:["photographic","industrial"]},
@@ -167,8 +167,27 @@ function updateGuidance(){
   $("#legacy-title").textContent=`Legacy ${config.style}`;
 }
 function setStatus(text,kind=""){$("#status").textContent=text;$("#status-dot").className=`status-dot ${kind}`;}
-function publishWorkerHealth(){const host=$("#worker-health");host.textContent=workerStats.active?"worker running":"worker idle";for(const [key,value] of Object.entries(workerStats))host.dataset[key]=value;}
-function stopWorker(){if(worker){worker.terminate();worker=null;workerStats.terminated++;workerStats.active=0;publishWorkerHealth();}}
+function publishWorkerHealth(){const host=$("#worker-health");host.textContent=workerStats.retiring?"finishing graphics cleanup":workerStats.active?`worker ${workerStats.phase}`:"worker idle";for(const [key,value] of Object.entries(workerStats))host.dataset[key]=value;}
+function finishWorker(state=workerState){
+  if(!state||state!==workerState)return;
+  state.instance.terminate();worker=null;workerState=null;workerStats.terminated++;workerStats.active=0;workerStats.retiring=0;workerStats.phase="idle";publishWorkerHealth();
+  queueMicrotask(startQueuedConversion);
+}
+function stopWorker(){
+  if(!workerState)return;
+  // Firefox can crash if a worker is terminated inside native font or canvas
+  // work. Fitting is still interrupted immediately; a native phase retires at
+  // the next acknowledged boundary, with every stale result suppressed.
+  if(workerState.phase==="prepare"||workerState.phase==="render"){
+    if(!workerState.retiring)workerStats.deferredCancellations++;
+    workerState.retiring=true;workerStats.retiring=1;publishWorkerHealth();return;
+  }
+  finishWorker();
+}
+function startQueuedConversion(){
+  if(worker||decodingRun!==null||!pendingRun)return;
+  const next=pendingRun;pendingRun=null;if(next.id===job&&activePlan)convert(next.id,next.override);
+}
 function setBusy(busy){$("#cancel-conversion").disabled=!busy;$("#run-conversion").disabled=!sourceFile||sourceLoading;$("#override-go").disabled=!sourceFile||sourceLoading;}
 function disposeResult(result){if(result)for(const url of result.urls||[])URL.revokeObjectURL(url);}
 function clearResults(){
@@ -179,32 +198,37 @@ function clearResults(){
   toggleDownloads(false);$("#download-legacy-ansi").disabled=true;$("#download-legacy-png").disabled=true;$("#download-legacy-config").disabled=true;
 }
 function makeWorker(id){
+  if(worker)throw new Error("A previous conversion is still releasing its graphics resources");
   const url=URL.createObjectURL(new Blob([WORKER_SOURCE],{type:"text/javascript"}));let instance;
   try{instance=new Worker(url);}finally{URL.revokeObjectURL(url);}
-  workerStats.created++;workerStats.active=1;workerStats.maxActive=Math.max(workerStats.maxActive,workerStats.active);publishWorkerHealth();
-  instance.onmessage=handleWorkerMessage;
-  instance.onerror=event=>{if(id!==job)return;stopWorker();activePlan=null;setBusy(false);setStatus(`Conversion worker stopped: ${event.message||"unknown error"}`,"error");$("#progress").style.width="0";};
+  const state={instance,id,phase:"paused",retiring:false};worker=instance;workerState=state;
+  workerStats.created++;workerStats.active++;workerStats.phase="paused";workerStats.maxActive=Math.max(workerStats.maxActive,workerStats.active);publishWorkerHealth();
+  instance.onmessage=event=>handleWorkerMessage(event,state);
+  instance.onerror=event=>{if(state!==workerState)return;finishWorker(state);if(id!==job)return;activePlan=null;setBusy(false);setStatus(`Conversion worker stopped: ${event.message||"unknown error"}`,"error");$("#progress").style.width="0";};
   return instance;
 }
 function schedule(notice="",override=false){
-  clearTimeout(timer);const id=++job;forcedJob=override?id:0;stopWorker();activePlan=null;clearResults();setBusy(false);
+  clearTimeout(timer);pendingRun=null;const id=++job;forcedJob=override?id:0;stopWorker();activePlan=null;clearResults();setBusy(false);
   if(!sourceFile||sourceLoading){$("#progress").style.width="0";return;}
   try{activePlan=planConversion();checkPlan(activePlan,override);}catch(error){activePlan=null;setStatus(error.message,"error");$("#progress").style.width="0";return;}
   $("#progress").style.width="1%";setBusy(true);
   setStatus(override?`${notice}Work-limit override armed; the fixed memory bound remains active…`:`${notice}Queued latest settings…`,override?"override":"busy");
-  timer=setTimeout(()=>convert(id,override),240);
+  timer=setTimeout(()=>{timer=0;pendingRun={id,override};startQueuedConversion();},240);
 }
 async function convert(id,override=false){
-  if(id!==job||!activePlan)return;const plan=activePlan,file=sourceFile;let bitmap=null;
+  if(id!==job||!activePlan)return;
+  if(worker||decodingRun!==null){pendingRun={id,override};return;}
+  decodingRun=id;const plan=activePlan,file=sourceFile;let bitmap=null;
   setStatus(override?"Override active · preparing worker…":"Preparing worker…",override?"override":"busy");$("#progress").style.width="2%";
   try{
     bitmap=await createImageBitmap(file);if(id!==job){bitmap.close();return;}checkDimensions(bitmap.width,bitmap.height);
-    worker=makeWorker(id);workerStats.started++;
+    makeWorker(id);workerStats.started++;
     worker.postMessage({id,bitmap,config:plan.main,codes:plan.codes,maxWorkUnits,overrideWorkLimit:override,compareLegacy:Boolean(plan.legacy),referenceCounts:plan.referenceCounts},[bitmap]);bitmap=null;
-  }catch(error){bitmap?.close();if(id===job){stopWorker();activePlan=null;setBusy(false);setStatus(error.message,"error");$("#progress").style.width="0";}}
+  }catch(error){bitmap?.close();if(id===job){finishWorker();activePlan=null;setBusy(false);setStatus(error.message,"error");$("#progress").style.width="0";}}
+  finally{decodingRun=null;startQueuedConversion();}
 }
 function cancelConversion(){
-  clearTimeout(timer);timer=0;job++;sourceRequest++;sourceLoading=false;forcedJob=0;stopWorker();activePlan=null;workerStats.cancelled++;clearResults();setBusy(false);publishWorkerHealth();$("#progress").style.width="0";
+  clearTimeout(timer);timer=0;pendingRun=null;job++;sourceRequest++;sourceLoading=false;forcedJob=0;stopWorker();activePlan=null;workerStats.cancelled++;clearResults();setBusy(false);publishWorkerHealth();$("#progress").style.width="0";
   setStatus("Cancelled. Change a setting or choose Run conversion to restart.");
 }
 function makeResult(message,profile){
@@ -213,13 +237,27 @@ function makeResult(message,profile){
   return{ansiBlob,pngBlob,url,urls,inspection,width:message.width,height:message.height,config:PNG2ANSI.clone(profile),cells:message.cells,diagnostics:message.diagnostics,timing:message.timing,
     workUnits:message.workUnits,elapsedMs:message.elapsedMs,memoryBytes:message.memoryBytes,glyphCount:message.glyphCount};
 }
-function handleWorkerMessage(event){
-  const message=event.data;if(message.id!==job){workerStats.staleIgnored++;publishWorkerHealth();return;}
+function handleWorkerMessage(event,state=workerState){
+  const message=event.data;
+  if(!state||state!==workerState||message.id!==state.id){workerStats.staleIgnored++;publishWorkerHealth();return;}
+  if(message.type==="checkpoint"){
+    if(!["prepare","fit","render","complete"].includes(message.phase)||!Number.isSafeInteger(message.token))return;
+    if(state.retiring||message.id!==job){workerStats.staleIgnored++;finishWorker(state);return;}
+    // Set the phase before acknowledging: the worker cannot enter native work
+    // before this message, and cannot cross a later boundary without another.
+    state.phase=message.phase;workerStats.phase=message.phase;publishWorkerHealth();
+    state.instance.postMessage({id:message.id,type:"continue",phase:message.phase,token:message.token});return;
+  }
+  if(message.id!==job||state.retiring){
+    workerStats.staleIgnored++;
+    if(message.type==="error"||message.type==="result")finishWorker(state);else publishWorkerHealth();
+    return;
+  }
   if(message.type==="progress"){
     const value=Number.isFinite(message.value)?Math.max(0,Math.min(1,message.value)):0;
     $("#progress").style.width=`${5+Math.round(value*88)}%`;setStatus(`${message.id===forcedJob?"OVERRIDE · ":""}${message.stage||"Fitting cells"} · ${Math.round(value*100)}%`,message.id===forcedJob?"override":"busy");return;
   }
-  if(message.type==="error"){stopWorker();activePlan=null;setBusy(false);setStatus(message.message,"error");$("#progress").style.width="0";return;}
+  if(message.type==="error"){finishWorker(state);activePlan=null;setBusy(false);setStatus(message.message,"error");$("#progress").style.width="0";return;}
   if(message.type!=="result"||!activePlan)return;
   const isLegacy=message.role==="legacy",profile=isLegacy?activePlan.legacy:activePlan.main;if(!profile)return;
   const result=makeResult(message,profile);workerStats.results++;
@@ -233,7 +271,7 @@ function handleWorkerMessage(event){
   }
   layoutPreviews();
   if(message.final!==false){
-    const total=activePlan.totalUnits,wasForced=message.id===forcedJob,compared=Boolean(activePlan.legacy);stopWorker();activePlan=null;setBusy(false);$("#progress").style.width="100%";
+    const total=activePlan.totalUnits,wasForced=message.id===forcedJob,compared=Boolean(activePlan.legacy);finishWorker(state);activePlan=null;setBusy(false);$("#progress").style.width="100%";
     setStatus(`${wasForced?"OVERRIDE complete · ":""}${compared?"Comparison ready · ":""}${profile.canvas.columns}×${profile.canvas.rows} · ${workloadText(total)}${message.totalElapsedMs?` · ${Math.round(message.totalElapsedMs)} ms`:""}`,"ready");workerStats.completed++;
   }
   publishWorkerHealth();
@@ -315,9 +353,9 @@ function inspectCell(event){
 function checkDimensions(width,height){
   if(!Number.isSafeInteger(width)||!Number.isSafeInteger(height)||width<1||height<1||width>MAX_SOURCE_SIDE||height>MAX_SOURCE_SIDE||width*height>MAX_SOURCE_PIXELS)throw new Error(`Source raster exceeds the fixed ${MAX_SOURCE_PIXELS.toLocaleString("en-US")}-pixel / ${MAX_SOURCE_SIDE}-pixel-side bound, or has invalid dimensions. Resize the source before import.`);
 }
-async function inspectImageHeader(file){
+async function inspectImageHeader(file,readFullHeader=false){
   if(!file.size||file.size>MAX_FILE_BYTES)throw new Error(`Choose a non-empty raster file no larger than ${MAX_FILE_BYTES/1048576} MiB.`);
-  const bytes=new Uint8Array(await file.slice(0,262144).arrayBuffer()),view=new DataView(bytes.buffer);let width,height,format;
+  const bytes=new Uint8Array(await file.slice(0,readFullHeader?file.size:262144).arrayBuffer()),view=new DataView(bytes.buffer);let width,height,format;
   if(bytes.length>=24&&[137,80,78,71,13,10,26,10].every((v,i)=>bytes[i]===v)){format="PNG";width=view.getUint32(16);height=view.getUint32(20);}
   else if(bytes.length>=26&&bytes[0]===66&&bytes[1]===77){format="BMP";const dib=view.getUint32(14,true);if(dib===12){width=view.getUint16(18,true);height=view.getUint16(20,true);}else if(dib>=40&&bytes.length>=26){width=view.getInt32(18,true);height=Math.abs(view.getInt32(22,true));}}
   else if(bytes.length>=30&&String.fromCharCode(...bytes.slice(0,4))==="RIFF"&&String.fromCharCode(...bytes.slice(8,12))==="WEBP"){
@@ -334,11 +372,17 @@ async function inspectImageHeader(file){
     }
   }
   if(!format)throw new Error("Unsupported or invalid image. Choose PNG, JPEG, WebP or BMP.");
-  if(width!==undefined&&height!==undefined)checkDimensions(width,height);
+  if(width===undefined||height===undefined){
+    // JPEG metadata can precede dimensions by more than the initial bounded peek.
+    // The encoded-file ceiling bounds this fallback before any image decoding.
+    if(!readFullHeader&&bytes.length<file.size)return inspectImageHeader(file,true);
+    throw new Error(`Cannot safely read ${format} dimensions. Re-save the image as PNG, JPEG, WebP or BMP.`);
+  }
+  checkDimensions(width,height);
   return{width,height,format};
 }
 async function loadSource(file){
-  if(!file)return;const request=++sourceRequest;clearTimeout(timer);job++;stopWorker();activePlan=null;sourceLoading=true;toggleDownloads(false);setBusy(true);setStatus("Checking source image…","busy");
+  if(!file)return;const request=++sourceRequest;clearTimeout(timer);pendingRun=null;job++;stopWorker();activePlan=null;sourceLoading=true;toggleDownloads(false);setBusy(true);setStatus("Checking source image…","busy");
   let bitmap=null;
   try{
     await inspectImageHeader(file);if(request!==sourceRequest)return;
@@ -405,12 +449,12 @@ $("#compare-legacy").addEventListener("change",()=>{updateComparisonLayout();upd
 $("#preview-scale").addEventListener("change",layoutPreviews);$("#inspection-mode").addEventListener("change",renderInspection);$("#result-frame").addEventListener("pointermove",inspectCell);
 $("#max-work-units").addEventListener("change",commitMaxWorkUnits);$("#max-work-units").addEventListener("blur",commitMaxWorkUnits);$("#max-work-units").addEventListener("keydown",event=>{if(event.key==="Enter")commitMaxWorkUnits();});
 $("#theme-select").addEventListener("change",event=>applyTheme(event.target.value));
-window.addEventListener("pagehide",()=>{job++;sourceRequest++;profileRequest++;referenceRequest++;clearTimeout(timer);stopWorker();disposeResult(lastResult);disposeResult(lastBaseline);if(sourceUrl)URL.revokeObjectURL(sourceUrl);for(const ref of refs)if(ref.preview)URL.revokeObjectURL(ref.preview);});
+window.addEventListener("pagehide",()=>{job++;sourceRequest++;profileRequest++;referenceRequest++;pendingRun=null;clearTimeout(timer);stopWorker();disposeResult(lastResult);disposeResult(lastBaseline);if(sourceUrl)URL.revokeObjectURL(sourceUrl);for(const ref of refs)if(ref.preview)URL.revokeObjectURL(ref.preview);});
 if(typeof ResizeObserver!=="undefined"){const observer=new ResizeObserver(layoutPreviews);for(const id of ["#source-stage","#output-stage","#legacy-stage"])observer.observe($(id));}else window.addEventListener("resize",layoutPreviews);
 let savedTheme="cyber-fab";try{savedTheme=localStorage.getItem("png2ansi-theme")||savedTheme;}catch{}applyTheme(savedTheme);
 try{const savedMax=Number(localStorage.getItem("png2ansi-max-work-units"));if(Number.isSafeInteger(savedMax)&&savedMax>0)maxWorkUnits=savedMax;}catch{}$("#max-work-units").value=maxWorkUnits;
 renderControls();publishWorkerHealth();setBusy(false);
-window.__PNG2ANSI_TEST__={offline:true,version:"0.4.0",defaults:PNG2ANSI.clone(PNG2ANSI.DEFAULTS),loadSource,importProfile,loadReferences,clearReferences,bundledSampleFile,schedule,cancelConversion,setEngine,applyTheme,
+window.__PNG2ANSI_TEST__={offline:true,version:"0.5.0",defaults:PNG2ANSI.clone(PNG2ANSI.DEFAULTS),loadSource,importProfile,loadReferences,clearReferences,bundledSampleFile,schedule,cancelConversion,setEngine,applyTheme,
   get theme(){return document.documentElement.dataset.theme;},get maxWorkUnits(){return maxWorkUnits;},get config(){return PNG2ANSI.clone(config);},get references(){return refs.length;},get sourceName(){return sourceFile?.name||null;},get job(){return job;},get pendingProfileReads(){return pendingProfileReads;},get workerStats(){return{...workerStats};},
   get result(){return lastResult?{config:PNG2ANSI.clone(lastResult.config),width:lastResult.width,height:lastResult.height,cells:lastResult.cells,diagnostics:lastResult.diagnostics,workUnits:lastResult.workUnits}:null;},
   get baseline(){return lastBaseline?{config:PNG2ANSI.clone(lastBaseline.config),width:lastBaseline.width,height:lastBaseline.height,cells:lastBaseline.cells,workUnits:lastBaseline.workUnits}:null;}};

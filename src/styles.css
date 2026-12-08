@@ -148,3 +148,8 @@ button:focus-visible,.button:focus-within,select:focus-visible,input:focus-visib
 @media(max-width:760px){.workbench.comparing{grid-template-columns:1fr}.workbench.comparing .source-panel{grid-column:auto}.workbench.comparing .source-panel .stage{height:260px}.workspace-toolbar{gap:8px}.workspace-toolbar label{flex:1 1 240px}.workspace-toolbar select{flex:1;min-width:0}.workspace-toolbar .compare-control{flex:1 1 200px}.workspace-toolbar .job-actions{flex:1 1 auto}.workspace-toolbar .job-actions button{flex:1}.synthesis-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.diagnostics-panel>summary{flex-wrap:wrap}.synthesis-heading{align-items:flex-start;flex-wrap:wrap}}
 @media(max-width:480px){.synthesis-grid{gap:8px}.synthesis-grid .field label{font-size:8px}.synthesis-grid .range-edit{gap:2px}.synthesis-grid .range-field .range-number{width:6ch}.workspace-toolbar label{font-size:9px}.workspace-toolbar select{font-size:9px}#diagnostics-body{overflow:auto}.status-wrap{max-width:65%;font-size:8px}}
 @media(prefers-reduced-motion:reduce){.override-go.required:not(:disabled){animation:none}.progress i{transition:none}}
+
+/* Keep complete numeric values visible beside native browser spinner gutters. */
+.field input[type=number]{min-width:10ch;font-size:10px}
+.synthesis-grid .range-field .range-number{width:10ch;min-width:10ch}
+.work-limit input{width:22ch;min-width:22ch;font-size:10px}
