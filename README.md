@@ -73,6 +73,11 @@ help distinguish useful texture from arbitrary glyph noise.
 See [the synthesis objective and bounds](docs/COHERENT-SYNTHESIS.md),
 [glyph and source descriptors](docs/GLYPH-STRUCTURE.md), and the
 [shared synthesis contract](docs/STRUCTURAL-SYNTHESIS-CONTRACT.md).
+The [source-supported connection objective](docs/SHARED-PORT-SYNTHESIS.md)
+documents actual repaired joins, their bounded cost, and remaining curve and
+texture tradeoffs. [Artwork diagnostics](docs/ARTWORK-DIAGNOSTICS.md) explain
+why pixel error, cell-average colour, local continuity and visual judgment
+must be considered separately.
 
 ## Shared and experimental profiles
 
@@ -174,7 +179,10 @@ python scripts/qualification/run_campaign.py --browser chromium --repeat 2
 
 The `structural qualification` Actions workflow runs the complete original
 baseline, both browser campaigns, legacy identity comparison and gallery
-packaging. It publishes evidence on an isolated `evidence/structural-002-*`
+packaging, plus a production-worker envelope with explicit larger ceilings and
+refusal cases. A separate compatibility campaign compares both legacy styles
+under their original defaults, version-1 migration, Derez, all three nonlinear
+filters and an alternate sampling grid. It publishes evidence on an isolated `evidence/structural-002-*`
 branch as well as a downloadable artifact. Incomplete or failed runs remain
 visible; their files are not a passing qualification. The experimental PR
 remains a Draft while visual and browser findings are addressed.

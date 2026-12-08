@@ -75,6 +75,16 @@ normalized edge confidence; smooth ramps therefore remain sparse instead of
 becoming full white sheets. Architectural linework combines thin contours
 with weaker adjacent support, and suppresses incoherent high-frequency ink.
 
+Mechanical ink and architecture also penalize missing shared ink where the
+source supports a line crossing the cell boundary. A separable endpoint term
+is incorporated into the unary cost before initialization; the full pair term
+uses the smaller of the two actual rendered face occupancies. Source direction
+and coherence gate both terms. This addresses a limitation of difference-only
+seam costs, which can assign zero mismatch to two missing endpoints. The other
+six modes do not allocate these buffers or evaluate these terms. See
+[the shared-port study](SHARED-PORT-SYNTHESIS.md) for actual local join repairs
+and the measured noise/reconstruction tradeoff.
+
 Alternating coordinate descent updates one cell at a time and accepts only
 a strict decrease of its local contribution to the fixed global objective.
 The measured total energy is therefore nonincreasing. Optional inspection
@@ -98,24 +108,29 @@ when the browser work ceiling is overridden. The parent pipeline separately
 budgets decoding, preprocessing, raster masks, preview and export. Regional
 JavaScript arrays and sorting indices are included conservatively.
 
-With the recovered structure/core implementations, default 80×40 / 4×8 /
+With the final integrated structure/core implementations, default 80×40 / 4×8 /
 224-mask synthesis with mixture-aware colour selection uses 115,996,232
 units; the complete current parent-pipeline default estimate, including the
 enabled nonlinear filter, is 123,540,168. Ink modes omit the volume-only
-mixture-centroid search and use 112,822,600 synthesis units; their complete
-default estimate is 120,366,536. These figures were evaluated under Node
+mixture-centroid search and have at most two colour pairs per shortlisted glyph,
+because their only legal background is black. Including shared-port preparation,
+endpoint initialization and refinement, they use 114,499,400 synthesis units;
+their complete default estimate is 122,043,336. These figures were evaluated under Node
 against the current parent core. The unchanged
 default ceiling remains 125,000,000. These are deterministic estimates,
 not measured latency or peak process memory.
 
 ## Qualification evidence and limits
 
-The current synthesis suite contains eighteen Node tests covering exact legal-cell
+The current synthesis and shared-port suites contain twenty-one Node tests covering exact legal-cell
 reconstruction, flat tones, reference restrictions, regional palette caps,
 deterministic repetition, nonincreasing optimisation energy, distinct modes,
 invalid inputs, bounded candidate work, memory guards, isoluminant structure,
 ink amplitude, vocabulary permutation, boundary integration, native fine-mark
-suppression and muted-hue preservation. Browser/font qualification is provided
+suppression, muted-hue preservation, ink colour-pair cardinality and the complete
+endpoint/shared-port objective. Four additional replay tests check core-setting
+rejection, captured-geometry refusal, complete-pipeline workload enforcement and
+exact packed-mask byte lengths. Browser/font qualification is provided
 by the parent campaign; pure-JavaScript tests do not establish rasterizer parity
 or universal aesthetic improvement.
 
@@ -191,6 +206,13 @@ palette-cap checkpoint its ANSI bytes and decoded PNG RGB pixels
 matched the actual Firefox conversion exactly. It is an algorithm experiment
 harness, not a claim of independent browser rasterization parity.
 
+The [source-pinned tone studies](../evidence/tone-studies/README.md) include exact
+before/after ANSI, PNG and profile pairs, compressed browser IR, historical
+source snapshots and a replay command. Pixel error and cell-mean colour error
+are both reported: deliberate halftone can raise the former while reducing the
+latter. The [volume review](../evidence/volume-review/README.md) records native and
+enlarged inspection of the actual hosted browser outputs, including weak cases.
+
 The comparative campaign observed quieter machinery openings, restored warm
 machine inserts, green foliage and warm petals, and more coherent blue/teal
 landscape planes. The same experiments also expose limits: muted areas can
@@ -217,5 +239,4 @@ blue-gray stipple in a machinery background that a stricter objective made
 black. This is an explicit volume/texture tradeoff; mechanical-ink retains its
 separate sparse black-background target, and a lower texture setting makes
 volume output quieter. Fine leaflets can still merge into broad groups at
-80×40 cells. Three separate replay tests verify core-setting rejection,
-capture-geometry refusal and complete-pipeline workload enforcement.
+80×40 cells.

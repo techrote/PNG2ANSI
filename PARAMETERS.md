@@ -23,7 +23,7 @@ values from imported JSON. Defaults belong to the new explicit engine only.
 | `synthesis.structure` | 0.75 | 0–2 | Weights meaningful shape, contour and directional evidence. | Stronger values can sacrifice tone fidelity for structure. |
 | `synthesis.coherence` | 0.55 | 0–2 | Couples neighbours through source-relative rendered boundaries and colour residuals. | Refinement needs passes above zero; does not force genuine source boundaries flat. |
 | `synthesis.abstraction` | 0.30 | 0–1 | Simplifies low-frequency planes and suppresses excess detail according to the selected mode. | High values deliberately discard source texture. |
-| `synthesis.continuity` | 0.65 | 0–2 | Strengthens directional and boundary agreement across cells. | Actual masks and cell aspect determine compatibility. |
+| `synthesis.continuity` | 0.65 | 0–2 | Strengthens directional agreement and source-supported shared ink at cell boundaries. | Ink modes also prepare endpoint costs before the first pass; actual masks and cell aspect determine compatibility. |
 | `synthesis.palette_size` | 8 | 2–16, integer | Maximum classic colours allowed within a region. | A legal background is included in the budget; different regions may use different colours. |
 | `synthesis.texture` | 0.25 | 0–1 | Controls retention of fine residual texture and discourages unsupported glyph complexity. | Start low for outlines and raise only where the material benefits. |
 | `synthesis.detail` | 1 | 0–2 | Gives salient or subgrid detail more candidate search. | Full-resolution fallback is capped at `floor(cells × min(0.5, detail × 0.25))`. |
@@ -47,6 +47,15 @@ Font masks are deduplicated by the established renderer. The synthesis engine
 uses the retained real masks and cannot recover detail absent from them. It
 does not assume box-drawing characters always meet the cell edge. Optimizer
 energy is only comparable between passes of one fixed configuration.
+
+Texture restraint uses native glyph variance as well as the fitting sample
+grid. Distributed tonal masks can retain real source hue through regular
+foreground/background halftones; lower character noise does not necessarily
+mean a flat surface. The [shared-port objective](docs/SHARED-PORT-SYNTHESIS.md)
+adds explicit ink presence in mechanical and architectural modes without
+extending any glyph pixels. Its endpoint preparation is included even when
+passes is zero. Use zero versus two passes to inspect refinement within the
+same objective, and judge the native preview alongside the diagnostics.
 
 ## Top level and canvas
 

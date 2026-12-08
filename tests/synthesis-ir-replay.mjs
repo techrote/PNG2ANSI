@@ -23,7 +23,8 @@ const c=config.canvas,glyphCount=ir.masks?.codes?.length,estimate=scope.PNG2ANSI
 if(ir.masks.size!==c.cell_width*c.cell_height||ir.masks.lowSize!==c.sample_width*c.sample_height)throw new Error("Captured glyph dimensions do not match the validated canvas");
 const source={width:ir.source.width,height:ir.source.height,pixels:new Uint8ClampedArray(Buffer.from(ir.source.pixelsBase64,"base64"))};
 if(ir.masks.endian!=="little")throw new Error("Only explicitly little-endian exported Float32 masks are supported");
-const unpack=(encoded,size)=>{const bytes=Buffer.from(encoded,"base64"),values=new Float32Array(bytes.length/4);for(let i=0;i<values.length;i++)values[i]=bytes.readFloatLE(i*4);if(values.length!==ir.masks.codes.length*size)throw new Error("Packed mask length mismatch");return ir.masks.codes.map((_,i)=>values.subarray(i*size,(i+1)*size));};
+const unpack=(encoded,size)=>{const bytes=Buffer.from(encoded,"base64");if(bytes.length!==ir.masks.codes.length*size*4)throw new Error("Packed mask byte length mismatch");const values=new Float32Array(bytes.length/4);for(let i=0;i<values.length;i++)values[i]=bytes.readFloatLE(i*4);if(values.length!==ir.masks.codes.length*size)throw new Error("Packed mask length mismatch");return ir.masks.codes.map((_,i)=>values.subarray(i*size,(i+1)*size));};
+if(new Set(ir.masks.codes).size!==ir.masks.codes.length)throw new Error("Captured CP437 mask codes must be unique");
 const masks={codes:ir.masks.codes,hi:unpack(ir.masks.data,ir.masks.size),low:unpack(ir.masks.lowData,ir.masks.lowSize)};
 const start=performance.now(),result=scope.PNG2ANSISynthesis.fit(source,masks,config,null,{palette:ir.palette||api.PALETTE,inspect:true}),fitMs=performance.now()-start,ansi=api.ansiBytes(masks,result,config),width=c.columns*c.cell_width,height=c.rows*c.cell_height,rgb=Buffer.alloc(width*height*3),palette=ir.palette||api.PALETTE;
 for(let cell=0;cell<result.chosen.length;cell++){

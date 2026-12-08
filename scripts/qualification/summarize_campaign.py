@@ -16,6 +16,8 @@ DEFAULT = ROOT / "evidence/structural-synthesis-002"
 METRICS = {
     "rgbRMSE": "RGB RMSE",
     "meanDeltaE76": "CIE76 colour error",
+    "cellMeanSRGBRMSE": "Cell-mean sRGB error",
+    "cellMeanDeltaE76": "CIE76 of cell-mean sRGB",
     "sourceEdgeContinuitySupport": "Crossing-edge support",
     "sourceRelativeSeamMAE": "Source-relative seam error",
     "isolatedGlyphFraction": "Isolated glyph fraction",
@@ -90,11 +92,13 @@ def main():
     args = parser.parse_args()
     out = args.evidence
     browsers = {name: data for name in ("chromium", "firefox") if (data := browser_summary(out / name))}
+    controls = {name: data for name in ("chromium", "firefox") if (data := browser_summary(out / ("control-" + name)))}
     interaction = read(out / "browser/report.json")
     envelope = read(out / "envelope/report.json")
     result = {
-        "formatVersion": 1, "harnessSHA256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        "formatVersion": 2, "harnessSHA256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "browsers": browsers,
+        "legacyControls": controls,
         "interaction": {"status": interaction.get("status"), "htmlSHA256": interaction.get("artifact_sha256"),
                         "cases": {b["browser"]: len(b["cases"]) for b in interaction.get("browsers", [])}} if interaction else None,
         "envelope": {"status": envelope.get("status"), "htmlSHA256": envelope.get("htmlSHA256"),
@@ -103,10 +107,12 @@ def main():
         "limits": ["Reported latency is the actual converter call through PNG creation. Last-repeat values use a warm worker/mask cache; first-repeat values are also retained.",
                    "Summed browser child RSS includes engine, renderer and Playwright processes and can double-count shared pages. It is not converter allocation or the managed-memory bound.",
                    "Metrics compare to the source and can penalize deliberate abstraction. Local seam support does not establish global connected contours.",
+                   "Cell-mean colour metrics average encoded sRGB within character cells. They distinguish coarse colour from glyph texture, but do not simulate linear-light display mixing or human visual acuity.",
                    "Determinism is tested within a browser and raster mask bank. This report does not claim cross-browser font rasterization or new Python-engine parity.",
                    "The collection has fourteen sources, mostly controlled illustrations, plus one real portrait photograph. It does not establish broad photographic generalization."],
     }
     hashes = {data["htmlSHA256"] for data in browsers.values()}
+    hashes.update(data["htmlSHA256"] for data in controls.values())
     for stage in (result["interaction"], result["envelope"]):
         if stage and stage["htmlSHA256"]:
             hashes.add(stage["htmlSHA256"])
@@ -119,6 +125,10 @@ def main():
                 and not b["networkAttempts"] for b in browsers.values())
         and bool(interaction and interaction.get("status") == "PASS")
         and bool(envelope and envelope.get("status") == "PASS")
+        and set(controls) == {"chromium", "firefox"}
+        and all(b["legacy"]["outputs"] == 12 and b["legacy"]["repeatConversions"] >= 24
+                and b["legacy"]["formatAndPreviewValid"] and b["legacyIdentity"]["passed"]
+                and b["legacyIdentity"]["cases"] == 12 and not b["networkAttempts"] for b in controls.values())
         and result["singleArtifactAcrossAvailableStages"])
     out.mkdir(parents=True, exist_ok=True)
     (out / "SUMMARY.json").write_text(json.dumps(result, indent=2) + "\n")
@@ -132,6 +142,14 @@ def main():
         e, b = data["experimental"], data["legacy"]
         lines += [f"| {name} {data['version']} | {e['outputs']} / {e['repeatConversions']} | {b['outputs']} / {b['repeatConversions']} | {data['legacyIdentity']['cases']} ({'pass' if data['legacyIdentity']['passed'] else 'incomplete'}) | {number(e['lastRepeatMedianMs'])} / {number(e['lastRepeatMaxMs'])} ms | {number(e['peakSummedChildRSSBytes']/1048576 if e['peakSummedChildRSSBytes'] else None)} MiB |"]
     lines += ["", "The original legacy source was also run twice per case. Its ANSI bytes, preview pixels and effective profiles are compared independently against the current legacy path. Each current output is parsed as classic CP437/SGR and rendered independently from the actual raster masks.", "",
+              "## Preserved legacy controls", "",
+              "A separate two-source campaign exercises both legacy styles with unchanged default profiles, version-1 migration plus Derez and alpha-trimmed filtering, and an alternate sample grid with optimal-estimation filtering. The defaults exercise edge-enhancement filtering. Both source revisions run every requested profile twice.", "",
+              "| Browser | Current compatibility outputs / executions | Original ANSI/profile/pixel identities |", "| --- | ---: | ---: |"]
+    for name, data in controls.items():
+        lines += [f"| {name} {data['version']} | {data['legacy']['outputs']} / {data['legacy']['repeatConversions']} | {data['legacyIdentity']['cases']} ({'pass' if data['legacyIdentity']['passed'] else 'incomplete'}) |"]
+    if not controls:
+        lines += ["| unavailable | unavailable | unavailable |"]
+    lines += ["",
               "## Authoring and computational envelope", ""]
     for label, stage in (("Interaction", result["interaction"]), ("Envelope", result["envelope"])):
         lines += [f"{label}: **{stage['status']}**; cases {stage['cases']}." if stage else f"{label}: unavailable.", ""]

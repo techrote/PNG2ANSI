@@ -2,6 +2,21 @@
 
 `scripts/qualification/analyze_artwork.py` adds two complementary measurements to the campaign. Neither is an artistic quality score. Existing reconstruction, colour, seam and glyph statistics remain intact.
 
+## Pixel error and cell-average colour
+
+The campaign reports ordinary full-preview RGB RMSE and CIE76 colour error,
+plus `cellMeanSRGBRMSE` and `cellMeanDeltaE76`. For the latter pair, each
+character cell is reduced to its arithmetic mean encoded-sRGB colour in both
+source and output. RGB RMSE or CIE76 is then evaluated on those colour grids.
+Both scales remain visible: a regular cyan/black halftone can restore a dark
+teal cell mean while increasing pixel error and visible stipple. Conversely,
+a constant grey field can have quiet pixels while losing source hue.
+
+These cell-average diagnostics measure coarse colour separately from glyph
+texture. They do not simulate linear-light display mixing, viewing distance,
+visual acuity or semantic detail, and should not be described as a complete
+perceptual model. No weighted aggregate quality score is calculated.
+
 ## Palette contributions from actual glyph coverage
 
 `coverage_metrics(cells, masks)` accepts parsed two-dimensional `codes`, `fg`, `bg` arrays and a dictionary of actual raster glyph masks. For cell *i*, let αᵢ be the mask's mean occupancy, including antialiasing. Its foreground contributes αᵢ to its palette entry and its background contributes 1−αᵢ. Summed mass is normalised over all cells. The function reports the four largest palette contributions, entropy, effective palette count (2 raised to the entropy), and the complete contribution histogram. It also returns the original equal-weight attribute concentration under the explicit name `attributePaletteConcentration4`.

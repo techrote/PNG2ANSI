@@ -9,14 +9,19 @@ from parsed ANSI and checked pixel for pixel against the replay previews.
 The [topology-study evidence directory](../evidence/structural-synthesis-002/topology-study/)
 contains the actual-mask atlas, port measurements, raw metric comparisons,
 native ANSI/PNG outputs and profiles. Repeated cell arrays and palette arrays
-are omitted; ANSI preserves the cells. The complete research snapshots remain
-recoverable in research commit `4a74e79` and the full evidence archive. These
-are intermediate experiments, separate from the final qualified gallery.
+are omitted; ANSI preserves the cells. The complete research snapshots are included as actual files in the full
+evidence replay archive; local research commit `4a74e79` is only a historical
+identifier, not a remotely required dependency. These are intermediate
+experiments, separate from the final qualified gallery. The accepted later
+[shared-port and endpoint integration](SHARED-PORT-SYNTHESIS.md) has its own
+matched controls and provenance.
 
 ## A physical limit of the default font geometry
 
-At 8×16 cells and font size 14, **all 218 exported glyph masks have zero
-occupancy on their final row, y=15**. Size 15 has the same empty row. The vertical
+At 8×16 cells and font size 14, **every exported glyph mask has zero
+occupancy on its final row, y=15** in both hosted browsers: 217 glyphs in
+Chromium and 218 in Firefox. The separate Firefox size-15 capture has the same
+empty row; size 15 was not independently checked in Chromium. The vertical
 line, double line, full block and downward box corners therefore cannot form a
 literal vertical foreground connection over black backgrounds in those masks.
 Horizontal line and corner connections are possible. This is a measured raster
@@ -26,6 +31,8 @@ At the same 8×16 cells with the explicit font-size-16 profile, those vertical
 ports reach both faces. The full-block mask is then exactly one everywhere.
 Examples below sum the pointwise minimum occupancy at opposing faces; zero
 means no shared occupied pixel.
+
+The following original three-size table uses the Firefox captures.
 
 | Glyph byte | Size 14 vertical overlap | Size 15 vertical overlap | Size 16 vertical overlap |
 |---|---:|---:|---:|
@@ -39,6 +46,30 @@ font-size-16 comparison must use that explicit profile for both legacy and
 experimental results. Default profiles and glyph masks are not altered. Font
 size alone improves the physical connection opportunity; its effect must not
 be attributed to the optimiser.
+
+## Hosted cross-browser mask qualification
+
+The earlier mask observation was repeated against both actual hosted font14
+mask banks and both actual hosted font16 banks. These are worker-exported
+raster arrays, not recreated font rendering. Values below are equal-coordinate
+opposing-face occupancy sums. Full block219 is exactly1 everywhere at font16
+in both engines; its final row is entirely0 at font14 in both.
+
+| Browser and font size | Glyphs | Glyphs reaching bottom row | Byte179 vertical overlap | Byte196 horizontal overlap |
+|---|---:|---:|---:|---:|
+| Chromium,14 | 217 | 0 | 0 | 1.278431 |
+| Firefox,14 | 218 | 0 | 0 | 0.741176 |
+| Chromium,16 | 217 | 38 | 1.341177 | 1.447059 |
+| Firefox,16 | 218 | 39 | 1.254902 | 1.345098 |
+
+The [browser-mask record](../evidence/structural-synthesis-002/topology-study/browser-mask-ports.json)
+retains exact NPZ file, mask-array, bundled-font, source-HTML, profile and
+source-report SHA256 hashes, plus browser versions and additional measured
+line/block ports. Different glyph counts and antialiased port strengths are
+real browser raster differences. Thus the font16 opportunity is observed in
+both engines, while final artwork must still be compared within each engine.
+A mask having compatible ports alone does not establish that an optimiser
+selects a connected arrangement.
 
 ## Directional unary experiment
 

@@ -1,0 +1,260 @@
+{
+  "press-before": {
+    "fixture": "01-press",
+    "capture": "press-font14",
+    "variant": "palette-cap",
+    "synthesisSHA256": "9ec126011f9c4eac50569760d68030ca2e0860a4392d1b837a4f72977f1bf075",
+    "ansiSHA256": "ec952d479cefaf7d3d21f8d9027935a54dbcc920033dbb568c63d23ab3acf683",
+    "rgbSHA256": "e2d73c230187eb70ffc99bc6584d6114a93de793945f912877dfd35d97bfad2c",
+    "workUnits": 101044448,
+    "managedMemoryEstimateBytes": 125382220,
+    "nodeFitMs": 4471.1347749999995,
+    "pixelRGB_RMSE_vs_nearestExpandedCapture": 36.3164408069419,
+    "crop": {
+      "xyxy": [
+        168,
+        152,
+        272,
+        224
+      ],
+      "sourceMeanRGB": [
+        26.0,
+        44.0,
+        55.0
+      ],
+      "outputMeanRGB": [
+        17.99652777777778,
+        17.273771367521366,
+        18.099893162393162
+      ],
+      "outputRGBStd": 20.284824113413706,
+      "meanDeltaE76": 15.349151392028958
+    },
+    "metrics": {
+      "pixelVsNearestExpandedCapture": {
+        "rgbRMSE": 36.3164408069419,
+        "meanDeltaE76": 17.564005329808168
+      },
+      "cellMean": {
+        "rgbRMSE": 23.582330630073784,
+        "meanDeltaE76": 13.716864328777447
+      },
+      "cellMeanDefinition": "Arithmetic sRGB mean per character cell, then RGB RMSE / D65 CIE76 Lab distance; source uses captured sample pixels and output uses actual native glyph pixels."
+    }
+  },
+  "press-after": {
+    "fixture": "01-press",
+    "capture": "press-font14",
+    "variant": "uniform-tones",
+    "synthesisSHA256": "ed4834158fb906735075075c82a32f27d36c980ce7f053cd793997bdd2f6fc96",
+    "ansiSHA256": "f54e844c8a0f7680d9fdd8b0df8b72f23fe8476ff7ee1c34043676b7d96f9c26",
+    "rgbSHA256": "7e3ea09a8ec0ff900927de733523417adc26e85fdf47c35e090e0606ad40febc",
+    "workUnits": 118516848,
+    "managedMemoryEstimateBytes": 125448076,
+    "nodeFitMs": 6550.422591,
+    "pixelRGB_RMSE_vs_nearestExpandedCapture": 38.589800310292894,
+    "crop": {
+      "xyxy": [
+        168,
+        152,
+        272,
+        224
+      ],
+      "sourceMeanRGB": [
+        26.0,
+        44.0,
+        55.0
+      ],
+      "outputMeanRGB": [
+        17.502270299145298,
+        28.451121794871796,
+        36.90371260683761
+      ],
+      "outputRGBStd": 37.38792827113604,
+      "meanDeltaE76": 7.597060246147564
+    },
+    "metrics": {
+      "pixelVsNearestExpandedCapture": {
+        "rgbRMSE": 38.589800310292894,
+        "meanDeltaE76": 17.76930235974326
+      },
+      "cellMean": {
+        "rgbRMSE": 20.363053387420102,
+        "meanDeltaE76": 10.42895178605454
+      },
+      "cellMeanDefinition": "Arithmetic sRGB mean per character cell, then RGB RMSE / D65 CIE76 Lab distance; source uses captured sample pixels and output uses actual native glyph pixels."
+    }
+  },
+  "fern-before": {
+    "fixture": "06-fern",
+    "capture": "fern-font16",
+    "variant": "native-tones",
+    "synthesisSHA256": "e8ad82d307c8bc0487b167a5793ba39bb6fabbd0bb96c9052b794563e4316d67",
+    "ansiSHA256": "771676f8725172ed22e078d0a8d2728fab4e33a9b7e23ae2bff5210007132015",
+    "rgbSHA256": "d72c1c5326ce53846edbcac5069e606a0815c508218251208ef4a7af7e024ffd",
+    "workUnits": 117629632,
+    "managedMemoryEstimateBytes": 125448076,
+    "nodeFitMs": 6633.356971,
+    "pixelRGB_RMSE_vs_nearestExpandedCapture": 34.350257608261195,
+    "crop": {
+      "xyxy": [
+        280,
+        256,
+        336,
+        320
+      ],
+      "sourceMeanRGB": [
+        24.998883928571427,
+        55.47544642857143,
+        51.0625
+      ],
+      "outputMeanRGB": [
+        59.051339285714285,
+        59.18080357142857,
+        59.279017857142854
+      ],
+      "outputRGBStd": 37.92220146742563,
+      "meanDeltaE76": 13.288799727056775
+    },
+    "metrics": {
+      "pixelVsNearestExpandedCapture": {
+        "rgbRMSE": 34.350257608261195,
+        "meanDeltaE76": 20.132652182692297
+      },
+      "cellMean": {
+        "rgbRMSE": 26.420574078032118,
+        "meanDeltaE76": 16.325071289334346
+      },
+      "cellMeanDefinition": "Arithmetic sRGB mean per character cell, then RGB RMSE / D65 CIE76 Lab distance; source uses captured sample pixels and output uses actual native glyph pixels."
+    }
+  },
+  "fern-after": {
+    "fixture": "06-fern",
+    "capture": "fern-font16",
+    "variant": "uniform-tones",
+    "synthesisSHA256": "ed4834158fb906735075075c82a32f27d36c980ce7f053cd793997bdd2f6fc96",
+    "ansiSHA256": "63e13d6f6f63186bb26b62c6a116d95b5aed9be59f6a2c97a105abbc089ff06c",
+    "rgbSHA256": "c48d2854abd8e81c2ea1faadad424b82e5b2bfd42bdc36760eb1cf9d745cfade",
+    "workUnits": 118516848,
+    "managedMemoryEstimateBytes": 125448076,
+    "nodeFitMs": 8183.237841,
+    "pixelRGB_RMSE_vs_nearestExpandedCapture": 45.67093010447754,
+    "crop": {
+      "xyxy": [
+        280,
+        256,
+        336,
+        320
+      ],
+      "sourceMeanRGB": [
+        24.998883928571427,
+        55.47544642857143,
+        51.0625
+      ],
+      "outputMeanRGB": [
+        26.46875,
+        46.375,
+        46.375
+      ],
+      "outputRGBStd": 49.518513960198646,
+      "meanDeltaE76": 6.06963697011625
+    },
+    "metrics": {
+      "pixelVsNearestExpandedCapture": {
+        "rgbRMSE": 45.67093010447754,
+        "meanDeltaE76": 21.86248281425229
+      },
+      "cellMean": {
+        "rgbRMSE": 13.631294160864936,
+        "meanDeltaE76": 7.433282530123114
+      },
+      "cellMeanDefinition": "Arithmetic sRGB mean per character cell, then RGB RMSE / D65 CIE76 Lab distance; source uses captured sample pixels and output uses actual native glyph pixels."
+    }
+  },
+  "valley-default": {
+    "fixture": "05-valley",
+    "capture": "valley-font16",
+    "variant": "uniform-tones",
+    "synthesisSHA256": "ed4834158fb906735075075c82a32f27d36c980ce7f053cd793997bdd2f6fc96",
+    "ansiSHA256": "149f9451be2acfa8b405ded3e5bc4ca0c5de3725becb914cbc5ecd510d4d57da",
+    "rgbSHA256": "8fc997a6cf1cb94329bb485d0bfb061fa593426b77aa744a1c080a74a04aba39",
+    "workUnits": 118516848,
+    "managedMemoryEstimateBytes": 125448076,
+    "nodeFitMs": 5677.66249,
+    "pixelRGB_RMSE_vs_nearestExpandedCapture": 41.8574398621069,
+    "crop": {
+      "xyxy": [
+        240,
+        0,
+        440,
+        224
+      ],
+      "sourceMeanRGB": [
+        112.529375,
+        120.70267857142858,
+        112.64366071428572
+      ],
+      "outputMeanRGB": [
+        120.02040178571428,
+        119.89537946428571,
+        117.79636160714286
+      ],
+      "outputRGBStd": 24.046831261848777,
+      "meanDeltaE76": 4.8933270096477655
+    },
+    "metrics": {
+      "pixelVsNearestExpandedCapture": {
+        "rgbRMSE": 41.8574398621069,
+        "meanDeltaE76": 19.63870260710267
+      },
+      "cellMean": {
+        "rgbRMSE": 17.354156681468545,
+        "meanDeltaE76": 10.290544012720995
+      },
+      "cellMeanDefinition": "Arithmetic sRGB mean per character cell, then RGB RMSE / D65 CIE76 Lab distance; source uses captured sample pixels and output uses actual native glyph pixels."
+    }
+  },
+  "valley-all16": {
+    "fixture": "05-valley",
+    "capture": "valley-font16",
+    "variant": "full-palette-ablation",
+    "synthesisSHA256": "a0f6f9b1ffce8341ce9e33cc99f3b0c598c3939b879fafd2580b4684a17ab5d0",
+    "ansiSHA256": "1041ad49e411536ec14fa33d964491aa323a508a8363a4fa124e8cc5de417963",
+    "rgbSHA256": "09c69b4327f9ac6cc2f25cf4e904a26cfcd15428b4a49b158da5bb06694c29bb",
+    "workUnits": 124861552,
+    "managedMemoryEstimateBytes": 125448076,
+    "nodeFitMs": 6197.349989,
+    "pixelRGB_RMSE_vs_nearestExpandedCapture": 41.253973313216804,
+    "crop": {
+      "xyxy": [
+        240,
+        0,
+        440,
+        224
+      ],
+      "sourceMeanRGB": [
+        112.529375,
+        120.70267857142858,
+        112.64366071428572
+      ],
+      "outputMeanRGB": [
+        120.48283482142857,
+        120.34602678571429,
+        118.13618303571428
+      ],
+      "outputRGBStd": 23.458038845097686,
+      "meanDeltaE76": 4.872881238280932
+    },
+    "metrics": {
+      "pixelVsNearestExpandedCapture": {
+        "rgbRMSE": 41.253973313216804,
+        "meanDeltaE76": 20.158737036335022
+      },
+      "cellMean": {
+        "rgbRMSE": 16.979184924281626,
+        "meanDeltaE76": 10.776763649773539
+      },
+      "cellMeanDefinition": "Arithmetic sRGB mean per character cell, then RGB RMSE / D65 CIE76 Lab distance; source uses captured sample pixels and output uses actual native glyph pixels."
+    }
+  }
+}

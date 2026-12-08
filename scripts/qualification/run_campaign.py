@@ -102,6 +102,8 @@ def metrics(source, preview, cells, c, masks=None):
     if cols>2:second.append(np.abs(residual[:,2:]-2*residual[:,1:-1]+residual[:,:-2]).mean())
     if rows>2:second.append(np.abs(residual[2:]-2*residual[1:-1]+residual[:-2]).mean())
     result=dict(rgbRMSE=float(np.sqrt(np.mean((ref-out)**2))),meanDeltaE76=float(np.linalg.norm(srgb_lab(ref)-srgb_lab(out),axis=2).mean()),
+                cellMeanSRGBRMSE=float(np.sqrt(np.mean((srcmeans-means)**2))),
+                cellMeanDeltaE76=float(np.linalg.norm(srgb_lab(srcmeans)-srgb_lab(means),axis=2).mean()),
                 directionalRetention=direction,sourceRelativeSeamMAE=float(np.mean(seams)),
                 isolatedGlyphFraction=float((~neighbor_equal).mean()),glyphEntropyBits=float(-(p*np.log2(p)).sum()),
                 glyphCount=int((counts>0).sum()),paletteConcentration4=float(np.sort(colors)[-4:].sum()/colors.sum()),
@@ -119,7 +121,21 @@ def common_profile():
                 image=dict(brightness=1,contrast=1,saturation=1,gamma=1,sharpness=1),nl_filter=dict(enabled=False))
 
 
-def cases_for(fixture, baseline_only):
+def cases_for(fixture, baseline_only, profile_set='gallery'):
+    if profile_set=='legacy-controls':
+        # Qualify preserved defaults and actual v1/Derez/NL preprocessing,
+        # separately from the neutral, explicitly font16 artwork gallery.
+        for style in ['photographic','industrial']:
+            yield f'legacy-{style}-defaults',dict(schema_version=2,style=style)
+            yield f'legacy-{style}-v1-alpha-derez',dict(schema_version=1,style=style,
+                derez=dict(enabled=True,width=96,height=80),
+                nl_filter=dict(enabled=True,mode='alpha-trimmed-mean',radius=.55,alpha=.42),
+                image=dict(brightness=1.05,contrast=.95,saturation=.9,gamma=1.3,sharpness=1.1))
+            yield f'legacy-{style}-optimal-aspect',dict(schema_version=2,style=style,
+                canvas=dict(columns=64,rows=32,sample_width=3,sample_height=6),
+                nl_filter=dict(enabled=True,mode='optimal-estimation',radius=.85,alpha=.65),
+                image=dict(brightness=.95,contrast=1.1,saturation=.8,gamma=.9,sharpness=.8))
+        return
     common=common_profile()
     for style in ['photographic','industrial']:
         yield f"legacy-{style}",dict(common,style=style)
@@ -133,9 +149,11 @@ def main():
     parser.add_argument('--output',type=Path,default=ROOT/'evidence/structural-synthesis-002/campaign')
     parser.add_argument('--browser',choices=['chromium','firefox'],default='chromium')
     parser.add_argument('--baseline-only',action='store_true');parser.add_argument('--limit',type=int)
+    parser.add_argument('--profile-set',choices=['gallery','legacy-controls'],default='gallery')
     parser.add_argument('--fixtures',nargs='*');parser.add_argument('--repeat',type=int,default=1)
     parser.add_argument('--modes',nargs='*');parser.add_argument('--export-ir',action='store_true',help='Export actual browser masks and preprocessed source for deterministic offline analysis.');args=parser.parse_args();args.output.mkdir(parents=True,exist_ok=True)
     fixtures=json.loads((ROOT/'tests/fixtures/structural/manifest.json').read_text())['fixtures']
+    if args.profile_set=='legacy-controls' and not args.fixtures:fixtures=[f for f in fixtures if f['id'] in ['02-panel','14-hopper-photo']]
     if args.fixtures:fixtures=[f for f in fixtures if any(s in f['id'] for s in args.fixtures)]
     if args.limit:fixtures=fixtures[:args.limit]
     records=[];attempts=[]
@@ -156,7 +174,7 @@ def main():
         for fixture in fixtures:
             file=ROOT/fixture['path'];raw=file.read_bytes();source=Image.open(file)
             assert hashlib.sha256(raw).hexdigest()==fixture['sha256']
-            for mode,profile in cases_for(fixture,args.baseline_only):
+            for mode,profile in cases_for(fixture,args.baseline_only,args.profile_set):
                 if args.modes and mode not in args.modes:continue
                 stem=f"{fixture['id']}--{mode}";hashes=[];times=[];peak=0
                 for _ in range(args.repeat):
@@ -183,12 +201,13 @@ def main():
                          elapsedMs=times,peakSummedProcessRSSBytes=peak,workUnits=result['workUnits'],memoryEstimateBytes=result['memoryBytes'],glyphMasks=result['glyphCount'],
                          formatValid=True,previewExportAgreement=agreement,maskBank=mask_bank,repeatCount=args.repeat,metrics=metrics(source,preview,cells,c,masks),diagnostics=result['diagnostics'])
                 records.append(rec);print(f"{stem}: {times[-1]:.1f}ms, {result['workUnits']/1e6:.2f}M units, {hashes[0][:12]}",flush=True)
-                report=dict(browser=args.browser,browserVersion=browser.version,platform=platform.platform(),python=platform.python_version(),
+                report=dict(browser=args.browser,browserVersion=browser.version,platform=platform.platform(),python=platform.python_version(),profileSet=args.profile_set,
                             htmlSHA256=hashlib.sha256(args.html.read_bytes()).hexdigest(),networkAttempts=attempts,browserBackgroundProxy=OFFLINE_PROXY,records=records,
                             notes=['Latency is measured inside the actual browser, from convert call through PNG creation, includes font/masks on first use.',
                                    'RSS is peak summed child-process RSS sampled every 50ms including browser services. Shared pages can be double counted; not a per-algorithm allocation measurement.',
                                    'Metrics compare output to source resized to preview dimensions; no metric is an artistic score.',
-                                   'Curated matched profiles explicitly use font16 in8x16 cells. Application defaults remain font14; both original and current comparisons use the same explicit font geometry.',
+                                   'Cell-mean colour diagnostics average encoded sRGB within each character cell before comparison. They expose coarse colour versus glyph texture, not a calibrated viewing-distance or linear-light perception model.',
+                                   'Gallery profiles use explicit font16 in8x16 cells; the separate legacy-controls set exercises preserved font14 defaults, v1 migration, Derez and all three NL modes. Original and current runs always use identical requested profiles.',
                                    'The collection mixes controlled procedural illustrations, an existing repository image and one public-domain portrait photograph; it does not establish broad photographic generalization.'])
                 temporary=args.output/'report.json.tmp';temporary.write_text(json.dumps(report,indent=2)+'\n');temporary.replace(args.output/'report.json')
         browser.close()

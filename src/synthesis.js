@@ -40,19 +40,21 @@
     const search=G<=COARSE_SHORTLIST?C*fullPerCell:C*coarsePerCell+fullQuota*Math.max(0,fullPerCell-coarsePerCell);
     const work={
       structure:structure.workUnits,
+      sharedPortEndpoints:["mechanical-ink","architecture"].includes(s.mode)?C*2*32+C*K*16*6+C*K*2:0,
+      sharedPorts:["mechanical-ink","architecture"].includes(s.mode)?C*(K+1)*16*6+(C*K*4*s.passes+C*2*(s.passes+1))*16:0,
       target:P*16+C*6*(c.sample_width+c.sample_height+8),
       palette:P*16*3+P*3+C*16*3+regions*((colourSynthesis?16*92*22:0)+16*16*(s.palette_size+4)+4*20),
       nativeDetail:G*(c.cell_width*c.cell_height*8+104),
       multiscale:P*6+G*N*2+C*Math.ceil(Math.log2(Math.max(2,C))),
       search,
-      candidates:C*Q*(s.palette_size*15+2*12+4*52+K*3),
+      candidates:C*Q*(s.palette_size*15+2*12+(colourSynthesis?4:2)*52+K*3),
       boundaries:C*K*EDGE_VALUES*3,
       refinement:C*K*4*s.passes*30,
       objective:C*2*(s.passes+1)*30
     };
     // Float arrays, JS region palettes and sort indices are included conservatively.
     // The caller additionally budgets decoded input, masks, preprocessing and export.
-    const memoryBytes=Math.ceil(structure.memoryBytes+P*12+C*(EDGE_VALUES*4+24+NC*12+24+K*(2+1+1+8+EDGE_VALUES*4+3*4+4))+regions*1120+G*(N*4+NC*4+128)+131072);
+    const memoryBytes=Math.ceil(structure.memoryBytes+P*12+C*(EDGE_VALUES*4+24+NC*12+24+K*(2+1+1+8+EDGE_VALUES*4+3*4+4))+regions*1120+G*(N*4+NC*4+128)+(["mechanical-ink","architecture"].includes(s.mode)?C*(K+1)*16*4:0)+131072);
     return {workUnits:Math.ceil(Object.values(work).reduce((a,b)=>a+b,0)),memoryBytes,breakdown:work};
   }
   function paletteVectors(palette) {
@@ -227,8 +229,10 @@
     const palette=paletteVectors(context.palette||scope.PNG2ANSI?.PALETTE),descriptors=structure.describeGlyphs(masks,c),analysis=structure.analyseStructure(source,config);
     progress?.(.07);
     const target=makeTarget(source,analysis,config,s),regions=regionPalettes(target.pixels,analysis,config,s,palette),features=targetFeatures(target.pixels,config),scale=multiscale(target.pixels,masks,config,s);
+    const outlinePairs=model.target==="ink"||model.target==="linework",targetInk=outlinePairs?new Float32Array(C*16):null;
+    if(outlinePairs)for(let i=0;i<C*16;i++)targetInk[i]=luma(features.edges[i*3],features.edges[i*3+1],features.edges[i*3+2]);
     progress?.(.15);
-    const count=new Uint8Array(C),glyph=new Uint16Array(C*K),foreground=new Uint8Array(C*K),background=new Uint8Array(C*K),unary=new Float64Array(C*K),candidateEdges=new Float32Array(C*K*EDGE_VALUES),candidateMean=new Float32Array(C*K*3),candidateContrast=new Float32Array(C*K),selected=new Uint8Array(C),changes=new Uint8Array(C);
+    const count=new Uint8Array(C),glyph=new Uint16Array(C*K),foreground=new Uint8Array(C*K),background=new Uint8Array(C*K),unary=new Float64Array(C*K),candidateEdges=new Float32Array(C*K*EDGE_VALUES),candidateMean=new Float32Array(C*K*3),candidateInk=outlinePairs?new Float32Array(C*K*16):null,candidateContrast=new Float32Array(C*K),selected=new Uint8Array(C),changes=new Uint8Array(C);
     unary.fill(Infinity);
     const lowMean=descriptors.mean||descriptors.coverage,energy=descriptors.energy||descriptors.squareSum,prior=new Float32Array(G),weights=context.referenceWeights;
     if(weights&&weights.length===G){let total=0;for(const w of weights){if(!Number.isFinite(w)||w<0)throw new Error("Reference weights must be finite non-negative counts");total+=w;}if(!Number.isFinite(total))throw new Error("Reference weight sum must be finite");if(total>0)for(let g=0;g<G;g++)prior[g]=-s.reference_bias*.0012*Math.log1p(weights[g]*G/total);}
@@ -350,10 +354,41 @@
         const at=cell*K+slot,g=glyph[at],f=palette[foreground[at]],b=palette[background[at]];candidateContrast[at]=Math.sqrt(distance(f,b));
         for(let k=0;k<3;k++)candidateMean[at*3+k]=b[k]+lowMean[g]*(f[k]-b[k]);
         for(let e=0;e<16;e++)for(let k=0;k<3;k++)candidateEdges[at*EDGE_VALUES+e*3+k]=b[k]+descriptors.edges[g*16+e]*(f[k]-b[k]);
+        if(outlinePairs)for(let e=0;e<16;e++){const offset=at*EDGE_VALUES+e*3;candidateInk[at*16+e]=luma(candidateEdges[offset],candidateEdges[offset+1],candidateEdges[offset+2]);}
       }
       if(cell%32===0)progress?.(.15+.6*cell/C);
     }
     const link=s.continuity*model.link*.085,regionWeight=s.coherence*model.region*.14,directionWeight=s.continuity*model.link*.006;
+    const sharedPortGain=s.continuity*model.link*0.3;
+    let endpointInitialSelections=0;
+    if(outlinePairs){
+      const endpointGain=0.25;
+      for(let cell=0;cell<C;cell++)for(let axis=0;axis<2;axis++){
+        if(axis===0?cell%c.columns+1>=c.columns:cell+c.columns>=C)continue;
+        const other=cell+(axis===0?1:c.columns),leftSide=axis===0?1:3,rightSide=axis===0?0:2;
+        const alignment=clamp((1+analysis.orientation[cell*2]*analysis.orientation[other*2]+analysis.orientation[cell*2+1]*analysis.orientation[other*2+1])*.5);
+        const tangentX=(analysis.orientation[cell*2]+analysis.orientation[other*2])*.5,crossing=axis===0?(1+tangentX)*.5:(1-tangentX)*.5;
+        const weight=sharedPortGain*endpointGain*Math.min(analysis.coherence[cell],analysis.coherence[other])*alignment*clamp((crossing-.25)/.75);
+        if(!weight)continue;
+        for(let endpoint=0;endpoint<2;endpoint++){
+          const owner=endpoint===0?cell:other,side=endpoint===0?leftSide:rightSide;
+          for(let slot=0;slot<count[owner];slot++){
+            const at=owner*K+slot;let missingCost=0;
+            for(let bin=0;bin<4;bin++){
+              const wanted=Math.min(targetInk[cell*16+leftSide*4+bin],targetInk[other*16+rightSide*4+bin]);
+              const missing=Math.max(0,wanted-candidateInk[at*16+side*4+bin]);missingCost+=missing*missing;
+            }
+            unary[at]+=weight*missingCost*.25;
+          }
+        }
+      }
+      // Candidate ordering was established before this additional unary term.
+      // Start coordinate descent from the new unary minimum, deterministically.
+      for(let cell=0;cell<C;cell++){
+        let best=0;for(let slot=1;slot<count[cell];slot++)if(unary[cell*K+slot]<unary[cell*K+best]-1e-12)best=slot;
+        selected[cell]=best;if(best)endpointInitialSelections++;
+      }
+    }
     const pair=(cell,a,other,b,axis)=>{
       pairEvaluations++;
       const at=cell*K+a,bt=other*K+b,leftSide=axis===0?1:3,rightSide=axis===0?0:2,ae=at*EDGE_VALUES+leftSide*12,be=bt*EDGE_VALUES+rightSide*12,se=cell*EDGE_VALUES+leftSide*12,te=other*EDGE_VALUES+rightSide*12;
@@ -363,7 +398,18 @@
       for(let k=0;k<3;k++){const expected=features.means[cell*3+k]-features.means[other*3+k],residual=candidateMean[at*3+k]-candidateMean[bt*3+k]-expected;colour+=residual*residual*CHANNEL[k];barrier+=expected*expected*CHANNEL[k];}
       const g=glyph[at],h=glyph[bt],alignment=clamp((1+analysis.orientation[cell*2]*analysis.orientation[other*2]+analysis.orientation[cell*2+1]*analysis.orientation[other*2+1])*.5),mismatch=clamp((1-descriptors.orientation[g*2]*descriptors.orientation[h*2]-descriptors.orientation[g*2+1]*descriptors.orientation[h*2+1])*.5);
       const directional=analysis.coherence[cell]*analysis.coherence[other]*alignment*descriptors.coherence[g]*descriptors.coherence[h]*mismatch*Math.min(analysis.salience[cell],analysis.salience[other])*Math.min(candidateContrast[at],candidateContrast[bt]);
-      return link*seam+regionWeight*colour/(1+barrier*16)+directionWeight*directional;
+      let sharedMissing=0;
+      if(outlinePairs){
+        for(let bin=0;bin<4;bin++){
+          const wanted=Math.min(targetInk[cell*16+leftSide*4+bin],targetInk[other*16+rightSide*4+bin]);
+          const present=Math.min(candidateInk[at*16+leftSide*4+bin],candidateInk[bt*16+rightSide*4+bin]);
+          const missing=Math.max(0,wanted-present);sharedMissing+=missing*missing*.25;
+        }
+        const tangentX=(analysis.orientation[cell*2]+analysis.orientation[other*2])*.5,crossing=axis===0?(1+tangentX)*.5:(1-tangentX)*.5;
+        const sourceGate=Math.min(analysis.coherence[cell],analysis.coherence[other])*alignment*clamp((crossing-.25)/.75);
+        sharedMissing*=sharedPortGain*sourceGate;
+      }
+      return link*seam+regionWeight*colour/(1+barrier*16)+directionWeight*directional+sharedMissing;
     };
     const totalEnergy=()=>{let e=0;for(let cell=0;cell<C;cell++){e+=unary[cell*K+selected[cell]];if(cell%c.columns+1<c.columns)e+=pair(cell,selected[cell],cell+1,selected[cell+1],0);if(cell+c.columns<C)e+=pair(cell,selected[cell],cell+c.columns,selected[cell+c.columns],1);}return e;};
     const energyTrace=[totalEnergy()],changed=[];
@@ -382,7 +428,7 @@
     const chosen=new Uint16Array(C),fg=new Uint8Array(C),bg=new Uint8Array(C);let actualCandidates=0;
     for(let cell=0;cell<C;cell++){const at=cell*K+selected[cell];chosen[cell]=glyph[at];fg[cell]=foreground[at];bg[cell]=background[at];actualCandidates+=count[cell];}
     progress?.(1);
-    const result={chosen,fg,bg,diagnostics:{mode:s.mode,toneAnchors:toneAnchors.map(g=>masks.codes[g]),energy:energyTrace,initialEnergy:energyTrace[0],finalEnergy:energyTrace.at(-1),changed,passesCompleted:changed.length,candidatesPerCell:K,storedCandidates:actualCandidates,fullSearchCells:scale.fullSearchCells,fullSearchQuota:scale.fullSearchQuota,evaluatedCandidates,pairEvaluations,sampleDotProducts,workUnits:bound.workUnits,memoryBytes:bound.memoryBytes,regionPalettes:regions.palettes,regionColumns:regions.columns,regionRows:regions.rows,silhouetteThreshold:model.target==="silhouette"?target.threshold:null,elapsedMs:now()-started}};
+    const result={chosen,fg,bg,diagnostics:{mode:s.mode,endpointInitialSelections,toneAnchors:toneAnchors.map(g=>masks.codes[g]),energy:energyTrace,initialEnergy:energyTrace[0],finalEnergy:energyTrace.at(-1),changed,passesCompleted:changed.length,candidatesPerCell:K,storedCandidates:actualCandidates,fullSearchCells:scale.fullSearchCells,fullSearchQuota:scale.fullSearchQuota,evaluatedCandidates,pairEvaluations,sampleDotProducts,workUnits:bound.workUnits,memoryBytes:bound.memoryBytes,regionPalettes:regions.palettes,regionColumns:regions.columns,regionRows:regions.rows,silhouetteThreshold:model.target==="silhouette"?target.threshold:null,elapsedMs:now()-started}};
     if(context.inspect)result.inspection={edge:analysis.edge,salience:analysis.salience,regionIndex:regions.index,changes,sampleWidth:source.width,sampleHeight:source.height};
     return result;
   }

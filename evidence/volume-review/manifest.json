@@ -1,0 +1,164 @@
+{
+  "sourceCommit": "f3b33c6f3dc96c9696f85d31a14e3787d81d6639",
+  "sourceTree": "2e03bf9fa1de749d0b05f882d924740ea7ed707f",
+  "githubRunId": "48141244407",
+  "commonCanvas": {
+    "cell_height": 16,
+    "cell_width": 8,
+    "columns": 80,
+    "font_size": 16,
+    "resampler": "lanczos",
+    "rows": 40,
+    "sample_height": 8,
+    "sample_width": 4
+  },
+  "sourceSHA256": {
+    "src/app.js": "1a536626fc6f51132eef09c99c04bfd67d8079452595cec1a929859e805c0bf2",
+    "src/core.js": "3070f13a512e3009931004eb6d19b920753e82f83e59ce139c57750209d0f86a",
+    "src/index.html": "c69218407c47aad0dc41ee5975130e01a689ee0b1a63f9cc8a66268829915936",
+    "src/structure.js": "3f15ee7f371bcd74ec3a94129333a9b2fb119be42bafaad9dca1d32b06c793fb",
+    "src/styles.css": "5fb97d5e1c1271dbd263ac149475df7d14785fa9fb4f20cf4c8680dc238b7c50",
+    "src/synthesis.js": "ed4834158fb906735075075c82a32f27d36c980ce7f053cd793997bdd2f6fc96",
+    "src/worker.js": "70fe8560b65e2ef30d68d8cc858be6b6f75a06bdf675bfa3f964eb9ac283b31f",
+    "scripts/build.mjs": "6690500778b7e3e72ec1d40ebba09b5ab8785a686940d28c0cab3b29632f2ac9",
+    "png2ansi.schema.json": "b7b3d548b499328225c57588df3d5ab97f125266d3b262c52968507793fdbbf0",
+    "png2ansi-web.schema.json": "08175b6349c539e883fac20c720f41de1358ee8946df11faea68384bd11f4ea9",
+    "PNG2ANSI-web.html": "148b20719d5362fe8deede6a0bc4c3edc06d608411b239a109e93bbf04a8b5b1"
+  },
+  "selectedGalleryBrowser": "chromium",
+  "inspection": "Native 640x640 image plus nearest-neighbour 2x crops; source PNGs were inspected independently.",
+  "cases": {
+    "fern": {
+      "fixture": "06-fern",
+      "box": [
+        176,
+        352,
+        496,
+        576
+      ],
+      "scale": 2,
+      "outputs": [
+        {
+          "file": "06-fern--legacy-photographic.png",
+          "pngSHA256": "df837712cb624aa0f6cda04a723bacbf5e325bbe44b4206927907b7c91807e49",
+          "crop": "fern--legacy-photographic--crop2x.png"
+        },
+        {
+          "file": "06-fern--organic.png",
+          "pngSHA256": "68c7a0479e61a438552fd96974fcc74462acd73ba65c5dde6739f247761b318d",
+          "crop": "fern--organic--crop2x.png"
+        }
+      ]
+    },
+    "valley": {
+      "fixture": "05-valley",
+      "box": [
+        160,
+        224,
+        416,
+        416
+      ],
+      "scale": 2,
+      "outputs": [
+        {
+          "file": "05-valley--legacy-photographic.png",
+          "pngSHA256": "ecd0b54fc242ecfcf95e6627112939accada6990fcd4c892ee1d3c99ebf756b8",
+          "crop": "valley--legacy-photographic--crop2x.png"
+        },
+        {
+          "file": "05-valley--restrained-photo.png",
+          "pngSHA256": "8e162f2985c7ebdfc1792791377f15c1f7713f5d61a6a9555ce55a78e8c324e6",
+          "crop": "valley--restrained-photo--crop2x.png"
+        }
+      ]
+    },
+    "portrait": {
+      "fixture": "07-portrait",
+      "box": [
+        208,
+        160,
+        464,
+        416
+      ],
+      "scale": 2,
+      "outputs": [
+        {
+          "file": "07-portrait--legacy-photographic.png",
+          "pngSHA256": "fd44b98d292d8117560311fc5734fd64dd228d276ecab1fdbb4080d2dc9fccba",
+          "crop": "portrait--legacy-photographic--crop2x.png"
+        },
+        {
+          "file": "07-portrait--restrained-photo.png",
+          "pngSHA256": "6ba626daaddf7259612a579d72fb48c38d06b85886ae12f8a19ebe9511ab1b64",
+          "crop": "portrait--restrained-photo--crop2x.png"
+        }
+      ]
+    },
+    "microforest": {
+      "fixture": "11-microforest",
+      "box": [
+        96,
+        272,
+        352,
+        464
+      ],
+      "scale": 2,
+      "outputs": [
+        {
+          "file": "11-microforest--legacy-photographic.png",
+          "pngSHA256": "3688e178496b09c327518700c712464c6c6de8491cc650d57377b45319876779",
+          "crop": "microforest--legacy-photographic--crop2x.png"
+        },
+        {
+          "file": "11-microforest--organic.png",
+          "pngSHA256": "ad12bf235ce5002cf508e44089f87eb4a2d19398b5ea76a430587c6149e159a0",
+          "crop": "microforest--organic--crop2x.png"
+        }
+      ]
+    },
+    "texture-regions": {
+      "fixture": "12-texture-regions",
+      "box": [
+        256,
+        224,
+        512,
+        480
+      ],
+      "scale": 2,
+      "outputs": [
+        {
+          "file": "12-texture-regions--legacy-photographic.png",
+          "pngSHA256": "4a4d75056b1bca9446e9caddfe31a82819b921dd1e29be06aa292cd6c3e34afc",
+          "crop": "texture-regions--legacy-photographic--crop2x.png"
+        },
+        {
+          "file": "12-texture-regions--structural.png",
+          "pngSHA256": "bea1cd0ab3dc4f34c3b64e42c1e86458add77aa6b994c10dd486b943a04f0c70",
+          "crop": "texture-regions--structural--crop2x.png"
+        }
+      ]
+    },
+    "hopper": {
+      "fixture": "14-hopper-photo",
+      "box": [
+        160,
+        176,
+        432,
+        448
+      ],
+      "scale": 2,
+      "outputs": [
+        {
+          "file": "14-hopper-photo--legacy-photographic.png",
+          "pngSHA256": "23c9030f26d6bf2da58ca52fd4999c950b46578ca9f72f29bad572ed7b3b190b",
+          "crop": "hopper--legacy-photographic--crop2x.png"
+        },
+        {
+          "file": "14-hopper-photo--restrained-photo.png",
+          "pngSHA256": "46193377a817f175e7d968dbc9b61c220e0fe84cabed7de78b01f8b586ae470c",
+          "crop": "hopper--restrained-photo--crop2x.png"
+        }
+      ]
+    }
+  }
+}

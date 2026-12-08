@@ -1,0 +1,74 @@
+{
+  "runtime": "v24.22.3",
+  "irSHA256": "4f1ffd203d8cf5c969065ecd7582f664f3ea3d5b62dd73cf7f09f63ca81cc76f",
+  "captureHTMLSHA256": "1e098beeac489249e54ed9eb8e91adc5c749c9e8ff28cee24cfa28abde2aa3e9",
+  "captureBrowser": "firefox",
+  "captureBrowserVersion": "153.0",
+  "sourceHashes": {
+    "structure": "3f15ee7f371bcd74ec3a94129333a9b2fb119be42bafaad9dca1d32b06c793fb",
+    "synthesis": "753f3d806416c33fd7783562b1d4e93354834a2ab43322429e083b85fd8f1641",
+    "core": "3070f13a512e3009931004eb6d19b920753e82f83e59ce139c57750209d0f86a"
+  },
+  "synthesisSHA256": "753f3d806416c33fd7783562b1d4e93354834a2ab43322429e083b85fd8f1641",
+  "structureSHA256": "3f15ee7f371bcd74ec3a94129333a9b2fb119be42bafaad9dca1d32b06c793fb",
+  "coreSHA256": "3070f13a512e3009931004eb6d19b920753e82f83e59ce139c57750209d0f86a",
+  "workUnits": 109365616,
+  "memoryBytes": 126881692,
+  "ansiSHA256": "1cb61b68d6b12895b6c5ab48ea3fa79fc9b4cae39f9dc423929e6a6659179a39",
+  "rgbSHA256": "4a886b568362ea2ff3ba0c47c9710785eaa78b768bde2398aae1eb93a5d12f73",
+  "fitMs": 5543.309017,
+  "estimate": {
+    "workUnits": 105512664,
+    "memoryBytes": 14675356,
+    "breakdown": {
+      "structure": 14953512,
+      "sharedPortEndpoints": 2086400,
+      "sharedPorts": 2252800,
+      "target": 2022400,
+      "palette": 5684896,
+      "nativeDetail": 245904,
+      "multiscale": 666752,
+      "search": 61024000,
+      "candidates": 13619200,
+      "boundaries": 2764800,
+      "refinement": 0,
+      "objective": 192000
+    }
+  },
+  "diagnostics": {
+    "mode": "architecture",
+    "endpointInitialSelections": 200,
+    "toneAnchors": [
+      223,
+      222,
+      254,
+      176,
+      177,
+      178
+    ],
+    "energy": [
+      192.4701387711559
+    ],
+    "initialEnergy": 192.4701387711559,
+    "finalEnergy": 192.4701387711559,
+    "changed": [],
+    "passesCompleted": 0,
+    "candidatesPerCell": 6,
+    "storedCandidates": 19200,
+    "fullSearchCells": 800,
+    "fullSearchQuota": 800,
+    "evaluatedCandidates": 102400,
+    "pairEvaluations": 6280,
+    "sampleDotProducts": 35825184,
+    "workUnits": 105512664,
+    "memoryBytes": 14675356,
+    "regionColumns": 14,
+    "regionRows": 7,
+    "silhouetteThreshold": null,
+    "elapsedMs": 5541.179161
+  },
+  "profileSHA256": "4aa56d62556a7763f969678ec02b9c4f8277c9b1ae6ce0bac4a0c7378a395218",
+  "pngSHA256": "21e2caeaa0f756d100ce776c2a3fa9200351bcf34a4a17df44f3e38983e39bd9",
+  "sourcePNGSHA256": "8f463dda8f6bd5c28e8d38cf50f25f5f0e9899c50caaeb774f59d200087a0921",
+  "independentFormatAndPreviewVerified": true
+}
