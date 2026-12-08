@@ -1,0 +1,293 @@
+{
+  "browser": "chromium",
+  "artifact_sha256": "1e098beeac489249e54ed9eb8e91adc5c749c9e8ff28cee24cfa28abde2aa3e9",
+  "cases": [
+    {
+      "name": "real browser launch and network-disabled file loading",
+      "version": "140.0.7339.16",
+      "status": "PASS",
+      "seconds": 1.3096
+    },
+    {
+      "name": "v1 migration and all ordinary numeric controls remain accessible",
+      "status": "PASS",
+      "seconds": 0.043
+    },
+    {
+      "name": "bundled sample makes a real legacy conversion",
+      "worker_stats": {
+        "created": 1,
+        "terminated": 1,
+        "active": 0,
+        "maxActive": 1,
+        "started": 1,
+        "completed": 1,
+        "cancelled": 0,
+        "results": 1,
+        "staleIgnored": 0,
+        "retiring": 0,
+        "deferredCancellations": 0,
+        "phase": "idle"
+      },
+      "status": "PASS",
+      "seconds": 0.8488
+    },
+    {
+      "name": "independent CP437, classic SGR, dimensions and ANSI round trip",
+      "status": "PASS",
+      "seconds": 0.0168
+    },
+    {
+      "name": "displayed preview equals downloaded PNG pixels",
+      "status": "PASS",
+      "seconds": 0.0277
+    },
+    {
+      "name": "repeat legacy conversion is byte-identical",
+      "status": "PASS",
+      "seconds": 0.4719
+    },
+    {
+      "name": "explicit v3 engine and complete slider plus numeric control access",
+      "status": "PASS",
+      "seconds": 1.3577
+    },
+    {
+      "name": "all synthesis modes run through the real worker",
+      "modes": [
+        "structural",
+        "mechanical-ink",
+        "architecture",
+        "bbs-illustration",
+        "organic",
+        "silhouette",
+        "restrained-photo",
+        "geometric"
+      ],
+      "status": "PASS",
+      "seconds": 4.7006
+    },
+    {
+      "name": "matched comparison is sequential and fully costed",
+      "worker_stats": {
+        "created": 15,
+        "terminated": 15,
+        "active": 0,
+        "maxActive": 1,
+        "started": 15,
+        "completed": 15,
+        "cancelled": 0,
+        "results": 16,
+        "staleIgnored": 0,
+        "retiring": 0,
+        "deferredCancellations": 0,
+        "phase": "idle"
+      },
+      "status": "PASS",
+      "seconds": 1.0157
+    },
+    {
+      "name": "native and enlarged previews preserve PNG export identity",
+      "status": "PASS",
+      "seconds": 0.7832
+    },
+    {
+      "name": "repeat v3 conversion and profile import reproduce exact bytes",
+      "status": "PASS",
+      "seconds": 1.0596
+    },
+    {
+      "name": "unsupported, mixed-version and invalid profiles reject transactionally",
+      "status": "PASS",
+      "seconds": 0.0868
+    },
+    {
+      "name": "late profile reads cannot overwrite newer edits or imports",
+      "status": "PASS",
+      "seconds": 0.4977
+    },
+    {
+      "name": "invalid image and excessive source dimensions preserve current source",
+      "status": "PASS",
+      "seconds": 0.0267
+    },
+    {
+      "name": "racing source loads retain the latest successfully chosen image",
+      "status": "PASS",
+      "seconds": 0.5028
+    },
+    {
+      "name": "PNG JPEG WebP and BMP source formats decode and convert",
+      "status": "PASS",
+      "seconds": 2.0032
+    },
+    {
+      "name": "large JPEG metadata is bounded and dimensions are checked before decoding",
+      "status": "PASS",
+      "seconds": 0.5955
+    },
+    {
+      "name": "reference vocabulary restriction and actual frequency metadata",
+      "status": "PASS",
+      "seconds": 0.5656
+    },
+    {
+      "name": "clearing references fences a pending asynchronous reference import",
+      "status": "PASS",
+      "seconds": 0.4981
+    },
+    {
+      "name": "comparison sum is rejected even when each component is individually allowed",
+      "status": "PASS",
+      "seconds": 1.1105
+    },
+    {
+      "name": "maximum canvas cannot bypass the independent memory guard",
+      "status": "PASS",
+      "seconds": 0.4777
+    },
+    {
+      "name": "cancellation immediately stops expensive fitting and prevents late publication",
+      "worker_stats": {
+        "created": 30,
+        "terminated": 30,
+        "active": 0,
+        "maxActive": 1,
+        "started": 30,
+        "completed": 29,
+        "cancelled": 1,
+        "results": 31,
+        "staleIgnored": 0,
+        "retiring": 0,
+        "deferredCancellations": 0,
+        "phase": "idle"
+      },
+      "status": "PASS",
+      "seconds": 1.8856
+    },
+    {
+      "name": "repeated cancellation during native preparation retires safely without overlap",
+      "retirements": [
+        {
+          "iteration": 0,
+          "milliseconds": 683.36
+        },
+        {
+          "iteration": 1,
+          "milliseconds": 703.21
+        },
+        {
+          "iteration": 2,
+          "milliseconds": 694.58
+        },
+        {
+          "iteration": 3,
+          "milliseconds": 688.37
+        },
+        {
+          "iteration": 4,
+          "milliseconds": 692.9
+        },
+        {
+          "iteration": 5,
+          "milliseconds": 719.67
+        },
+        {
+          "iteration": 6,
+          "milliseconds": 698.88
+        },
+        {
+          "iteration": 7,
+          "milliseconds": 704.0
+        },
+        {
+          "iteration": 8,
+          "milliseconds": 689.85
+        },
+        {
+          "iteration": 9,
+          "milliseconds": 692.36
+        },
+        {
+          "iteration": 10,
+          "milliseconds": 698.58
+        },
+        {
+          "iteration": 11,
+          "milliseconds": 703.06
+        }
+      ],
+      "worker_stats": {
+        "created": 43,
+        "terminated": 43,
+        "active": 0,
+        "maxActive": 1,
+        "started": 43,
+        "completed": 30,
+        "cancelled": 13,
+        "results": 32,
+        "staleIgnored": 12,
+        "retiring": 0,
+        "deferredCancellations": 12,
+        "phase": "idle"
+      },
+      "status": "PASS",
+      "seconds": 12.6227
+    },
+    {
+      "name": "rapid control changes coalesce to one latest job",
+      "status": "PASS",
+      "seconds": 0.4409
+    },
+    {
+      "name": "obsolete worker messages cannot replace current results",
+      "status": "PASS",
+      "seconds": 0.0016
+    },
+    {
+      "name": "repeated worker lifecycle stays at one worker and releases each completed worker",
+      "worker_stats": {
+        "created": 48,
+        "terminated": 48,
+        "active": 0,
+        "maxActive": 1,
+        "started": 48,
+        "completed": 35,
+        "cancelled": 13,
+        "results": 37,
+        "staleIgnored": 14,
+        "retiring": 0,
+        "deferredCancellations": 12,
+        "phase": "idle"
+      },
+      "status": "PASS",
+      "seconds": 1.3989
+    },
+    {
+      "name": "responsive layout, themes and native-scale inspection remain accessible",
+      "status": "PASS",
+      "seconds": 0.3997
+    },
+    {
+      "name": "legacy engine restores portable v2 exports without experimental keys",
+      "status": "PASS",
+      "seconds": 0.4866
+    },
+    {
+      "name": "no application network requests or unhandled script errors",
+      "status": "PASS",
+      "seconds": 0.0
+    }
+  ],
+  "network_requests": [],
+  "page_errors": [],
+  "launch_protection": {
+    "proxy": {
+      "server": "http://127.0.0.1:9",
+      "bypass": ""
+    },
+    "browser_service_networking_disabled": true
+  },
+  "version": "140.0.7339.16",
+  "status": "PASS"
+}
